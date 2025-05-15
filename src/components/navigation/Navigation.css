@@ -1,0 +1,23 @@
+.nav-items li {
+  position: relative;
+}
+
+.nav-items li::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.6px;
+  background-color: rgb(220, 51, 51);
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-items li:hover {
+  transform: scale(1.2);
+  transition: transform 0.15s ease-in-out;
+}
+
+.nav-items li:hover::after {
+  width: 100%;
+}

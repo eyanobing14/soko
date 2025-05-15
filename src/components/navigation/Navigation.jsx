@@ -1,0 +1,104 @@
+import React, { useState, useEffect } from "react";
+import "./Navigation.css";
+import ShopEase from "../../assets/ShopEase.png"; // Adjust the path if necessary
+import Wishlist from "../common/Wishlist";
+import Carticon from "../common/Carticon";
+import Accounticon from "../common/Accounticon";
+
+function Navigation() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  return (
+    <nav
+      className={`flex items-center  px-10 justify-between sticky top-0 bg-white ${
+        isScrolled ? "shadow-md shadow-gray-100" : ""
+      }`}
+    >
+      <div className=" ">
+        {/*Logo*/}
+        <a href="/">
+          <img src={ShopEase} alt="" />
+        </a>
+      </div>
+      <div className="flex items-center py-4  justify-between gap-20">
+        <div className="flex flex-wrap items-center gap-10 flex-1 ">
+          {/*NavItems*/}
+          <ul className="text-sm flex gap-8 nav-items">
+            <li className="text-gray-600 hover:text-black">
+              <a href="/">Shop</a>
+            </li>
+            <li className="text-gray-600 hover:text-black">
+              <a href="/about">Homme</a>
+            </li>
+            <li className="text-gray-600 hover:text-black">
+              <a href="/contact">Femme</a>
+            </li>
+            <li className="text-gray-600 hover:text-black">
+              <a href="/blog">Enfants</a>
+            </li>
+          </ul>
+        </div>
+        <div className="flex justify-center ">
+          {/*SearchBar*/}
+          <div className="border-2 pl-2 pr-6 py-2 border-gray-400 rounded-3xl flex overflow-hidden hover:border-gray-800 active:border-gray-800">
+            <div className="flex items-center justify-between   gap-1.5 border-0.5">
+              <div className="h-6 w-6 flex items-center justify-center rounded-full bg-gray-700  ">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="1.5"
+                  stroke="#fff"
+                  className="h-4 w-4"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+                  />
+                </svg>
+              </div>
+              <input
+                type="text"
+                placeholder="Rechercher..."
+                className="text-sm  px-2 rounded-2xl outline-none border-none focus:outline-none focus:ring-0"
+              />
+            </div>
+          </div>
+        </div>
+        <div className=" flex flex-wrap items-center gap-8">
+          {/*ActionItems*/}
+          <ul className="flex gap-4">
+            <li>
+              <button>
+                <Wishlist />
+              </button>
+            </li>
+            <li>
+              <button>
+                <Accounticon />
+              </button>
+            </li>
+            <li>
+              <a href="/cart-items">
+                <Carticon />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export default Navigation;
