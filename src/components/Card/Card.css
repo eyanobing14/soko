@@ -13,11 +13,26 @@
   transition: width 0.3s ease-in-out;
 }
 
-.lien:hover {
+/* Link hover effects to card */
+.lien:hover,
+.card:hover .lien {
   transform: scale(1.2);
   transition: transform 0.15s ease-in-out;
+  font-weight: 500;
+  color: rgb(56, 56, 56);
 }
 
-.lien:hover::after {
+.lien:hover::after,
+.card:hover .lien::after {
   width: 100%;
+}
+
+/* Add image hover effects */
+.img img {
+  transition: transform 0.3s ease-in-out;
+}
+
+.img:hover img,
+.card:hover .img img {
+  transform: scale(1.1);
 }

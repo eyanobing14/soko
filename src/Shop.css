@@ -44,3 +44,29 @@ body {
 li a p {
   letter-spacing: 0.05rem;
 }
+
+/* Custom carousel dots styles */
+.react-multi-carousel-dot button {
+  border: none !important;
+  background: rgb(209, 213, 219) !important; /* gray-300 */
+  width: 12px !important;
+  height: 12px !important;
+  margin: 0 !important;
+  transition: all 0.3s ease;
+}
+
+.react-multi-carousel-dot--active button {
+  background: rgb(75, 85, 99) !important; /* gray-600 */
+}
+
+.react-multi-carousel-dot button:hover {
+  background: rgb(75, 85, 99) !important; /* gray-600 */
+}
+
+.custom-dot-list-style {
+  display: flex !important;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px !important;
+  position: static !important;
+}

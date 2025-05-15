@@ -1,0 +1,14 @@
+{
+  "categories": [
+    {
+      "title": "Categorie hommes",
+      "data": [
+        {
+          "title": "Vestes pour Hommes",
+          "description": "Découvrez notre collection de vestes élégantes et confortables pour hommes.",
+          "image": "../../assets/img/TS.jpg"
+        }
+      ]
+    }
+  ]
+}
