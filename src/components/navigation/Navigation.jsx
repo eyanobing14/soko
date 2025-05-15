@@ -21,7 +21,7 @@ function Navigation() {
   return (
     <nav
       className={`flex items-center  px-10 justify-between sticky top-0 bg-white ${
-        isScrolled ? "shadow-md shadow-gray-100" : ""
+        isScrolled ? "" : ""
       }`}
     >
       <div className=" ">

@@ -35,3 +35,12 @@ body {
   font-weight: 700;
   src: url(assets/fonts/Inter-Bold.ttf);
 }
+@layer utilities {
+  .shadow-custom {
+    box-shadow: 0 4px 10px rgba(95, 95, 95, 0.15);
+  }
+}
+
+li a p {
+  letter-spacing: 0.05rem;
+}
