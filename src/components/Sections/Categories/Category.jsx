@@ -1,25 +1,27 @@
 import React from "react";
 import SectionHeading from "../SecrionHeading/SectionHeading";
 import Card from "../../Card/Card";
+import Jeans from "../../../assets/img/jeans.jpg";
 
-function Category({ title, data }) {
-  // Fixed props destructuring
+const Category = ({ title, data }) => {
   return (
     <>
       <SectionHeading title={title} />
-      <div className="flex flex-wrap gap-4 px-16">
+      <div className="flex mb-16 gap-4 px-16">
         {data &&
-          data.map((item, index) => (
-            <Card
-              key={index}
-              title={item?.title}
-              description={item?.description}
-              imagePath={item?.image}
-            />
-          ))}
+          data.map((item, index) => {
+            return (
+              <Card
+                key={index}
+                imagePath={item?.image}
+                title={item?.title}
+                description={item?.description}
+              />
+            );
+          })}
       </div>
     </>
   );
-}
+};
 
 export default Category;

@@ -1,12 +1,42 @@
 {
   "categories": [
     {
-      "title": "Categorie hommes",
+      "title": "Pour Hommes",
       "data": [
         {
-          "title": "Vestes pour Hommes",
-          "description": "Découvrez notre collection de vestes élégantes et confortables pour hommes.",
-          "image": "../../assets/img/TS.jpg"
+          "title": "Look Casual",
+          "description": "Adoptez un style décontracté et moderne avec notre sélection de jeans et t-shirts pour hommes.",
+          "image": "src/assets/img/jeans.jpg"
+        },
+        {
+          "title": "Look Evenementiel",
+          "description": "Soyez élégant lors de vos événements avec nos costumes raffinés et accessoires assortis.",
+          "image": "src/assets/img/costume.png"
+        },
+        {
+          "title": "Look Culturel ",
+          "description": "Exprimez votre identité avec nos tenues traditionnelles africaines pour hommes.",
+          "image": "src/assets/img/africa.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Pour Femmes",
+      "data": [
+        {
+          "title": "Look Casual",
+          "description": "Découvrez nos vêtements casual pour femmes, parfaits pour un style confortable et tendance au quotidien.",
+          "image": "src/assets/img/CasualsWomen.jpg"
+        },
+        {
+          "title": "Look Evenementiel",
+          "description": "Brillez lors de vos occasions spéciales avec nos robes et ensembles chics pour femmes.",
+          "image": "src/assets/img/voiles.jpg"
+        },
+        {
+          "title": "Look Culturel ",
+          "description": "Célébrez la culture avec notre collection de pagnes et tenues traditionnelles féminines.",
+          "image": "src/assets/img/pagne.jpg"
         }
       ]
     }

@@ -6,7 +6,7 @@ function HeroSection() {
     <div className="grid grid-cols-2 items-center  gap-4 px-16 ">
       <div className=" flex flex-col gap-6">
         <div className="flex flex-col gap-4">
-          <h1 className="text-5xl font-semibold text-gray-600">
+          <h1 className="text-6xl font-semibold text-gray-600  leading-14">
             Profitez des <span className="text-red-400">meilleures offres</span>
             , dès maintenant!
           </h1>

@@ -20,7 +20,7 @@ function Navigation() {
 
   return (
     <nav
-      className={`flex items-center  px-10 justify-between sticky top-0 bg-white ${
+      className={`flex items-center px-10 justify-between sticky top-0 bg-white z-50 ${
         isScrolled ? "" : ""
       }`}
     >

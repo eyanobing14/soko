@@ -1,35 +1,40 @@
 import React from "react";
 import SectionHeading from "./SecrionHeading/SectionHeading";
 import Card from "../Card/Card";
-import Jeans from "../../assets/img/jeans.jpg";
+import Jeans from "../../assets/img/jee.jpeg";
+import Shirt from "../../assets/img/Shirt.jpg";
+import Robe from "../../assets/img/dresses.jpg";
+import Chemises from "../../assets/img/shirts.jpg";
+import Sport from "../../assets/img/Sportifs.jpg";
+import Jogger from "../../assets/img/joggers.jpg";
 import Carousel from "react-multi-carousel"; // Add this import
 import "react-multi-carousel/lib/styles.css";
 import { responsive } from "../../utils/Section.constants";
 
 const items = [
   {
-    title: "produit 1",
+    title: "Jeans",
     imagePath: Jeans,
   },
   {
-    title: "produit 2",
-    imagePath: Jeans,
+    title: "Chemises",
+    imagePath: Chemises,
   },
   {
-    title: "produit 3",
-    imagePath: Jeans,
+    title: "Sportifs",
+    imagePath: Sport,
   },
   {
-    title: "produit 4",
-    imagePath: Jeans,
+    title: "Robes",
+    imagePath: Robe,
   },
   {
-    title: "produit 5",
-    imagePath: Jeans,
+    title: "Jogging",
+    imagePath: Jogger,
   },
   {
-    title: "produit 6",
-    imagePath: Jeans,
+    title: "T-shirts/Polos",
+    imagePath: Shirt,
   },
 ];
 
@@ -42,7 +47,7 @@ function Nouveau() {
           "Ne manquez pas les nouveautés qui pourraient devenir vos prochains coups de cœur !"
         }
       />
-      <div className="px-16">
+      <div className="px-16 relative z-0 mb-16">
         <Carousel
           responsive={responsive}
           infinite={true}
