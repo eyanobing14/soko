@@ -15,13 +15,15 @@ function Card({ imagePath, title, description }) {
       </div>
       <div className="flex justify-between px-6 items-center w-full">
         <div>
-          <a href="#" className="lien text-gray-500 text-lg pb-1.5">
+          <a href="#" className="lien text-gray-700 text-lg pb-1.5">
             {title}
           </a>
         </div>
         <Leftarrow className="arrw" />
       </div>
-      <p className="text-gray-500 px-6 font-light text-[14px]">{description}</p>
+      <p className="text-gray-600 px-6 font-light text-[14px] tracking-[0.12px]">
+        {description}
+      </p>
     </div>
   );
 }

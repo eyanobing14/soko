@@ -20,7 +20,7 @@ function Navigation() {
 
   return (
     <nav
-      className={`flex items-center px-10 justify-between sticky top-0 bg-white z-50 ${
+      className={`flex items-center mb-4 px-10 justify-between sticky top-0 bg-white z-50 ${
         isScrolled ? "" : ""
       }`}
     >
@@ -50,9 +50,9 @@ function Navigation() {
         </div>
         <div className="flex justify-center ">
           {/*SearchBar*/}
-          <div className="border-2 pl-2 pr-6 py-2 border-gray-400 rounded-3xl flex overflow-hidden hover:border-gray-800 active:border-gray-800">
+          <div className="border-2 pl-2 pr-6 py-2 border-gray-300 rounded-3xl flex overflow-hidden hover:border-gray-800 active:border-gray-800">
             <div className="flex items-center justify-between   gap-1.5 border-0.5">
-              <div className="h-6 w-6 flex items-center justify-center rounded-full bg-gray-700  ">
+              <div className="h-6 w-6 flex items-center justify-center rounded-full bg-gray-500 hover:bg-gray-700 hover:cursor-pointer ">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"

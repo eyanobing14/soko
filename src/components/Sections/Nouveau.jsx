@@ -47,7 +47,7 @@ function Nouveau() {
           "Ne manquez pas les nouveautés qui pourraient devenir vos prochains coups de cœur !"
         }
       />
-      <div className="px-16 relative z-0 mb-16">
+      <div className="px-16 relative z-0 mb-2 mt-[-20px]">
         <Carousel
           responsive={responsive}
           infinite={true}
