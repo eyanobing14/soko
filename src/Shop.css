@@ -56,11 +56,11 @@ li a p {
 }
 
 .react-multi-carousel-dot--active button {
-  background: rgb(75, 85, 99) !important; /* gray-600 */
+  background: rgb(32, 33, 35) !important; /* gray-600 */
 }
 
 .react-multi-carousel-dot button:hover {
-  background: rgb(75, 85, 99) !important; /* gray-600 */
+  background: rgb(27, 29, 31) !important; /* gray-600 */
 }
 
 .custom-dot-list-style {

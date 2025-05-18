@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import "./Navigation.css";
-import ShopEase from "../../assets/ShopEase.png"; // Adjust the path if necessary
+import ShopEase from "../../assets/logo.png"; // Adjust the path if necessary
 import Wishlist from "../common/Wishlist";
 import Carticon from "../common/Carticon";
 import Accounticon from "../common/Accounticon";
-
+import { NavLink, Link } from "react-router";
 function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -24,10 +24,10 @@ function Navigation() {
         isScrolled ? "" : ""
       }`}
     >
-      <div className=" ">
+      <div className="   ">
         {/*Logo*/}
         <a href="/">
-          <img src={ShopEase} alt="" />
+          <img src={ShopEase} alt="" className="h-14" />
         </a>
       </div>
       <div className="flex items-center py-4  justify-between gap-20">
@@ -35,24 +35,44 @@ function Navigation() {
           {/*NavItems*/}
           <ul className="text-sm flex gap-8 nav-items">
             <li className="text-gray-600 hover:text-black">
-              <a href="/">Shop</a>
+              <NavLink
+                to="/"
+                className={({ isActive }) => (isActive ? "active-link" : "")}
+              >
+                Shop
+              </NavLink>
             </li>
             <li className="text-gray-600 hover:text-black">
-              <a href="/about">Homme</a>
+              <NavLink
+                to="/men"
+                className={({ isActive }) => (isActive ? "active-link" : "")}
+              >
+                Homme
+              </NavLink>
             </li>
             <li className="text-gray-600 hover:text-black">
-              <a href="/contact">Femme</a>
+              <NavLink
+                to="/womens"
+                className={({ isActive }) => (isActive ? "active-link" : "")}
+              >
+                Femme
+              </NavLink>
             </li>
-            <li className="text-gray-600 hover:text-black">
-              <a href="/blog">Enfants</a>
+            <li className="text-gray-600 hover:text-black  active:text-black">
+              <NavLink
+                to="/enfants"
+                className={({ isActive }) => (isActive ? "active-link" : "")}
+              >
+                Enfants
+              </NavLink>
             </li>
           </ul>
         </div>
         <div className="flex justify-center ">
           {/*SearchBar*/}
-          <div className="border-2 pl-2 pr-6 py-2 border-gray-300 rounded-3xl flex overflow-hidden hover:border-gray-800 active:border-gray-800">
+          <div className="border-2 pl-2 pr-6 py-2 border-gray-300 rounded-3xl flex overflow-hidden hover:border-pink-700 active:border-pink-700 ">
             <div className="flex items-center justify-between   gap-1.5 border-0.5">
-              <div className="h-6 w-6 flex items-center justify-center rounded-full bg-gray-500 hover:bg-gray-700 hover:cursor-pointer ">
+              <div className="h-6 w-6 flex items-center justify-center rounded-full bg-gray-900 hover:bg-gray-500 hover:cursor-pointer ">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -90,9 +110,9 @@ function Navigation() {
               </button>
             </li>
             <li>
-              <a href="/cart-items">
+              <Link href="/cart-items">
                 <Carticon />
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

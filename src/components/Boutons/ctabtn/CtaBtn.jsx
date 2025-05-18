@@ -2,8 +2,8 @@ import React from "react";
 
 function CtaBtn({ ctaText }) {
   return (
-    <button className="pl-2 pr-6 py-2 border-2 border-gray-300 text-gray-700 rounded-3xl flex items-center gap-2 hover:border-gray-800 active:border-gray-800 hover:cursor-pointer">
-      <div className="h-7 w-7 flex items-center justify-center rounded-full bg-gray-700">
+    <button className="pl-2 pr-6 py-2 border-2 border-gray-300 text-gray-700 rounded-3xl flex items-center gap-2  hover:border-pink-700 active:border-pink-700  hover:cursor-pointer">
+      <div className="h-7 w-7 flex items-center justify-center rounded-full bg-gray-900 hover:bg-gray-500">
         {/* Placeholder for SVG */}
         <svg
           xmlns="http://www.w3.org/2000/svg"

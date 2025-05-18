@@ -1,14 +1,14 @@
 import React from "react";
-import ShopEase from "../../assets/ShopEase.png";
+import ShopEase from "../../assets/logo.png";
 import FbIcon from "../common/FbIcon";
 import InstaIcon from "../common/InstaIcon";
 function Footer({ content }) {
   return (
-    <div className=" px-16 mt-10 flex flex-col ">
-      <div className="self-center">
+    <div className=" px-16 mt-4 flex flex-col ">
+      <div className="self-center mb-4">
         {/*Logo*/}
         <a href="/">
-          <img src={ShopEase} alt="" />
+          <img src={ShopEase} alt="" className="h-24" />
         </a>
       </div>
       <div className="flex border-b-[2px] border-b-gray-100 p-6 gap-4 justify-between text-gray-700">
@@ -22,7 +22,7 @@ function Footer({ content }) {
                 {item?.list &&
                   item?.list?.map((listitem, index) => (
                     <a
-                      className="flex flex-col box text-gray-400 font-medium  hover:text-gray-700 tracking-[0.16px] "
+                      className="flex flex-col box text-gray-400 font-medium  hover:text-gray-800 tracking-[0.16px] "
                       href={listitem?.path}
                     >
                       {listitem?.label}

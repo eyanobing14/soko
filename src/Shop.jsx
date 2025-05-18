@@ -6,15 +6,14 @@ import CtaContainer from "./components/Sections/CtaContainer/CtaContainer";
 import Nouveau from "./components/Sections/Nouveau";
 import Navigation from "./components/navigation/Navigation";
 import content from "./data/content.json";
-
+import { Outlet, Link } from "react-router";
 function Shop() {
   return (
     <div className="App">
-      <Navigation />
       <HeroSection />
       <Nouveau />
-      {content?.categories &&
-        content?.categories?.map((item, index) => (
+      {content?.pages?.shop?.sections &&
+        content.pages.shop.sections.map((item, index) => (
           <Category key={item?.title + index} {...item} />
         ))}
       <CtaContainer />

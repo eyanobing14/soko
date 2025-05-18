@@ -2,7 +2,7 @@ import React from "react";
 
 function Leftarrow() {
   return (
-    <div className="h-7 w-7 flex items-center justify-center rounded-full bg-gray-500  hover:bg-gray-700 hover:cursor-pointer">
+    <div className="h-7 w-7 flex items-center justify-center rounded-full bg-gray-900 hover:bg-gray-600 hover:cursor-pointer">
       {/* Placeholder for SVG */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
