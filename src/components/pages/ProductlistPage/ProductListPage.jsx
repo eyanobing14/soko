@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { useLocation } from "react-router";
 import Navigation from "../../navigation/Navigation";
 import FilterIcon from "../../common/FilterIcon";
 import content from "../../../data/content.json";
@@ -6,12 +7,25 @@ import Categories from "../../Filters/Categories";
 import PriceFilter from "../../Filters/PriceFilter";
 import ColorsFilter from "../../Filters/ColorsFilter";
 import SizeFilter from "../../Filters/SizeFilter";
+import ProductCard from "./ProductCard";
 const categories = content?.categories;
 
-function ProductListPage({ categoryType }) {
+function ProductListPage() {
+  const location = useLocation();
+  const path = location.pathname;
+
   const categoryContent = useMemo(() => {
-    return categories?.find((category) => category.type === categoryType);
-  }, [categoryType]);
+    return categories?.find((category) => category.path === path);
+  }, [path]);
+
+  const colors =
+    categoryContent?.colors || categoryContent?.meta_data?.colors || [];
+
+  const produdctListItems = useMemo(() => {
+    return content?.products?.filter(
+      (product) => product?.category_id === categoryContent?.id
+    );
+  }, [categoryContent]);
 
   return (
     <div>
@@ -31,17 +45,22 @@ function ProductListPage({ categoryType }) {
             <PriceFilter />
             <hr className="text-gray-300 " />
             {/* Colors Filter */}
-            <ColorsFilter colors={categoryContent?.meta_data?.colors} />
+            <ColorsFilter colors={colors} />
             <hr className="text-gray-300 " />
             {/* Size Filter */}
             <SizeFilter sizes={categoryContent?.meta_data?.sizes} />
           </div>
         </div>
-        <div className="w-3/4">
+        <div className="w-3/4 flex flex-col gap-4">
           {/* Product List */}
-          <p className="text-gray-700 text-3xl font-light ">
+          <p className="text-gray-700 text-xl font-light ">
             {categoryContent?.description}
           </p>
+          <div className="grid lg:grid-cols-3 md:grid-cols-2 mt-4 gap-6">
+            {produdctListItems?.map((item, index) => {
+              return <ProductCard key={index} {...item} />;
+            })}
+          </div>
         </div>
       </div>
     </div>
