@@ -1,7 +1,9 @@
 import React from "react";
 import SvgFavourite from "../../common/SvgFavourite";
+import { Link } from "react-router-dom";
 
 function ProductCard({
+  id,
   title,
   description,
   price,
@@ -13,11 +15,14 @@ function ProductCard({
   return (
     <div className="card flex flex-col gap-2 items-start w-full  ">
       <div className="img rounded-3xl overflow-hidden h-80  w-full relative border-[0.5px] border-gray-300">
-        <img
-          src={thumbnail}
-          className="w-full h-full object-cover"
-          alt={title}
-        />
+        <Link to={`/product/${id}`}>
+          {" "}
+          <img
+            src={thumbnail}
+            className="w-full h-full object-cover"
+            alt={title}
+          />
+        </Link>
         <button
           onClick={() => console.log("bonjour")}
           className="absolute top-2 right-2"
