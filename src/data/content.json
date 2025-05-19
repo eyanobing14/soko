@@ -273,7 +273,7 @@
     {
       "id": 2,
       "title": "Sweat-shirt noir",
-      "description": "100% coton bio lavé – tissu extra doux et soyeux. Col rond côtelé flexible. Finitions précises sans boulochage ni décoloration. Confort absolu en toute circonstance. Large choix d’impressions HD finition mate.",
+      "description": "100% coton bio lavé – tissu extra doux et soyeux. Col rond côtelé flexible avec finition double couture pour plus de durabilité. Finitions précises sans boulochage ni décoloration, même après plusieurs lavages. Confort absolu en toute circonstance grâce à sa coupe regular et ses poignets élastiques. Large choix d'impressions HD finition mate. Parfait pour un style décontracté ou sportif, ce sweat-shirt est un indispensable de votre garde-robe.",
       "category_id": 2,
       "type_id": 10,
       "brand": "Nike",
@@ -292,7 +292,7 @@
     {
       "id": 13,
       "title": "T-shirt noir homme",
-      "description": "T-shirt noir classique pour homme.",
+      "description": "T-shirt noir classique pour homme en coton peigné de première qualité (180g/m²). Coupe contemporaine et confortable avec col rond renforcé. Le tissu respirant offre un confort optimal tout au long de la journée. Finitions soignées avec doubles coutures aux emmanchures et à l'ourlet. Parfait pour créer un look casual élégant ou comme base pour une tenue plus travaillée.",
       "category_id": 1,
       "type_id": 4,
       "brand": "Nike",
@@ -312,7 +312,7 @@
     {
       "id": 14,
       "title": "Sweat à capuche blanc",
-      "description": "Sweat à capuche blanc confortable pour homme.",
+      "description": "Sweat à capuche blanc confortable pour homme en molleton brossé premium. Doublure en jersey doux pour un maximum de confort. Capuche doublée avec cordon de serrage plat, grandes poches kangourou et bords-côtes aux poignets et à la taille. Confectionné avec un mélange de coton et polyester pour une meilleure durabilité et un entretien facile. Design épuré qui s'accorde parfaitement avec tous les styles.",
       "category_id": 1,
       "type_id": 14,
       "brand": "Adidas",
@@ -322,6 +322,115 @@
       "discount": 15,
       "images": ["white-hoodie1.jpg", "white-hoodie2.jpg"],
       "thumbnail": "../src/assets/img/hoddie.jpeg",
+      "rating": 4.7
+    },
+    {
+      "id": 15,
+      "title": "Sweat-shirt blanc à capuche",
+      "description": "Sweat-shirt blanc élégant avec une coupe moderne. Tissu doux et confortable en coton bio premium. Capuche doublée et poches kangourou spacieuses.",
+      "category_id": 2,
+      "type_id": 10,
+      "brand": "Nike",
+      "price": 54.99,
+      "size": ["S", "M", "L"],
+      "color": ["Blanc"],
+      "discount": 15,
+      "thumbnail": "../src/assets/img/woman-hoodie.jpg",
+      "images": [
+        "../src/assets/img/woman-hoodie.jpg",
+        "../src/assets/img/jeans.jpg",
+        "../src/assets/img/costume.png"
+      ],
+      "rating": 4.3
+    },
+    {
+      "id": 16,
+      "title": "T-shirt sport gris",
+      "description": "T-shirt technique respirant parfait pour le sport. Tissu léger et anti-transpiration, séchage rapide.",
+      "category_id": 1,
+      "type_id": 4,
+      "brand": "Nike",
+      "price": 29.99,
+      "size": ["M", "L", "XL"],
+      "color": ["Gris"],
+      "discount": 0,
+      "images": [
+        "../src/assets/img/shirt-noir.jpg",
+        "../src/assets/img/shirt-noir.jpg"
+      ],
+      "thumbnail": "../src/assets/img/shirt-noir.jpg",
+      "rating": 4.6
+    },
+    {
+      "id": 17,
+      "title": "Sweat à capuche sport",
+      "description": "Sweat à capuche technique pour le sport. Matière respirante et confortable, parfait pour l'entraînement.",
+      "category_id": 1,
+      "type_id": 14,
+      "brand": "Adidas",
+      "price": 64.99,
+      "size": ["M", "L", "XL"],
+      "color": ["Noir"],
+      "discount": 10,
+      "images": [
+        "../src/assets/img/hoddie.jpeg",
+        "../src/assets/img/hoddie.jpeg"
+      ],
+      "thumbnail": "../src/assets/img/hoddie.jpeg",
+      "rating": 4.4
+    },
+    {
+      "id": 18,
+      "title": "Sweat-shirt gris chiné",
+      "description": "Sweat-shirt gris chiné parfait pour un style urbain. Confectionné en coton bio doux avec une coupe moderne et décontractée.",
+      "category_id": 1,
+      "type_id": 14,
+      "brand": "Nike",
+      "price": 49.99,
+      "size": ["M", "L", "XL"],
+      "color": ["Gris"],
+      "discount": 0,
+      "thumbnail": "../src/assets/img/hoddie.jpeg",
+      "images": [
+        "../src/assets/img/hoddie.jpeg",
+        "../src/assets/img/hoddie.jpeg"
+      ],
+      "rating": 4.6
+    },
+    {
+      "id": 19,
+      "title": "T-shirt sportswear",
+      "description": "T-shirt technique moderne parfait pour le sport et les activités outdoor. Tissu respirant et séchage rapide.",
+      "category_id": 1,
+      "type_id": 4,
+      "brand": "Adidas",
+      "price": 34.99,
+      "size": ["S", "M", "L", "XL"],
+      "color": ["Noir", "Blanc"],
+      "discount": 0,
+      "thumbnail": "../src/assets/img/shirt-noir.jpg",
+      "images": [
+        "../src/assets/img/shirt-noir.jpg",
+        "../src/assets/img/shirt-noir.jpg"
+      ],
+      "rating": 4.8
+    },
+    {
+      "id": 20,
+      "title": "Sweat-shirt premium",
+      "description": "Sweat-shirt premium avec finitions soignées. Coupe ajustée et matériaux de haute qualité pour un confort optimal.",
+      "category_id": 1,
+      "type_id": 14,
+      "brand": "Nike",
+      "price": 69.99,
+      "size": ["M", "L", "XL"],
+      "color": ["Blanc"],
+      "discount": 10,
+      "thumbnail": "../src/assets/img/hoddie.jpeg",
+      "images": [
+        "../src/assets/img/hoddie.jpeg",
+        "../src/assets/img/hoddie.jpeg"
+      ],
       "rating": 4.7
     }
   ]
