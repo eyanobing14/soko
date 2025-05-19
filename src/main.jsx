@@ -14,9 +14,9 @@ const router = createBrowserRouter([
     element: <ShopApplicationWrapper />,
     children: [
       { path: "/", element: <Shop /> },
-      { path: "/men", element: <ProductListPage /> },
-      { path: "/womens", element: <ProductListPage /> },
-      { path: "/enfants", element: <ProductListPage /> },
+      { path: "/men", element: <ProductListPage categoryType="HOMMES" /> },
+      { path: "/womens", element: <ProductListPage categoryType="FEMMES" /> },
+      { path: "/enfants", element: <ProductListPage categoryType="ENFANTS" /> },
       {
         path: "/product/:productId",
         element: <ProductDetails />,

@@ -28,7 +28,7 @@ const SizeFilter = ({ sizes, hidleTitle, multi = true, onChange }) => {
           Tailles
         </p>
       )}
-      <div className="flex flex-wrap px-2">
+      <div className="flex flex-wrap ">
         {sizes?.map((item, index) => {
           return (
             <div key={index} className="flex flex-col mr-2">

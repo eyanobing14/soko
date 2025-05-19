@@ -119,32 +119,32 @@
       "description": "Vêtements pour hommes",
       "types": [
         {
-          "id": 1,
+          "type_id": 1,
           "name": "Jeans",
           "description": "Jeans pour hommes"
         },
         {
-          "id": 2,
+          "type_id": 2,
           "name": "Chemises",
           "description": "Chemises pour hommes"
         },
         {
-          "id": 3,
+          "type_id": 3,
           "name": "Shorts",
           "description": "Shorts pour hommes"
         },
         {
-          "id": 4,
+          "type_id": 4,
           "name": "T-shirts",
           "description": "T-shirts pour hommes"
         },
         {
-          "id": 5,
+          "type_id": 5,
           "name": "Sweat-shirts à capuche",
           "description": "Sweat-shirts à capuche pour hommes"
         },
         {
-          "id": 6,
+          "type_id": 6,
           "name": "Costumes",
           "description": "Costumes pour hommes"
         }
@@ -246,22 +246,22 @@
       "description": "Vêtements pour enfants",
       "types": [
         {
-          "id": 15,
+          "type_id": 15,
           "name": "T-shirts",
           "description": "T-shirts pour enfants"
         },
         {
-          "id": 16,
+          "type_id": 16,
           "name": "Shorts",
           "description": "Shorts pour enfants"
         },
         {
-          "id": 17,
+          "type_id": 17,
           "name": "Robes",
           "description": "Robes pour enfants"
         },
         {
-          "id": 18,
+          "type_id": 18,
           "name": "Jeans",
           "description": "Jeans pour enfants"
         }
@@ -281,8 +281,12 @@
       "size": ["S", "M", "L"],
       "color": ["Noir", "Bleu"],
       "discount": 20,
-      "thumbnail": "src/assets/img/woman-hoodie.jpg",
-      "images": ["src/assets/img/jeans.jpg", "src/assets/img/costume.png"],
+      "thumbnail": "../src/assets/img/woman-hoodie.jpg",
+      "images": [
+        "../src/assets/img/woman-hoodie.jpg",
+        "../src/assets/img/jeans.jpg",
+        "../src/assets/img/costume.png"
+      ],
       "rating": 4.5
     },
     {
@@ -296,8 +300,13 @@
       "size": ["M", "L", "XL"],
       "color": ["Noir"],
       "discount": 10,
-      "images": ["src/assets/img/shirt-noir.jpg", "black-tshirt2.jpg"],
-      "thumbnail": "src/assets/img/shirt-noir.jpg",
+      "images": [
+        "../src/assets/img/shirt-noir.jpg",
+        "../src/assets/img/shirt-noir.jpg",
+        "../src/assets/img/shirt-noir.jpg",
+        "../src/assets/img/shirt-noir.jpg"
+      ],
+      "thumbnail": "../src/assets/img/shirt-noir.jpg",
       "rating": 4.5
     },
     {
@@ -312,7 +321,7 @@
       "color": ["Blanc"],
       "discount": 15,
       "images": ["white-hoodie1.jpg", "white-hoodie2.jpg"],
-      "thumbnail": "src/assets/img/hoddie.jpeg",
+      "thumbnail": "../src/assets/img/hoddie.jpeg",
       "rating": 4.7
     }
   ]

@@ -18,19 +18,28 @@ function ProductListPage() {
     return categories?.find((category) => category.path === path);
   }, [path]);
 
-  const colors =
-    categoryContent?.colors || categoryContent?.meta_data?.colors || [];
-
-  const produdctListItems = useMemo(() => {
-    return content?.products?.filter(
-      (product) => product?.category_id === categoryContent?.id
+  // Corrige le filtrage des produits
+  const productListItems = useMemo(() => {
+    if (!categoryContent) return [];
+    return content.products?.filter(
+      (product) => product.category_id === categoryContent.id
     );
   }, [categoryContent]);
+
+  // Debug pour voir les valeurs
+  console.log({
+    path,
+    categoryId: categoryContent?.id,
+    products: productListItems,
+  });
+
+  const colors =
+    categoryContent?.colors || categoryContent?.meta_data?.colors || [];
 
   return (
     <div>
       <div className="flex pt-2 px-10 gap-8">
-        <div className="w-1/4 p-4 flex flex-col gap-4 border-[2px] border-gray-200 rounded-2xl ">
+        <div className="w-1/4 p-4 flex flex-col gap-4 border-[1.6px] border-gray-100 rounded-2xl ">
           {/* Filters */}
           <div className="flex justify-between">
             <p className="text-gray-600">Filtre</p>
@@ -57,9 +66,9 @@ function ProductListPage() {
             {categoryContent?.description}
           </p>
           <div className="grid lg:grid-cols-3 md:grid-cols-2 mt-4 gap-6">
-            {produdctListItems?.map((item, index) => {
-              return <ProductCard key={index} {...item} />;
-            })}
+            {productListItems?.map((item, index) => (
+              <ProductCard key={item.id} {...item} />
+            ))}
           </div>
         </div>
       </div>
