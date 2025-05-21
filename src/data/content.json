@@ -118,36 +118,58 @@
       "path": "/men",
       "description": "Vêtements pour hommes",
       "types": [
-        {
-          "type_id": 1,
-          "name": "Jeans",
-          "description": "Jeans pour hommes"
-        },
-        {
-          "type_id": 2,
-          "name": "Chemises",
-          "description": "Chemises pour hommes"
-        },
-        {
-          "type_id": 3,
-          "name": "Shorts",
-          "description": "Shorts pour hommes"
-        },
-        {
-          "type_id": 4,
-          "name": "T-shirts",
-          "description": "T-shirts pour hommes"
-        },
-        {
-          "type_id": 5,
-          "name": "Sweat-shirts à capuche",
-          "description": "Sweat-shirts à capuche pour hommes"
-        },
-        {
-          "type_id": 6,
-          "name": "Costumes",
-          "description": "Costumes pour hommes"
-        }
+        [
+          {
+            "name": "Jeans",
+            "code": "JEANS",
+            "description": "Jeans pour hommes"
+          },
+          {
+            "name": "Chemises",
+            "code": "CHEMISES",
+            "description": "Chemises pour hommes"
+          },
+          {
+            "name": "Shorts",
+            "code": "SHORTS",
+            "description": "Shorts pour hommes"
+          },
+          {
+            "name": "T-shirts",
+            "code": "TSHIRTS",
+            "description": "T-shirts pour hommes"
+          },
+          {
+            "name": "Sweat-shirts à capuche",
+            "code": "SWEATSHIRTS",
+            "description": "Sweat-shirts à capuche pour hommes"
+          },
+          {
+            "name": "Costumes",
+            "code": "COSTUMES",
+            "description": "Costumes pour hommes"
+          },
+          {
+            "name": "Vestes",
+            "code": "VESTES",
+            "description": "Vestes pour hommes"
+          },
+          {
+            "name": "Pantalons",
+            "code": "PANTALONS",
+            "description": "Pantalons pour hommes"
+          },
+          {
+            "name": "Polos",
+            "code": "POLOS",
+            "description": "Polos pour hommes"
+          },
+          {
+            "name": "Manteaux",
+            "code": "MANTEAUX",
+            "description": "Manteaux pour hommes"
+          }
+        ]
       ],
       "meta_data": {
         "colors": [
@@ -175,49 +197,73 @@
       "description": "Vêtements pour femmes",
       "types": [
         {
-          "type_id": 5,
+          "id": 5,
           "code": "ROBES",
           "name": "Robes"
         },
         {
-          "type_id": 6,
+          "id": 6,
           "code": "CROPTOP",
           "name": "Crop Top"
         },
         {
-          "type_id": 7,
+          "id": 7,
           "code": "SHORTS",
           "name": "Shorts"
         },
         {
-          "type_id": 8,
+          "id": 8,
           "code": "JEANS",
           "name": "Jeans"
         },
         {
-          "type_id": 9,
+          "id": 9,
           "code": "TSHIRTS",
           "name": "T-shirt"
         },
         {
-          "type_id": 10,
+          "id": 10,
           "code": "SWEATSHIRT",
           "name": "Sweat-shirt à capuche"
         },
         {
-          "type_id": 11,
+          "id": 11,
           "code": "TOPS",
           "name": "Tops"
         },
         {
-          "type_id": 12,
+          "id": 12,
           "code": "BOXERS",
           "name": "Boxers"
         },
         {
-          "type_id": 13,
+          "id": 13,
           "code": "KURTIS",
           "name": "Kurtis"
+        },
+        {
+          "id": 14,
+          "code": "JUPES",
+          "name": "Jupes",
+          "description": "Jupes pour femmes"
+        },
+        {
+          "id": 15,
+          "code": "VESTES",
+          "name": "Vestes",
+          "description": "Vestes pour femmes"
+        },
+        {
+          "id": 16,
+          "code": "PANTALONS",
+          "name": "Pantalons",
+          "description": "Pantalons pour femmes"
+        },
+        {
+          "id": 17,
+          "code": "BLOUSES",
+          "name": "Blouses",
+          "description": "Blouses pour femmes"
         }
       ],
       "meta_data": {
@@ -246,27 +292,50 @@
       "description": "Vêtements pour enfants",
       "types": [
         {
-          "type_id": 15,
+          "id": 15,
           "name": "T-shirts",
           "description": "T-shirts pour enfants"
         },
         {
-          "type_id": 16,
+          "id": 16,
           "name": "Shorts",
           "description": "Shorts pour enfants"
         },
         {
-          "type_id": 17,
+          "id": 17,
           "name": "Robes",
           "description": "Robes pour enfants"
         },
         {
-          "type_id": 18,
+          "id": 18,
           "name": "Jeans",
           "description": "Jeans pour enfants"
+        },
+        {
+          "id": 19,
+          "name": "Sweat-shirts",
+          "description": "Sweat-shirts pour enfants"
+        },
+        {
+          "id": 20,
+          "name": "Vestes",
+          "description": "Vestes pour enfants"
+        },
+        {
+          "id": 21,
+          "name": "Pantalons",
+          "description": "Pantalons pour enfants"
+        },
+        {
+          "id": 22,
+          "name": "Pyjamas",
+          "description": "Pyjamas pour enfants"
         }
       ],
-      "meta_data": {}
+      "meta_data": {
+        "colors": ["Noir", "Blanc", "Bleu", "Rouge", "Jaune", "Vert", "Rose"],
+        "sizes": ["XS", "S", "M", "L"]
+      }
     }
   ],
   "products": [
@@ -320,7 +389,10 @@
       "size": ["M", "L", "XL"],
       "color": ["Blanc"],
       "discount": 15,
-      "images": ["white-hoodie1.jpg", "white-hoodie2.jpg"],
+      "images": [
+        "../src/assets/img/hoddie.jpeg",
+        "../src/assets/img/hoddie.jpeg"
+      ],
       "thumbnail": "../src/assets/img/hoddie.jpeg",
       "rating": 4.7
     },

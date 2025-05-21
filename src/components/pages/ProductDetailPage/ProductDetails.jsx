@@ -10,6 +10,7 @@ import SvgCreditCard from "../../common/SvgCreditCard.jsx";
 import SvgCloth from "../../common/SvgCloth.jsx";
 import SvgShipping from "../../common/SvgShipping.jsx";
 import SvgReturn from "../../common/SvgReturn.jsx";
+import Footer from "../../Footer/Footer.jsx";
 
 import SectionHeading from "../../Sections/SecrionHeading/SectionHeading.jsx";
 import ProductCard from "../ProductlistPage/ProductCard";
@@ -41,9 +42,7 @@ const ProductDetails = () => {
   const [image, setImage] = useState(product?.images[0] ?? product?.thumbnail);
 
   const productListItems = useMemo(() => {
-    return content?.products?.filter(
-      (item) => item?.type_id === product?.type_id_id
-    );
+    return content?.products?.filter((item) => item?.id === product?.id);
   }, [product]);
 
   const productCategory = useMemo(() => {
@@ -67,7 +66,7 @@ const ProductDetails = () => {
       ?.filter(
         (p) =>
           p.category_id === product?.category_id && // Même catégorie
-          p.type_id === product?.type_id && // Même type
+          p.id === product?.id && // Même type
           p.id !== product?.id // Exclure le produit actuel
       )
       .slice(0, 3); // Limiter à 3 produits
@@ -174,6 +173,7 @@ const ProductDetails = () => {
           {!similarProducts?.length && <p>Pas de aproduits Similaires</p>}
         </div>
       </div>
+      <Footer content={content?.footer} />
     </>
   );
 };

@@ -20,20 +20,20 @@ function Navigation() {
 
   return (
     <nav
-      className={`flex items-center mb-4 px-10 justify-between sticky top-0 bg-white z-50 ${
+      className={`flex items-center mb-4 px-16 justify-between sticky top-0 bg-white z-50 ${
         isScrolled ? "" : ""
       }`}
     >
       <div className="   ">
         {/*Logo*/}
         <a href="/">
-          <img src={ShopEase} alt="" className="h-14" />
+          <img src={ShopEase} alt="" className="h-12" />
         </a>
       </div>
       <div className="flex items-center py-4  justify-between gap-20">
         <div className="flex flex-wrap items-center gap-10 flex-1 ">
           {/*NavItems*/}
-          <ul className="text-sm flex gap-8 nav-items">
+          <ul className="text flex gap-8 nav-items">
             <li className="text-gray-600 hover:text-black">
               <NavLink
                 to="/"
@@ -68,7 +68,7 @@ function Navigation() {
             </li>
           </ul>
         </div>
-        <div className="flex justify-center ">
+        <div className="flex justify-center mr-[-16px]">
           {/*SearchBar*/}
           <div className="border-2 pl-2 pr-6 py-2 border-gray-300 rounded-3xl flex overflow-hidden hover:border-pink-700 active:border-pink-700 ">
             <div className="flex items-center justify-between   gap-1.5 border-0.5">

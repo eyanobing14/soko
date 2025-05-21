@@ -7,7 +7,7 @@ const Category = ({ title, data }) => {
   return (
     <>
       <SectionHeading title={title} />
-      <div className="flex mb-8 mt-[-16px] py-4 gap-4 px-16">
+      <div className="grid grid-cols-3 mb-8 mt-[-16px] py-4 gap-4 px-16">
         {data &&
           data.map((item, index) => {
             return (

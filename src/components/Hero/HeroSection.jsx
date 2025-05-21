@@ -11,7 +11,7 @@ function HeroSection() {
             <span className="text-gray-400">meilleures offres</span>, dès
             maintenant!
           </h1>
-          <p className="text-gray-400 text-lg font-light tracking-[-0.24px] leading-6">
+          <p className="text-gray-500 text-[16px] font-light tracking-[0.4px] leading-6">
             Découvrez une large gamme de produits de qualité à des prix
             imbattables. Livraison rapide et service client exceptionnel.
           </p>
