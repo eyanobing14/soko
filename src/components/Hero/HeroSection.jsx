@@ -1,14 +1,14 @@
 import React from "react";
-import HeroImg from "../../assets/img/Hero.png"; // Import your image here
+import HeroImg from "../../assets/img/sac.png"; // Import your image here
 
 function HeroSection() {
   return (
-    <div className="grid grid-cols-2 items-center   gap-4 px-16 ">
+    <div className="grid grid-cols-2 items-center  gap-4 px-16 ">
       <div className=" flex flex-col gap-6">
         <div className="flex flex-col gap-4">
           <h1 className="text-6xl font-light text-gray-7900  leading-14 tracking-[-1px] ">
             Profitez des{" "}
-            <span className="text-gray-400">meilleures offres</span>, dès
+            <span className="text-rose-400">meilleures offres</span>, dès
             maintenant!
           </h1>
           <p className="text-gray-500 text-[16px] font-light tracking-[0.4px] leading-6">

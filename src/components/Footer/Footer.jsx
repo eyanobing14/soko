@@ -4,7 +4,7 @@ import FbIcon from "../common/FbIcon";
 import InstaIcon from "../common/InstaIcon";
 function Footer({ content }) {
   return (
-    <div className=" px-16 mt-4 flex flex-col ">
+    <div className=" px-16 mt-4 flex flex-col bg-gray-100 pt-4">
       <div className="self-center mb-4">
         {/*Logo*/}
         <a href="/">

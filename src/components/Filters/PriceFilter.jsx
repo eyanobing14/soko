@@ -1,13 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import RangeSlider from "react-range-slider-input";
 import "react-range-slider-input/dist/style.css";
 import "./PriceFilter.css";
 
-const PriceFilter = () => {
-  const [range, setRange] = useState({
-    min: 10,
-    max: 250,
-  });
+const PriceFilter = ({ range = { min: 10, max: 250 }, onChange }) => {
+  const [localRange, setLocalRange] = useState(range);
+
+  useEffect(() => {
+    setLocalRange(range);
+  }, [range]);
+
+  const handleInput = (values) => {
+    const newRange = { min: values[0], max: values[1] };
+    setLocalRange(newRange);
+    onChange && onChange(newRange);
+  };
+
   return (
     <div className="flex flex-col mb-4">
       <p className="text-[16px] text-gray-900 font-light mt-5 mb-5">Prix</p>
@@ -15,13 +23,9 @@ const PriceFilter = () => {
         className={"custom-range-slider"}
         min={0}
         max={500}
-        defaultValue={[range.min, range.max]}
-        onInput={(values) =>
-          setRange({
-            min: values[0],
-            max: values[1],
-          })
-        }
+        defaultValue={[localRange.min, localRange.max]}
+        value={[localRange.min, localRange.max]}
+        onInput={handleInput}
       />
 
       <div className="flex justify-between">
@@ -29,7 +33,7 @@ const PriceFilter = () => {
           <p className="pl-4 text-gray-600">$</p>{" "}
           <input
             type="number"
-            value={range?.min}
+            value={localRange?.min}
             className="outline-none px-4 text-gray-600"
             min={0}
             max="499"
@@ -41,7 +45,7 @@ const PriceFilter = () => {
           <p className="pl-4 text-gray-600">$</p>{" "}
           <input
             type="number"
-            value={range?.max}
+            value={localRange?.max}
             className="outline-none px-4 text-gray-600"
             min={0}
             max="500"

@@ -41,32 +41,34 @@ const items = [
 function Nouveau() {
   return (
     <>
-      <SectionHeading
-        title={"Nouveautés"}
-        ctaText={
-          "Ne manquez pas les nouveautés qui pourraient devenir vos prochains coups de cœur !"
-        }
-      />
-      <div className="px-16 relative z-0 mb-8 mt-[-20px]">
-        <Carousel
-          responsive={responsive}
-          infinite={true}
-          autoPlay={false}
-          swipeable={true}
-          draggable={true}
-          partialVisible={false}
-          showDots={true}
-          className="py-4"
-          itemClass="px-4"
-          containerClass="carousel-container"
-          dotListClass="custom-dot-list-style"
-          renderDotsOutside={true}
-          customTransition="transform 500ms ease-in-out"
-        >
-          {items.map((item, index) => (
-            <Card key={index} title={item.title} imagePath={item.imagePath} />
-          ))}
-        </Carousel>
+      <div className="pb-4">
+        <SectionHeading
+          title={"Nouveautés"}
+          ctaText={
+            "Ne manquez pas les nouveautés qui pourraient devenir vos prochains coups de cœur !"
+          }
+        />
+        <div className="px-16 relative z-0 mb-8 mt-[-20px]">
+          <Carousel
+            responsive={responsive}
+            infinite={true}
+            autoPlay={false}
+            swipeable={true}
+            draggable={true}
+            partialVisible={false}
+            showDots={true}
+            className="py-4"
+            itemClass="px-4"
+            containerClass="carousel-container"
+            dotListClass="custom-dot-list-style"
+            renderDotsOutside={true}
+            customTransition="transform 500ms ease-in-out"
+          >
+            {items.map((item, index) => (
+              <Card key={index} title={item.title} imagePath={item.imagePath} />
+            ))}
+          </Carousel>
+        </div>
       </div>
     </>
   );
