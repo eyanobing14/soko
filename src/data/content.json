@@ -184,7 +184,23 @@
           "Gris clair",
           "Jaune",
           "Rose",
-          "Vert"
+          "Vert",
+          "Beige",
+          "Crème",
+          "Marron",
+          "Chocolat",
+          "Camel",
+          "Bleu clair",
+          "Kaki",
+          "Vert olive",
+          "Bordeaux",
+          "Corail",
+          "Turquoise",
+          "Bleu marine",
+          "Taupe",
+          "Écru",
+          "Sable",
+          "Ocre"
         ],
         "sizes": ["S", "M", "L", "XL", "XXL"]
       }
