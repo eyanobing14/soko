@@ -48,7 +48,7 @@ function OrderConfirmation() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="flex-1 px-4 sm:px-8 lg:px-16 py-16">
+      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-16">
         <div className="max-w-lg mx-auto text-center">
           <div className="text-6xl mb-6" aria-hidden="true">
             ✅
@@ -61,7 +61,9 @@ function OrderConfirmation() {
           </p>
 
           {isLoading && (
-            <p className="text-gray-500 mt-6">Chargement de la commande...</p>
+            <p className="text-gray-600 mt-6" role="status" aria-live="polite">
+              Chargement de la commande...
+            </p>
           )}
 
           {error && (
@@ -71,7 +73,7 @@ function OrderConfirmation() {
           )}
 
           {order && (
-            <div className="mt-6 border border-gray-200 rounded-2xl p-6 text-left space-y-3">
+            <div className="mt-6 border border-gray-200 rounded-2xl p-6 text-left space-y-3" role="status" aria-live="polite">
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">Numéro</span>
                 <span className="font-mono text-gray-900">
@@ -109,7 +111,7 @@ function OrderConfirmation() {
 
           <div className="bg-gray-50 rounded-2xl p-6 my-8">
             <p className="text-gray-600 mb-2">
-              📦 Livraison estimée sous 7 jours.
+              <span aria-hidden="true">📦 </span>Livraison estimée sous 7 jours.
             </p>
             <p className="text-gray-600">
               Suivez l'avancement dans « Mes commandes ».
@@ -130,7 +132,7 @@ function OrderConfirmation() {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

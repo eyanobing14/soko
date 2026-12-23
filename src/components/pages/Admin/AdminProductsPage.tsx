@@ -209,6 +209,7 @@ function AdminProductsPage() {
         <h2 className="text-xl font-medium text-gray-900">Produits</h2>
         {!showForm && (
           <button
+            type="button"
             onClick={startAdd}
             disabled={categories.length === 0}
             className="text-sm bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 disabled:opacity-50"
@@ -230,7 +231,7 @@ function AdminProductsPage() {
         </p>
       )}
       {message && (
-        <p role="status" className="p-3 rounded-lg bg-green-100 text-green-700 text-sm mb-4">
+        <p role="status" aria-live="polite" className="p-3 rounded-lg bg-green-100 text-green-700 text-sm mb-4">
           {message}
         </p>
       )}
@@ -418,7 +419,7 @@ function AdminProductsPage() {
                           })
                         }
                         aria-label="Retirer cette variante"
-                        className="text-red-500 hover:text-red-700 text-sm px-2"
+                        className="text-red-600 hover:text-red-700 text-sm px-2"
                       >
                         ✕
                       </button>
@@ -430,7 +431,7 @@ function AdminProductsPage() {
           )}
 
           {editingId && (
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Les variantes et le stock ne se modifient pas depuis ce formulaire.
             </p>
           )}
@@ -459,12 +460,17 @@ function AdminProductsPage() {
       )}
 
       {isLoading ? (
-        <p className="text-gray-500">Chargement...</p>
+        <p className="text-gray-600" role="status" aria-live="polite">Chargement...</p>
       ) : products.length === 0 ? (
-        <p className="text-gray-500">Aucun produit.</p>
+        <div className="text-center py-12 border border-dashed border-gray-300 rounded-2xl">
+          <p className="text-gray-600">
+            Aucun produit pour le moment. Ajoutez un produit pour commencer.
+          </p>
+        </div>
       ) : (
         <div className="overflow-x-auto border border-gray-200 rounded-2xl">
           <table className="min-w-full text-sm">
+            <caption className="sr-only">Liste des produits</caption>
             <thead className="bg-gray-50 text-left text-gray-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Produit</th>
@@ -493,14 +499,16 @@ function AdminProductsPage() {
                   <td className="px-4 py-3">
                     <div className="flex gap-3">
                       <button
+                        type="button"
                         onClick={() => startEdit(product)}
                         className="text-gray-600 hover:text-black underline"
                       >
                         Modifier
                       </button>
                       <button
+                        type="button"
                         onClick={() => handleDelete(product)}
-                        className="text-red-500 hover:text-red-700 underline"
+                        className="text-red-600 hover:text-red-700 underline"
                       >
                         Supprimer
                       </button>

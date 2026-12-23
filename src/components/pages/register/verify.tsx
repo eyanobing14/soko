@@ -28,9 +28,9 @@ function Verify() {
 
   return (
     <div className="px-18 py-12">
-      <p className="font-bold text-gray-500 text-center text-3xl tracking-[0.1px] mb-4">
+      <h1 className="font-bold text-gray-700 text-center text-3xl tracking-[0.1px] mb-4">
         Vérification du compte
-      </p>
+      </h1>
       <p className="text-center text-gray-600 mb-4">
         Un code à 6 chiffres a été envoyé à{" "}
         <span className="font-semibold">{email}</span>
@@ -57,7 +57,7 @@ function Verify() {
         <CtaBtn ctaText="Valider" />
       </form>
       {error && (
-        <p role="alert" className="text-red-500 mt-2 text-center">
+        <p role="alert" className="text-red-600 mt-2 text-center">
           {error}
         </p>
       )}

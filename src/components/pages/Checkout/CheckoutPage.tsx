@@ -5,6 +5,7 @@ import { clearCart } from "@/store/features/cartSlice";
 import { orderAPI } from "@/api/OrderService";
 import { refreshServerCart } from "@/utils/cartHelpers";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { validateAddress } from "@/utils/validation";
 import Footer from "@/components/Footer/Footer";
 import { PAYMENT_METHODS } from "@/utils/constants";
 import type { Address } from "@/types";
@@ -54,17 +55,9 @@ function CheckoutPage() {
 
   const handleCreateAddress = async () => {
     setAddressError("");
-    if (
-      !newAddress.street.trim() ||
-      !newAddress.city.trim() ||
-      !newAddress.state.trim() ||
-      !newAddress.zipCode.trim() ||
-      !newAddress.phoneNumber.trim() ||
-      !newAddress.country.trim()
-    ) {
-      setAddressError(
-        "Veuillez remplir tous les champs : rue, ville, État, code postal, téléphone et pays."
-      );
+    const validationError = validateAddress(newAddress);
+    if (validationError) {
+      setAddressError(validationError);
       return;
     }
     setIsSavingAddress(true);
@@ -108,9 +101,12 @@ function CheckoutPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
+      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-3xl font-light text-gray-900 mb-8">Paiement</h1>
+          <h1 className="text-3xl font-light text-gray-900 mb-2">Paiement</h1>
+          <p className="text-gray-600 mb-8">
+            Choisissez une adresse de livraison et un moyen de paiement.
+          </p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-6">
               <div className="border border-gray-200 rounded-2xl p-6">
@@ -119,7 +115,7 @@ function CheckoutPage() {
                   <div className="space-y-3">
                     {addresses.map((addr) => (
                       <label key={addr.id} className={`flex items-start gap-3 p-4 border rounded-xl cursor-pointer transition-colors ${selectedAddressId === addr.id ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-400"}`}>
-                        <input type="radio" name="address" checked={selectedAddressId === addr.id} onChange={() => setSelectedAddressId(addr.id)} className="mt-1 accent-black" />
+                        <input type="radio" name="address" aria-label={`Livrer à ${addr.street}, ${addr.city}`} checked={selectedAddressId === addr.id} onChange={() => setSelectedAddressId(addr.id)} className="mt-1 accent-black" />
                         <div>
                           <p className="font-medium text-gray-900">{addr.street}</p>
                           <p className="text-sm text-gray-500">{addr.city}, {addr.state} {addr.zipCode}</p>
@@ -127,7 +123,7 @@ function CheckoutPage() {
                         </div>
                       </label>
                     ))}
-                    <button onClick={() => setShowNewAddress(true)} className="text-sm text-gray-500 hover:text-black underline">+ Nouvelle adresse</button>
+                    <button type="button" onClick={() => setShowNewAddress(true)} className="text-sm text-gray-600 hover:text-black underline">+ Nouvelle adresse</button>
                   </div>
                 )}
                 {showNewAddress && (
@@ -157,7 +153,7 @@ function CheckoutPage() {
                       <input id="checkout-phone" type="tel" placeholder="Téléphone" value={newAddress.phoneNumber} onChange={(e) => setNewAddress({ ...newAddress, phoneNumber: e.target.value })} required className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
                     </div>
                     {addressError && (
-                      <p role="alert" className="sm:col-span-2 text-sm text-red-600">{addressError}</p>
+                      <p role="alert" aria-live="assertive" className="sm:col-span-2 text-sm text-red-700">{addressError}</p>
                     )}
                     <div className="col-span-1 sm:col-span-2 flex gap-2">
                       <button type="button" onClick={handleCreateAddress} disabled={isSavingAddress} className="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 disabled:opacity-50">{isSavingAddress ? "Enregistrement..." : "Enregistrer"}</button>
@@ -171,7 +167,7 @@ function CheckoutPage() {
                 <div className="space-y-3">
                   {PAYMENT_METHODS.map((method) => (
                     <label key={method.id} className={`flex items-center gap-3 p-4 border rounded-xl cursor-pointer transition-colors ${paymentMethod === method.id ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-400"}`}>
-                      <input type="radio" name="payment" checked={paymentMethod === method.id} onChange={() => setPaymentMethod(method.id)} className="accent-black" />
+                                              <input type="radio" name="payment" aria-label={`Payer par ${method.label}`} checked={paymentMethod === method.id} onChange={() => setPaymentMethod(method.id)} className="accent-black" />
                       <span className="text-lg">{method.icon}</span>
                       <span className="text-gray-700">{method.label}</span>
                     </label>
@@ -185,12 +181,16 @@ function CheckoutPage() {
                 {cartItems.map((item) => (
                   <div key={item.variant.id} className="flex justify-between items-center">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden">
-                        <img src={item.product.resources?.[0]?.url || undefined} alt={item.product.name} className="w-full h-full object-cover" />
+                      <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center">
+                        {item.product.resources?.[0]?.url ? (
+                          <img src={item.product.resources[0].url} alt={item.product.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <span aria-hidden="true">🛍️</span>
+                        )}
                       </div>
                       <div>
                         <p className="text-sm font-medium text-gray-900">{item.product.name}</p>
-                        <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
+                        <p className="text-xs text-gray-600">Quantité : {item.quantity}</p>
                       </div>
                     </div>
                     <p className="text-sm font-medium text-gray-900">${item.price * item.quantity}</p>
@@ -199,21 +199,21 @@ function CheckoutPage() {
               </div>
               <div className="border-t border-gray-200 pt-4 space-y-2">
                 <div className="flex justify-between"><span className="text-gray-600">Sous-total</span><span className="text-gray-900">${cartTotal}</span></div>
-                <div className="flex justify-between"><span className="text-gray-600">Livraison</span><span className="text-green-600">Gratuite</span></div>
+                <div className="flex justify-between"><span className="text-gray-600">Livraison</span><span className="text-green-700">Gratuite</span></div>
                 <div className="flex justify-between border-t border-gray-200 pt-2"><span className="font-medium text-gray-900">Total</span><span className="font-medium text-gray-900">${cartTotal}</span></div>
               </div>
               {error && (
-                <p role="alert" className="mt-4 p-3 rounded-lg bg-red-100 text-red-700 text-sm">
+                <p role="alert" aria-live="assertive" className="mt-4 p-3 rounded-lg bg-red-100 text-red-700 text-sm">
                   {error}
                 </p>
               )}
-              <button onClick={handleCheckout} disabled={isProcessing || !selectedAddressId} className="w-full mt-6 py-4 bg-black text-white rounded-3xl text-lg font-medium hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              <button type="button" onClick={handleCheckout} disabled={isProcessing || !selectedAddressId} className="w-full mt-6 py-4 bg-black text-white rounded-3xl text-lg font-medium hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                 {isProcessing ? "Traitement..." : "Confirmer la commande"}
               </button>
             </div>
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

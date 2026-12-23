@@ -24,7 +24,7 @@ const Breadcrumb = ({ links }: BreadcrumbProps) => {
             </Link>
             {links.length - 1 !== index && (
               <svg
-                className="rtl:rotate-180 w-3 h-3 text-gray-400 mx-1"
+                className="rtl:rotate-180 w-3 h-3 text-gray-500 mx-1"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"

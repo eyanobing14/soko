@@ -21,9 +21,9 @@ import type { Product } from "@/types";
 
 const extraSections = [
   { Icon: SvgCreditCard, label: "Paiement sécurisé" },
-  { Icon: SvgCloth, label: "Size & Fit" },
-  { Icon: SvgShipping, label: "Free shipping" },
-  { Icon: SvgReturn, label: "Free Shipping & Returns" },
+  { Icon: SvgCloth, label: "Guide des tailles" },
+  { Icon: SvgShipping, label: "Livraison gratuite" },
+  { Icon: SvgReturn, label: "Retours gratuits" },
 ];
 
 interface ContentCategory {
@@ -208,25 +208,37 @@ const ProductDetails = () => {
               <div className="flex flex-row md:flex-col justify-center h-full">
                 {product.resources?.map((item, index) => (
                   <button
+                    type="button"
+                    aria-label={`Afficher l'image ${index + 1} de ${product.name}`}
                     className="rounded-lg w-fit p-2 mb-2"
                     key={item.id || index}
+                    onClick={() => setImage(item.url)}
                   >
                     <img
                       src={item.url}
                       className="h-[90px] w-[70px] rounded-lg bg-cover bg-center hover:scale-105 hover:border-gray-600 hover:border-2"
-                      alt={`sample-${index}`}
-                      onClick={() => setImage(item.url)}
+                      alt=""
                     />
                   </button>
                 ))}
               </div>
             </div>
             <div className="w-full md:w-[70%] h-72 md:h-full">
-              <img
-                src={image}
-                alt={product.name}
-                className="rounded-2xl overflow-hidden h-full w-full object-cover relative border-[0.5px] border-gray-200 cursor-pointer"
-              />
+              {image ? (
+                <img
+                  src={image}
+                  alt={product.name}
+                  className="rounded-2xl overflow-hidden h-full w-full object-cover relative border-[0.5px] border-gray-200 cursor-pointer"
+                />
+              ) : (
+                <div
+                  className="rounded-2xl h-full w-full border-[0.5px] border-gray-200 bg-gray-100 flex items-center justify-center text-gray-500"
+                  role="img"
+                  aria-label={product.name}
+                >
+                  🛍️
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -240,12 +252,15 @@ const ProductDetails = () => {
 
           <div className="mt-2">
             <div className="flex gap-2">
-              <p className="text-sm bold">Selectionnez une taille</p>
+              <p className="text-sm font-medium">Sélectionnez une taille</p>
             </div>
             <div className="flex flex-wrap gap-4 mt-4">
               {sizesWithQuantities.map(({ size, quantity }) => (
                 <div key={size} className="relative">
                   <button
+                    type="button"
+                    aria-pressed={selectedSizes.includes(size)}
+                    aria-label={`Taille ${size}, ${quantity} en stock`}
                     className={`w-[60px] h-[30px] flex items-center justify-center border rounded-lg
                       ${
                         selectedSizes.includes(size)
@@ -270,7 +285,7 @@ const ProductDetails = () => {
           </div>
 
           <div className="mt-2">
-            <p className="text-sm bold">Couleurs Disponibles</p>
+                          <p className="text-sm font-medium">Couleurs disponibles</p>
             <div className="flex pt-2">
               {colorQuantities.map((color, index) => (
                 <div key={index} className="flex items-center mr-4">
@@ -280,6 +295,8 @@ const ProductDetails = () => {
                       background: colorSelector[color as keyof typeof colorSelector],
                     }}
                     title={color}
+                    aria-label={`Couleur ${color}`}
+                    role="img"
                   />
                 </div>
               ))}
@@ -295,6 +312,7 @@ const ProductDetails = () => {
             {cartMessage && (
               <p
                 role={cartMessage.type === "error" ? "alert" : "status"}
+                aria-live={cartMessage.type === "error" ? "assertive" : "polite"}
                 className={`mt-2 text-sm ${
                   cartMessage.type === "error"
                     ? "text-red-600"
@@ -353,14 +371,18 @@ const ProductDetails = () => {
               to={`/product/${item.slug}`}
               className="block transition-all hover:opacity-95"
               onClick={() => {
-                setImage(item.resources?.[0]?.url || "");
+                setImage(
+                  item.resources?.[0]?.url || product.resources?.[0]?.url || ""
+                );
                 window.scrollTo(0, 0);
               }}
             >
               <ProductCard {...item} />
             </Link>
           ))}
-          {!similarProducts.length && <p>Pas de produits Similaires</p>}
+          {!similarProducts.length && (
+            <p className="text-gray-600">Aucun produit similaire pour le moment.</p>
+          )}
         </div>
       </div>
       <Footer content={(content as any)?.footer} />

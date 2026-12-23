@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import "./Shop.css";
 import Shop from "./Shop";
 import ShopApplicationWrapper from "./components/pages/ShopApplicationWrapper";
 import ProductListPage from "./components/pages/ProductlistPage/ProductListPage";

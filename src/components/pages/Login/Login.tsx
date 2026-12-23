@@ -50,11 +50,11 @@ function Login() {
 
   return (
     <div className="px-18 py-12">
-      <p className="font-bold text-gray-700 text-center text-3xl tracking-[0.1px] mb-4">
-        Se Connecter
-      </p>
+      <h1 className="font-bold text-gray-700 text-center text-3xl tracking-[0.1px] mb-4">
+        Se connecter
+      </h1>
       <GoogleSignin />
-      <p className="text-center text-gray-400 mt-4"> Ou</p>
+      <p className="text-center text-gray-500 mt-4"> Ou</p>
       <form
         onSubmit={handleSubmit}
         className="flex flex-col gap-4 mt-4 max-w-md mx-auto"
@@ -94,7 +94,7 @@ function Login() {
         <CtaBtn ctaText={isSubmitting ? "Connexion..." : "Se connecter"} />
       </form>
       {error && (
-        <p role="alert" className="text-red-500 mt-2 text-center">
+        <p role="alert" className="text-red-600 mt-2 text-center">
           {error}
         </p>
       )}

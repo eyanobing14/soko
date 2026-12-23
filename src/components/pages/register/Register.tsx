@@ -57,11 +57,11 @@ function Register() {
 
   return (
     <div className="px-18 py-12">
-      <p className="font-bold text-gray-700 text-center text-3xl tracking-[0.1px] mb-4">
+      <h1 className="font-bold text-gray-700 text-center text-3xl tracking-[0.1px] mb-4">
         Créer un compte
-      </p>
+      </h1>
       <GoogleSignin />
-      <p className="text-center text-gray-400 mt-4"> Ou</p>
+      <p className="text-center text-gray-500 mt-4"> Ou</p>
       <form
         onSubmit={handleSubmit}
         className="flex flex-col gap-4 mt-4 max-w-md mx-auto"
@@ -149,12 +149,12 @@ function Register() {
         <CtaBtn ctaText="Créer mon compte" />
       </form>
       {error && (
-        <p role="alert" className="text-red-500 mt-2 text-center">
+        <p role="alert" className="text-red-600 mt-2 text-center">
           {error}
         </p>
       )}
       {success && (
-        <div className="text-green-600 text-center mt-4">
+        <div className="text-green-700 text-center mt-4" role="status" aria-live="polite">
           Compte créé ! Un code de vérification a été envoyé à votre email.
           <br />
           <Link

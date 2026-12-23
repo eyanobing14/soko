@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { orderAPI, type AddressInput } from "@/api/OrderService";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { validateAddress } from "@/utils/validation";
 import type { Address } from "@/types";
 
 const emptyAddress: AddressInput = {
@@ -10,20 +11,6 @@ const emptyAddress: AddressInput = {
   zipCode: "",
   phoneNumber: "",
   country: "RD Congo",
-};
-
-const validate = (address: AddressInput): string => {
-  if (
-    !address.street.trim() ||
-    !address.city.trim() ||
-    !address.state.trim() ||
-    !address.zipCode.trim() ||
-    !address.phoneNumber?.trim() ||
-    !address.country?.trim()
-  ) {
-    return "Veuillez remplir tous les champs : rue, ville, État, code postal, téléphone et pays.";
-  }
-  return "";
 };
 
 function ProfileAddresses() {
@@ -76,7 +63,7 @@ function ProfileAddresses() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const validationError = validate(form);
+    const validationError = validateAddress(form);
     if (validationError) {
       setMessage({ text: validationError, type: "error" });
       return;
@@ -124,11 +111,12 @@ function ProfileAddresses() {
   };
 
   return (
-    <div className="mt-8 bg-white border border-gray-200 rounded-2xl p-8">
-      <div className="flex justify-between items-center mb-6">
+    <section className="mt-8 bg-white border border-gray-200 rounded-2xl p-6 sm:p-8">
+      <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
         <h2 className="text-xl font-medium text-gray-800">Mes adresses</h2>
         {!showForm && (
           <button
+            type="button"
             onClick={startAdd}
             className="text-sm bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800"
           >
@@ -140,6 +128,7 @@ function ProfileAddresses() {
       {message && (
         <p
           role={message.type === "error" ? "alert" : "status"}
+          aria-live={message.type === "error" ? "assertive" : "polite"}
           className={`p-3 rounded-lg mb-4 text-sm ${
             message.type === "success"
               ? "bg-green-100 text-green-700"
@@ -151,23 +140,32 @@ function ProfileAddresses() {
       )}
 
       {isLoading ? (
-        <p className="text-gray-500 text-sm">Chargement des adresses...</p>
+        <p className="text-gray-600 text-sm" role="status" aria-live="polite">
+          Chargement des adresses...
+        </p>
       ) : addresses.length === 0 && !showForm ? (
-        <p className="text-gray-500 text-sm">Aucune adresse enregistrée.</p>
+        <div className="text-center py-8 border border-dashed border-gray-300 rounded-xl">
+          <p className="text-gray-600 text-sm mb-1">
+            Aucune adresse enregistrée.
+          </p>
+          <p className="text-gray-500 text-sm">
+            Ajoutez une adresse pour livrer vos commandes.
+          </p>
+        </div>
       ) : (
-        <div className="space-y-3">
+        <ul className="space-y-3">
           {addresses.map((address) => (
-            <div
+            <li
               key={address.id}
-              className="border border-gray-200 rounded-xl p-4 flex justify-between items-start gap-4"
+              className="border border-gray-200 rounded-xl p-4 flex flex-wrap justify-between items-start gap-4"
             >
               <div className="text-sm">
                 <p className="font-medium text-gray-900">{address.street}</p>
-                <p className="text-gray-500">
+                <p className="text-gray-600">
                   {address.city}, {address.state} {address.zipCode}
                 </p>
                 {(address.country || address.phoneNumber) && (
-                  <p className="text-gray-500">
+                  <p className="text-gray-600">
                     {[address.country, address.phoneNumber]
                       .filter(Boolean)
                       .join(" • ")}
@@ -176,27 +174,31 @@ function ProfileAddresses() {
               </div>
               <div className="flex gap-3 text-sm">
                 <button
+                  type="button"
                   onClick={() => startEdit(address)}
+                  aria-label={`Modifier l'adresse ${address.street}`}
                   className="text-gray-600 hover:text-black underline"
                 >
                   Modifier
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleDelete(address.id)}
-                  className="text-red-500 hover:text-red-700 underline"
+                  aria-label={`Supprimer l'adresse ${address.street}`}
+                  className="text-red-600 hover:text-red-700 underline"
                 >
                   Supprimer
                 </button>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       {showForm && (
         <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <label htmlFor="addr-street" className="block text-sm text-gray-500 mb-1">
+            <label htmlFor="addr-street" className="block text-sm text-gray-600 mb-1">
               Rue
             </label>
             <input
@@ -209,7 +211,7 @@ function ProfileAddresses() {
             />
           </div>
           <div>
-            <label htmlFor="addr-city" className="block text-sm text-gray-500 mb-1">
+            <label htmlFor="addr-city" className="block text-sm text-gray-600 mb-1">
               Ville
             </label>
             <input
@@ -222,7 +224,7 @@ function ProfileAddresses() {
             />
           </div>
           <div>
-            <label htmlFor="addr-state" className="block text-sm text-gray-500 mb-1">
+            <label htmlFor="addr-state" className="block text-sm text-gray-600 mb-1">
               État / Province
             </label>
             <input
@@ -235,7 +237,7 @@ function ProfileAddresses() {
             />
           </div>
           <div>
-            <label htmlFor="addr-zip" className="block text-sm text-gray-500 mb-1">
+            <label htmlFor="addr-zip" className="block text-sm text-gray-600 mb-1">
               Code postal
             </label>
             <input
@@ -248,7 +250,7 @@ function ProfileAddresses() {
             />
           </div>
           <div>
-            <label htmlFor="addr-country" className="block text-sm text-gray-500 mb-1">
+            <label htmlFor="addr-country" className="block text-sm text-gray-600 mb-1">
               Pays
             </label>
             <input
@@ -261,7 +263,7 @@ function ProfileAddresses() {
             />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="addr-phone" className="block text-sm text-gray-500 mb-1">
+            <label htmlFor="addr-phone" className="block text-sm text-gray-600 mb-1">
               Téléphone
             </label>
             <input
@@ -295,7 +297,7 @@ function ProfileAddresses() {
           </div>
         </form>
       )}
-    </div>
+    </section>
   );
 }
 

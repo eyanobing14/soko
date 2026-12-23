@@ -20,8 +20,8 @@ function Footer({ content }: FooterProps) {
   return (
     <div className="px-4 sm:px-8 lg:px-16 mt-4 flex flex-col bg-gray-100 pt-4">
       <div className="self-center mb-4">
-        <a href="/">
-          <h1 className="text-2xl font-bold text-gray-800">SOKO</h1>
+        <a href="/" aria-label="SOKO, retour à l'accueil">
+          <p className="text-2xl font-bold text-gray-800">SOKO</p>
         </a>
       </div>
       <div className="flex flex-col sm:flex-row flex-wrap border-b-[2px] border-b-gray-100 p-4 sm:p-6 gap-6 sm:gap-4 justify-between text-gray-700">
@@ -33,7 +33,7 @@ function Footer({ content }: FooterProps) {
             {item.list?.map((listitem, idx) => (
               <a
                 key={idx}
-                className="flex flex-col box text-gray-400 font-medium hover:text-gray-800 tracking-[0.16px]"
+                className="flex flex-col box text-gray-500 font-medium hover:text-gray-800 tracking-[0.16px]"
                 href={listitem.path}
               >
                 {listitem.label}
@@ -42,10 +42,10 @@ function Footer({ content }: FooterProps) {
           </div>
         ))}
         <div className="flex gap-2 justify-between self-start sm:self-auto">
-          <a href="/" className="hover:cursor-pointer">
+          <a href="/" aria-label="Facebook Soko" className="hover:cursor-pointer">
             <FbIcon />
           </a>
-          <a href="/" className="hover:cursor-pointer">
+          <a href="/" aria-label="Instagram Soko" className="hover:cursor-pointer">
             <InstaIcon />
           </a>
         </div>

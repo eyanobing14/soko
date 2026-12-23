@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks";
-import "./Shop.css";
 import Footer from "@/components/Footer/Footer";
 import HeroSection from "@/components/Hero/HeroSection";
 import Category from "@/components/Sections/Categories/Category";

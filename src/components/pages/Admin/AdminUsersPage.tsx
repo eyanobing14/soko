@@ -39,12 +39,15 @@ function AdminUsersPage() {
         </p>
       )}
       {isLoading ? (
-        <p className="text-gray-500">Chargement...</p>
+        <p className="text-gray-600" role="status" aria-live="polite">Chargement...</p>
       ) : users.length === 0 ? (
-        <p className="text-gray-500">Aucun utilisateur.</p>
+        <div className="text-center py-12 border border-dashed border-gray-300 rounded-2xl">
+          <p className="text-gray-600">Aucun utilisateur inscrit pour le moment.</p>
+        </div>
       ) : (
         <div className="overflow-x-auto border border-gray-200 rounded-2xl">
           <table className="min-w-full text-sm">
+            <caption className="sr-only">Liste des utilisateurs</caption>
             <thead className="bg-gray-50 text-left text-gray-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Nom</th>

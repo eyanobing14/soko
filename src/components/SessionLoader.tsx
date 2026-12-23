@@ -60,7 +60,11 @@ function SessionLoader({ children }: SessionLoaderProps) {
 
   if (!isReady) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-gray-500">
+      <div
+        className="min-h-screen flex items-center justify-center text-gray-600"
+        role="status"
+        aria-live="polite"
+      >
         Chargement...
       </div>
     );

@@ -8,7 +8,7 @@ interface ProductCardProps extends Product {
 }
 
 function ProductCard({ name, slug, price, rating, brand, resources, categoryType }: ProductCardProps) {
-  const thumbnailUrl = resources?.[0]?.url || "";
+  const thumbnailUrl = resources?.[0]?.url || undefined;
 
   return (
     <div className="card flex flex-col gap-2 items-start w-full">
@@ -21,10 +21,14 @@ function ProductCard({ name, slug, price, rating, brand, resources, categoryType
           />
         </Link>
         <button
+          type="button"
+          aria-label={`Ajouter ${name} aux favoris`}
           onClick={() => console.log("wishlist")}
           className="absolute top-2 right-2"
         >
-          <SvgFavourite />
+          <span aria-hidden="true">
+            <SvgFavourite />
+          </span>
         </button>
       </div>
       <div className="flex justify-between gap-1 px-4 w-full">
@@ -44,6 +48,7 @@ function ProductCard({ name, slug, price, rating, brand, resources, categoryType
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
+              aria-hidden="true"
               className="w-3 h-3 text-yellow-400"
             >
               <path

@@ -70,12 +70,12 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
 
   if (success) {
     return (
-      <div className="bg-green-50 rounded-2xl p-6 text-center" role="status">
+      <div className="bg-green-50 rounded-2xl p-6 text-center" role="status" aria-live="polite">
         <p className="text-green-700 mb-2">✓ Votre avis a été publié !</p>
         <button
           type="button"
           onClick={() => setSuccess(false)}
-          className="text-sm text-green-600 underline hover:text-green-800"
+          className="text-sm text-green-700 underline hover:text-green-800"
         >
           Fermer
         </button>
@@ -88,7 +88,9 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
       <h3 className="text-lg font-medium text-gray-900 mb-4">Laisser un avis</h3>
 
       <div className="mb-4">
-        <span className="block text-sm text-gray-600 mb-2">Note</span>
+        <span id="review-rating-label" className="block text-sm text-gray-600 mb-2">
+          Note
+        </span>
         <RatingStars
           rating={rating}
           size="lg"
@@ -110,11 +112,11 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
           maxLength={2000}
           className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black resize-none"
         />
-        <p className="text-xs text-gray-400 mt-1">{comment.length}/2000</p>
+        <p className="text-xs text-gray-500 mt-1">{comment.length}/2000</p>
       </div>
 
       {error && (
-        <p role="alert" className="text-red-500 text-sm mb-4">
+        <p role="alert" aria-live="assertive" className="text-red-600 text-sm mb-4">
           {error}
         </p>
       )}

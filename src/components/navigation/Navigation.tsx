@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./Navigation.css";
 import { NavLink, Link, useNavigate } from "react-router";
 import { useAppSelector, useAuth } from "@/hooks";
@@ -19,6 +19,7 @@ function Navigation({ variant = "default" }: NavigationProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const cartCount = useAppSelector(selectCartCount);
   const { isAuthenticated, user } = useAuth();
   const isAdmin = user?.roles?.includes("ADMIN") ?? false;
@@ -33,6 +34,18 @@ function Navigation({ variant = "default" }: NavigationProps) {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,6 +72,7 @@ function Navigation({ variant = "default" }: NavigationProps) {
         </button>
         <input
           type="text"
+          aria-label="Rechercher un produit"
           placeholder="Rechercher..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -69,9 +83,9 @@ function Navigation({ variant = "default" }: NavigationProps) {
   );
 
   const icons = (
-    <ul className="flex items-center gap-4">
+    <ul className="flex items-center gap-4" aria-label="Actions du compte">
       <li>
-        <button aria-label="Favoris" className="text-gray-600 hover:text-black">♡</button>
+        <button type="button" aria-label="Favoris" className="text-gray-600 hover:text-black">♡</button>
       </li>
       <li>
         <Link to={isAuthenticated ? "/profile" : "/auth/login"} aria-label="Compte" className="text-gray-600 hover:text-black">👤</Link>
@@ -80,7 +94,7 @@ function Navigation({ variant = "default" }: NavigationProps) {
         <Link to="/cart" aria-label="Panier" className="text-gray-600 hover:text-black relative">
           🛒
           {cartCount > 0 && (
-            <span className="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">{cartCount}</span>
+            <span className="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center" aria-label={`${cartCount} article${cartCount > 1 ? "s" : ""} dans le panier`}>{cartCount}</span>
           )}
         </Link>
       </li>
@@ -88,7 +102,10 @@ function Navigation({ variant = "default" }: NavigationProps) {
   );
 
   return (
-    <nav className={`sticky top-0 z-50 w-full bg-white ${isScrolled ? "shadow-sm" : ""}`}>
+    <nav
+      aria-label="Navigation principale"
+      className={`sticky top-0 z-50 w-full bg-white ${isScrolled ? "shadow-sm" : ""}`}
+    >
       <div className="flex items-center justify-between gap-4 px-4 sm:px-8 lg:px-16 py-3 lg:py-4">
         <div>
           <a href="/">
@@ -136,9 +153,11 @@ function Navigation({ variant = "default" }: NavigationProps) {
           <div className="flex items-center gap-4 lg:hidden">
             {icons}
             <button
+              ref={menuButtonRef}
               type="button"
               aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
               aria-expanded={mobileOpen}
+              aria-controls="menu-mobile"
               onClick={() => setMobileOpen((open) => !open)}
               className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 text-gray-700"
             >
@@ -151,7 +170,10 @@ function Navigation({ variant = "default" }: NavigationProps) {
       </div>
 
       {variant === "default" && mobileOpen && (
-        <div className="lg:hidden border-t border-gray-100 px-4 sm:px-8 py-4 flex flex-col gap-4">
+        <div
+          id="menu-mobile"
+          className="lg:hidden border-t border-gray-100 px-4 sm:px-8 py-4 flex flex-col gap-4"
+        >
           <ul className="flex flex-col gap-3 nav-items">
             {links.map((link) => (
               <li key={link.to} className="text-gray-600 hover:text-black active:text-black">

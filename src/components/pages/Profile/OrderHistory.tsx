@@ -3,7 +3,6 @@ import { useNavigate } from "react-router";
 import { useAuth } from "@/hooks";
 import { orderAPI } from "@/api/OrderService";
 import Footer from "@/components/Footer/Footer";
-import Spinner from "@/components/Spinner/Spinner";
 import { ORDER_STATUS_LABELS } from "@/utils/constants";
 import { getApiErrorMessage } from "@/utils/apiError";
 import type { Order } from "@/types";
@@ -49,14 +48,20 @@ function OrderHistory() {
     }
   };
 
-  if (isLoading) return <Spinner />;
+  if (isLoading) {
+    return (
+      <div className="min-h-[50vh] flex items-center justify-center text-gray-600" role="status" aria-live="polite">
+        Chargement des commandes...
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
+      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-light text-gray-900">Mes Commandes</h1>
+            <h1 className="text-3xl font-light text-gray-900">Mes commandes</h1>
             <button
               onClick={() => navigate("/profile")}
               className="text-sm text-gray-500 hover:text-black underline"
@@ -72,9 +77,12 @@ function OrderHistory() {
           )}
 
           {orders.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-gray-500 text-lg mb-4">
+            <div className="text-center py-16 border border-dashed border-gray-300 rounded-2xl">
+              <p className="text-lg font-medium text-gray-900 mb-2">
                 Aucune commande pour le moment
+              </p>
+              <p className="text-gray-600 mb-6">
+                Vos commandes apparaîtront ici après votre premier achat.
               </p>
               <button
                 onClick={() => navigate("/")}
@@ -99,7 +107,7 @@ function OrderHistory() {
                         {new Date(order.orderDate).toLocaleDateString("fr-FR")}
                       </p>
                       {order.shipmentTrackingNumber && (
-                        <p className="text-xs text-gray-400 mt-1">
+                        <p className="text-xs text-gray-500 mt-1">
                           Suivi : {order.shipmentTrackingNumber}
                         </p>
                       )}
@@ -128,7 +136,7 @@ function OrderHistory() {
                               {item.product?.name || "Produit"}
                             </p>
                             <p className="text-xs text-gray-500">
-                              {item.variant?.color} • {item.variant?.size} • Qty:{" "}
+                              {item.variant?.color} • {item.variant?.size} • Quantité :{" "}
                               {item.quantity}
                             </p>
                           </div>
@@ -144,14 +152,14 @@ function OrderHistory() {
                     <div className="text-sm text-gray-500">
                       <p>{order.orderItemList?.length} article(s)</p>
                       {order.expectedDeliveryDate && (
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-gray-500">
                           Livraison prévue :{" "}
                           {new Date(order.expectedDeliveryDate).toLocaleDateString("fr-FR")}
                         </p>
                       )}
                     </div>
                     <p className="text-lg font-medium text-gray-900">
-                      Total: ${Number(order.totalAmount).toFixed(2)}
+                      Total : ${Number(order.totalAmount).toFixed(2)}
                     </p>
                   </div>
                 </div>
@@ -159,7 +167,7 @@ function OrderHistory() {
             </div>
           )}
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

@@ -16,7 +16,10 @@ function AdminLayout() {
       <Navigation />
       <main className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-3xl font-light text-gray-900 mb-6">Administration</h1>
+          <h1 className="text-3xl font-light text-gray-900 mb-2">Administration</h1>
+          <p className="text-gray-600 mb-6">
+            Gérez les produits, les catégories, les commandes et les utilisateurs.
+          </p>
           <nav className="flex flex-wrap gap-2 border-b border-gray-200 mb-8" aria-label="Sections d'administration">
             {tabs.map((tab) => (
               <NavLink

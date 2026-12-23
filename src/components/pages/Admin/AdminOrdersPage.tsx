@@ -62,14 +62,18 @@ function AdminOrdersPage() {
         </p>
       )}
       {message && (
-        <p role="status" className="p-3 rounded-lg bg-green-100 text-green-700 text-sm mb-4">
+        <p role="status" aria-live="polite" className="p-3 rounded-lg bg-green-100 text-green-700 text-sm mb-4">
           {message}
         </p>
       )}
       {isLoading ? (
-        <p className="text-gray-500">Chargement...</p>
+        <p className="text-gray-600" role="status" aria-live="polite">Chargement...</p>
       ) : orders.length === 0 ? (
-        <p className="text-gray-500">Aucune commande.</p>
+        <div className="text-center py-12 border border-dashed border-gray-300 rounded-2xl">
+          <p className="text-gray-600">
+            Aucune commande pour le moment. Les commandes des clients apparaissent ici.
+          </p>
+        </div>
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (
@@ -83,7 +87,7 @@ function AdminOrdersPage() {
                     {new Date(order.orderDate).toLocaleString("fr-FR")}
                   </p>
                   {order.shipmentTrackingNumber && (
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-gray-500 mt-1">
                       Suivi : {order.shipmentTrackingNumber}
                     </p>
                   )}

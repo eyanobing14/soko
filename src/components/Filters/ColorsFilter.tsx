@@ -64,7 +64,7 @@ const ColorsFilter = ({ colors, selectedColors = [], onChange }: ColorsFilterPro
             />
             <p
               className={`text-[10px] mt-1 ${
-                selectedColors.includes(color) ? "text-black" : "text-gray-400"
+                selectedColors.includes(color) ? "text-black" : "text-gray-500"
               }`}
             >
               {color}

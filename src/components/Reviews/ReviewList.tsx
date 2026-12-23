@@ -48,7 +48,11 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
   };
 
   if (isLoading) {
-    return <div className="text-gray-500 text-center py-8">Chargement des avis...</div>;
+    return (
+      <div className="text-gray-600 text-center py-8" role="status" aria-live="polite">
+        Chargement des avis...
+      </div>
+    );
   }
 
   return (
@@ -82,7 +86,7 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
-                <span className="text-xs text-gray-400 w-8">{count}</span>
+                <span className="text-xs text-gray-500 w-8">{count}</span>
               </div>
             );
           })}
@@ -109,7 +113,7 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
                     </span>
                     <RatingStars rating={review.rating} size="sm" />
                   </div>
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="text-xs text-gray-500 mt-1">
                     {new Date(review.createdAt).toLocaleDateString("fr-FR", {
                       day: "numeric",
                       month: "long",
@@ -119,8 +123,10 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
                 </div>
                 {user && review.user && user.id === review.user.id && (
                   <button
+                    type="button"
                     onClick={() => handleDelete(review.id)}
-                    className="text-xs text-red-400 hover:text-red-600"
+                    aria-label={`Supprimer mon avis sur ce produit`}
+                    className="text-xs text-red-600 hover:text-red-700 underline"
                   >
                     Supprimer
                   </button>

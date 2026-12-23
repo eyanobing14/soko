@@ -67,7 +67,7 @@ function Nouveau() {
               </div>
             ))
           ) : (
-            <div className="text-center text-gray-400 py-8">
+            <div className="text-center text-gray-500 py-8">
               Aucun nouveau produit pour le moment.
             </div>
           )}
