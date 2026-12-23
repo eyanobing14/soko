@@ -49,66 +49,49 @@
   "footer": {
     "items": [
       {
-        "title": "Besoin d'aide",
+        "title": "Boutique",
         "list": [
           {
-            "label": "Nous contacter",
-            "path": "/contact-us"
+            "label": "Accueil",
+            "path": "/"
           },
           {
-            "label": "Suivre ma commande",
-            "path": "/track-order"
+            "label": "Homme",
+            "path": "/men"
           },
           {
-            "label": "Retours & Remboursements",
-            "path": "/refunds"
+            "label": "Femme",
+            "path": "/womens"
           },
           {
-            "label": "FAQ",
-            "path": "/faq"
+            "label": "Enfants",
+            "path": "/enfants"
           },
           {
-            "label": "Carrière",
-            "path": "/career"
+            "label": "Recherche",
+            "path": "/search"
           }
         ]
       },
       {
-        "title": "Entreprise",
+        "title": "Mon compte",
         "list": [
           {
-            "label": "À propos",
-            "path": "/about"
+            "label": "Mon profil",
+            "path": "/profile"
           },
           {
-            "label": "Médias",
-            "path": "/media"
+            "label": "Mes commandes",
+            "path": "/profile/orders"
+          },
+          {
+            "label": "Mon panier",
+            "path": "/cart"
           }
         ]
-      },
-      {
-        "title": "Informations",
-        "list": [
-          {
-            "label": "Conditions générales",
-            "path": "/terms-conditions"
-          },
-          {
-            "label": "Politique de confidentialité",
-            "path": "/policies"
-          },
-          {
-            "label": "Politique de livraison",
-            "path": "/policies"
-          }
-        ]
-      },
-      {
-        "title": "Localisation",
-        "description": "Pays de localisation"
       }
     ],
-    "copyright": "Copyright © 2025 Soko @Mr_Krea14"
+    "copyright": "Copyright © 2026 Soko @Mr_Krea14"
   },
   "categories": [
     {

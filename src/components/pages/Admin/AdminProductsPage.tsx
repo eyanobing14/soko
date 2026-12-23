@@ -9,6 +9,7 @@ import {
 import { categoryAPI } from "@/api/CategoryService";
 import { getApiErrorMessage } from "@/utils/apiError";
 import Modal from "@/components/ui/Modal";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Steps from "@/components/ui/Steps";
 import { IconClose, IconPlus } from "@/components/ui/Icons";
 import type { Category, Product } from "@/types";
@@ -50,7 +51,7 @@ const emptyForm: ProductForm = {
 };
 
 const inputClass =
-  "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-black focus:ring-1 focus:ring-black";
+  "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900  focus:border-black focus:ring-1 focus:ring-black";
 
 function AdminProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -64,6 +65,8 @@ function AdminProductsPage() {
   const [form, setForm] = useState<ProductForm>(emptyForm);
   const [formError, setFormError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<Product | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const load = async () => {
     try {
@@ -248,16 +251,21 @@ function AdminProductsPage() {
     }
   };
 
-  const handleDelete = async (product: Product) => {
-    if (!window.confirm(`Supprimer le produit « ${product.name} » ?`)) return;
+  const handleDelete = async () => {
+    if (!pendingDelete) return;
+    const product = pendingDelete;
     setError("");
     setMessage("");
+    setIsDeleting(true);
     try {
       await deleteProduct(product.id);
       setProducts((prev) => prev.filter((p) => p.id !== product.id));
       setMessage("Produit supprimé.");
+      setPendingDelete(null);
     } catch (err) {
       setError(getApiErrorMessage(err, "Impossible de supprimer le produit."));
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -678,7 +686,7 @@ function AdminProductsPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleDelete(product)}
+                        onClick={() => setPendingDelete(product)}
                         className="text-red-600 hover:text-red-700 underline"
                       >
                         Supprimer
@@ -691,6 +699,18 @@ function AdminProductsPage() {
           </table>
         </div>
       )}
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Supprimer ce produit ?"
+        message={
+          pendingDelete
+            ? `Le produit « ${pendingDelete.name} » sera supprimé définitivement.`
+            : ""
+        }
+        busy={isDeleting}
+        onConfirm={handleDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </section>
   );
 }

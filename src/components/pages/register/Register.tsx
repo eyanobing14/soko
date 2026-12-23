@@ -16,8 +16,7 @@ function Register() {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
-  const [verificationCode, setVerificationCode] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const dispatch = useAppDispatch();
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -26,20 +25,17 @@ function Register() {
     async (e: React.FormEvent) => {
       e.preventDefault();
       setError("");
+      setIsSubmitting(true);
       dispatch(setLoading(true));
       try {
         const res = await register(values);
         if (res?.id || res?.success) {
-          setSuccess(true);
-          setVerificationCode(res.verificationCode ?? "");
-          setTimeout(() => {
-            navigate("/auth/verify", {
-              state: {
-                email: values.email,
-                verificationCode: res.verificationCode,
-              },
-            });
-          }, 2000);
+          navigate("/auth/verify", {
+            state: {
+              email: values.email,
+              verificationCode: res.verificationCode,
+            },
+          });
         } else {
           setError("Erreur lors de l'inscription.");
         }
@@ -47,6 +43,7 @@ function Register() {
         setError(getApiErrorMessage(err, "Erreur lors de l'inscription."));
       } finally {
         dispatch(setLoading(false));
+        setIsSubmitting(false);
       }
     },
     [dispatch, values, navigate, register]
@@ -63,7 +60,7 @@ function Register() {
   );
 
   const inputClass =
-    "w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black";
+    "w-full border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-500  focus:border-black focus:ring-1 focus:ring-black";
 
   return (
     <div>
@@ -183,7 +180,7 @@ function Register() {
               value={values.password}
               required
               onChange={handleOnChange}
-              className={`${inputClass} pr-11`}
+              className={`${inputClass} pr-12`}
             />
             <button
               type="button"
@@ -193,7 +190,7 @@ function Register() {
                   ? "Masquer le mot de passe"
                   : "Afficher le mot de passe"
               }
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-gray-500 hover:text-black rounded-lg"
+              className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center text-gray-500 hover:text-black rounded-lg"
             >
               {showPassword ? (
                 <IconEyeOff className="w-5 h-5" />
@@ -214,37 +211,13 @@ function Register() {
           </p>
         )}
 
-        {success && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="p-3 rounded-lg bg-green-100 text-green-700 text-sm space-y-1"
-          >
-            <p>
-              Compte créé.
-              {verificationCode ? (
-                <>
-                  {" "}Votre code de vérification est : <strong>{verificationCode}</strong>.
-                </>
-              ) : (
-                " Consultez le code de vérification fourni par le serveur."
-              )}
-            </p>
-            <Link
-              to="/auth/verify"
-              state={{ email: values.email, verificationCode }}
-              className="underline font-medium"
-            >
-              Vérifier mon compte
-            </Link>
-          </div>
-        )}
-
         <button
           type="submit"
-          className="w-full py-3 bg-black text-white rounded-xl text-sm font-medium hover:bg-gray-800 transition-colors"
+          disabled={isSubmitting}
+          aria-busy={isSubmitting}
+          className="btn-pill btn-pill-primary min-h-11 w-full py-3 disabled:opacity-50"
         >
-          Créer mon compte
+          {isSubmitting ? "Création..." : "Créer mon compte"}
         </button>
       </form>
 
@@ -258,7 +231,7 @@ function Register() {
         </Link>
       </p>
       <p className="text-center mt-3">
-        <Link to="/" className="text-sm text-gray-500 hover:text-black">
+        <Link to="/" className="inline-flex min-h-11 items-center text-sm text-gray-500 hover:text-black">
           ← Retour à la boutique
         </Link>
       </p>

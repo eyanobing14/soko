@@ -10,7 +10,7 @@ const GoogleSignIn = () => {
     <button
       type="button"
       onClick={handleClick}
-      className="flex justify-center items-center gap-2 w-full rounded-xl border border-gray-300 bg-white h-11 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+      className="flex justify-center items-center gap-2 w-full rounded-full border border-gray-300 bg-white h-11 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
     >
       <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
         <path

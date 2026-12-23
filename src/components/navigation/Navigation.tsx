@@ -1,21 +1,17 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./Navigation.css";
-import { NavLink, Link, useNavigate } from "react-router";
+import { NavLink, Link, useLocation } from "react-router";
 import { useAppSelector, useAuth } from "@/hooks";
 import { selectCartCount } from "@/store/features/cartSlice";
-import {
-  IconCart,
-  IconHeart,
-  IconSearch,
-  IconUser,
-} from "@/components/ui/Icons";
+import { IconCart, IconUser } from "@/components/ui/Icons";
+import SearchForm from "@/components/ui/SearchForm";
 
 interface NavigationProps {
   variant?: "default" | "auth";
 }
 
 const links = [
-  { to: "/", label: "Shop" },
+  { to: "/", label: "Accueil" },
   { to: "/men", label: "Homme" },
   { to: "/womens", label: "Femme" },
   { to: "/enfants", label: "Enfants" },
@@ -23,13 +19,14 @@ const links = [
 
 function Navigation({ variant = "default" }: NavigationProps) {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const cartCount = useAppSelector(selectCartCount);
   const { isAuthenticated, user } = useAuth();
   const isAdmin = user?.roles?.includes("ADMIN") ?? false;
-  const navigate = useNavigate();
+  const location = useLocation();
+  const showHeaderSearch = variant === "default" && location.pathname !== "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,64 +40,50 @@ function Navigation({ variant = "default" }: NavigationProps) {
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const getFocusable = () =>
+      Array.from(
+        headerRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled])'
+        ) ?? []
+      ).filter((node) => node.offsetParent !== null);
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileOpen(false);
         menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const nodes = getFocusable();
+      if (nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
+
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [mobileOpen]);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-      setMobileOpen(false);
-    }
-  };
-
-  const searchForm = (fullWidth = false) => (
-    <form
-      onSubmit={handleSearch}
-      role="search"
-      className={`border border-gray-300 pl-1.5 pr-3 py-1.5 rounded-full flex items-center gap-2 bg-white focus-within:border-black transition-colors ${fullWidth ? "w-full" : ""}`}
-    >
-      <button
-        type="submit"
-        aria-label="Rechercher"
-        className="h-7 w-7 flex items-center justify-center rounded-full bg-black text-white hover:bg-gray-700"
-      >
-        <IconSearch className="w-4 h-4" />
-      </button>
-      <input
-        type="text"
-        aria-label="Rechercher un produit"
-        placeholder="Rechercher..."
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-        className={`text-sm px-1 rounded-full outline-none border-none bg-transparent ${fullWidth ? "w-full min-w-0" : "w-32 xl:w-44"}`}
-      />
-    </form>
-  );
 
   const icons = (
     <ul className="flex items-center gap-1 sm:gap-2" aria-label="Actions du compte">
       <li>
-        <button
-          type="button"
-          aria-label="Favoris"
-          className="p-2 rounded-full text-gray-600 hover:text-black hover:bg-gray-100 inline-flex"
-        >
-          <IconHeart className="w-5 h-5" />
-        </button>
-      </li>
-      <li>
         <Link
           to={isAuthenticated ? "/profile" : "/auth/login"}
           aria-label="Compte"
-          className="p-2 rounded-full text-gray-600 hover:text-black hover:bg-gray-100 inline-flex"
+          className="h-11 w-11 items-center justify-center rounded-full text-gray-600 hover:text-black hover:bg-gray-100 inline-flex"
         >
           <IconUser className="w-5 h-5" />
         </Link>
@@ -109,12 +92,12 @@ function Navigation({ variant = "default" }: NavigationProps) {
         <Link
           to="/cart"
           aria-label="Panier"
-          className="p-2 rounded-full text-gray-600 hover:text-black hover:bg-gray-100 inline-flex relative"
+          className="h-11 w-11 items-center justify-center rounded-full text-gray-600 hover:text-black hover:bg-gray-100 inline-flex relative"
         >
           <IconCart className="w-5 h-5" />
           {cartCount > 0 && (
             <span
-              className="absolute top-0 right-0 bg-black text-white text-[10px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center"
+              className="absolute top-0 right-0 bg-black text-white text-xs leading-none rounded-full min-w-4 h-4 px-1 flex items-center justify-center"
               aria-label={`${cartCount} article${cartCount > 1 ? "s" : ""} dans le panier`}
             >
               {cartCount}
@@ -126,12 +109,23 @@ function Navigation({ variant = "default" }: NavigationProps) {
   );
 
   return (
-    <nav
-      aria-label="Navigation principale"
+    <header
+      ref={headerRef}
       className={`sticky top-0 z-50 w-full bg-white ${isScrolled ? "shadow-sm" : ""}`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-black focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+      >
+        Aller au contenu principal
+      </a>
+      <nav aria-label="Navigation principale">
       <div className="flex items-center justify-between gap-4 px-4 sm:px-8 lg:px-16 py-3 lg:py-4">
-        <Link to="/" aria-label="SOKO, retour à l'accueil">
+        <Link
+          to="/"
+          aria-label="SOKO, retour à l'accueil"
+          className="inline-flex min-h-11 items-center"
+        >
           <span className="text-2xl font-bold text-gray-900 tracking-tight">
             SOKO
           </span>
@@ -145,7 +139,9 @@ function Navigation({ variant = "default" }: NavigationProps) {
                   <NavLink
                     to={link.to}
                     end={link.to === "/"}
-                    className={({ isActive }) => (isActive ? "active-link" : "")}
+                    className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center ${isActive ? "active-link" : ""}`
+                    }
                   >
                     {link.label}
                   </NavLink>
@@ -155,7 +151,9 @@ function Navigation({ variant = "default" }: NavigationProps) {
                 <li className="text-gray-600 hover:text-black">
                   <NavLink
                     to="/admin"
-                    className={({ isActive }) => (isActive ? "active-link" : "")}
+                    className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center ${isActive ? "active-link" : ""}`
+                    }
                   >
                     Administration
                   </NavLink>
@@ -163,7 +161,6 @@ function Navigation({ variant = "default" }: NavigationProps) {
               )}
             </ul>
             <div className="flex items-center gap-3 xl:gap-5">
-              {searchForm()}
               {icons}
             </div>
           </div>
@@ -174,7 +171,9 @@ function Navigation({ variant = "default" }: NavigationProps) {
             <li className="text-gray-600 hover:text-black">
               <NavLink
                 to="/auth/login"
-                className={({ isActive }) => (isActive ? "active-link" : "")}
+                className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center ${isActive ? "active-link" : ""}`
+                    }
               >
                 Connexion
               </NavLink>
@@ -182,7 +181,9 @@ function Navigation({ variant = "default" }: NavigationProps) {
             <li className="text-gray-600 hover:text-black">
               <NavLink
                 to="/auth/register"
-                className={({ isActive }) => (isActive ? "active-link" : "")}
+                className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center ${isActive ? "active-link" : ""}`
+                    }
               >
                 Inscription
               </NavLink>
@@ -200,7 +201,7 @@ function Navigation({ variant = "default" }: NavigationProps) {
               aria-expanded={mobileOpen}
               aria-controls="menu-mobile"
               onClick={() => setMobileOpen((open) => !open)}
-              className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-full text-gray-700 hover:bg-gray-100"
+              className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full text-gray-700 hover:bg-gray-100"
             >
               <span
                 className={`h-0.5 w-5 bg-current transition-transform ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
@@ -216,10 +217,18 @@ function Navigation({ variant = "default" }: NavigationProps) {
         )}
       </div>
 
+      {showHeaderSearch && (
+        <div className="border-t border-gray-100 px-4 pb-3 pt-2 sm:px-8 sm:pb-4 sm:pt-3 lg:px-16">
+          <div className="mx-auto w-full max-w-3xl">
+            <SearchForm onSearch={() => setMobileOpen(false)} />
+          </div>
+        </div>
+      )}
+
       {variant === "default" && mobileOpen && (
         <div
           id="menu-mobile"
-          className="lg:hidden border-t border-gray-100 px-4 sm:px-8 py-4 flex flex-col gap-4"
+          className="lg:hidden absolute inset-x-0 top-full z-50 flex max-h-[calc(100dvh-8rem)] flex-col gap-4 overflow-y-auto border-t border-b border-gray-100 bg-white px-4 py-4 shadow-lg sm:px-8"
         >
           <ul className="flex flex-col gap-3 nav-items">
             {links.map((link) => (
@@ -228,7 +237,9 @@ function Navigation({ variant = "default" }: NavigationProps) {
                   to={link.to}
                   end={link.to === "/"}
                   onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) => (isActive ? "active-link" : "")}
+                  className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center ${isActive ? "active-link" : ""}`
+                    }
                 >
                   {link.label}
                 </NavLink>
@@ -239,17 +250,19 @@ function Navigation({ variant = "default" }: NavigationProps) {
                 <NavLink
                   to="/admin"
                   onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) => (isActive ? "active-link" : "")}
+                  className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center ${isActive ? "active-link" : ""}`
+                    }
                 >
                   Administration
                 </NavLink>
               </li>
             )}
           </ul>
-          {searchForm(true)}
         </div>
       )}
-    </nav>
+      </nav>
+    </header>
   );
 }
 

@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth, useCart } from "@/hooks";
 import Footer from "@/components/Footer/Footer";
+import Steps from "@/components/ui/Steps";
 import {
   IconCart,
   IconMinus,
@@ -37,7 +38,7 @@ function CartPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
+      <main id="main-content" className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-4xl mx-auto">
           <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
             <h1 className="text-3xl font-light text-gray-900">
@@ -52,6 +53,13 @@ function CartPage() {
                 Vider le panier
               </button>
             )}
+          </div>
+
+          <div className="mb-8">
+            <Steps
+              steps={["Panier", "Livraison", "Paiement"]}
+              current={0}
+            />
           </div>
 
           {error && (
@@ -76,7 +84,7 @@ function CartPage() {
               </p>
               <Link
                 to="/"
-                className="px-6 py-3 bg-black text-white rounded-3xl hover:bg-gray-800 inline-block"
+                className="btn-pill btn-pill-primary px-6 py-3"
               >
                 Découvrir nos produits
               </Link>
@@ -106,7 +114,7 @@ function CartPage() {
                         </div>
                       )}
                     </div>
-                    <div className="flex-1 min-w-[140px]">
+                    <div className="flex-1 min-w-36">
                       <h2 className="font-medium text-gray-900">
                         {item.product.name}
                       </h2>
@@ -129,11 +137,11 @@ function CartPage() {
                         }
                         disabled={item.quantity <= 1}
                         aria-label={`Diminuer la quantité de ${item.product.name}`}
-                        className="w-8 h-8 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="w-11 h-11 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         <IconMinus className="w-4 h-4" />
                       </button>
-                      <span className="w-8 text-center" aria-live="polite">
+                      <span className="w-11 text-center" aria-live="polite">
                         {item.quantity}
                       </span>
                       <button
@@ -142,7 +150,7 @@ function CartPage() {
                           handleQuantityChange(item.variant.id, item.quantity + 1)
                         }
                         aria-label={`Augmenter la quantité de ${item.product.name}`}
-                        className="w-8 h-8 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-100"
+                        className="w-11 h-11 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-100"
                       >
                         <IconPlus className="w-4 h-4" />
                       </button>
@@ -184,9 +192,9 @@ function CartPage() {
                 <button
                   type="button"
                   onClick={() => navigate("/checkout")}
-                  className="w-full mt-6 py-4 bg-black text-white rounded-3xl text-lg font-medium hover:bg-gray-800 transition-colors"
+                  className="btn-pill btn-pill-primary w-full mt-6 py-4 text-lg"
                 >
-                  Procéder au paiement
+                  Passer à la livraison
                 </button>
                 <Link
                   to="/"

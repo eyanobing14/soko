@@ -1,7 +1,7 @@
 .custom-range-slider {
   .range-slider__thumb {
-    height: 18px;
-    width: 18px;
+    height: 24px;
+    width: 24px;
     background: rgb(63, 63, 63);
   }
   .range-slider__range {

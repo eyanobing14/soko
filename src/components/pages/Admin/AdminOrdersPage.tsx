@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { adminAPI } from "@/api/AdminService";
 import { getApiErrorMessage } from "@/utils/apiError";
-import { ORDER_STATUS_LABELS } from "@/utils/constants";
+import { ORDER_STATUS_LABELS, getOrderStatusStyle } from "@/utils/constants";
 import Modal from "@/components/ui/Modal";
 import Steps from "@/components/ui/Steps";
 import type { Order, OrderStatus } from "@/types";
@@ -13,14 +13,6 @@ const STATUSES: OrderStatus[] = [
   "DELIVERED",
   "CANCELLED",
 ];
-
-const STATUS_STYLES: Record<OrderStatus, string> = {
-  PENDING: "bg-yellow-100 text-yellow-800",
-  CONFIRMED: "bg-blue-100 text-blue-800",
-  SHIPPED: "bg-purple-100 text-purple-800",
-  DELIVERED: "bg-green-100 text-green-800",
-  CANCELLED: "bg-red-100 text-red-800",
-};
 
 function AdminOrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -130,7 +122,7 @@ function AdminOrdersPage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      STATUS_STYLES[order.orderStatus] || STATUS_STYLES.PENDING
+                      getOrderStatusStyle(order.orderStatus)
                     }`}
                   >
                     {ORDER_STATUS_LABELS[order.orderStatus] || order.orderStatus}

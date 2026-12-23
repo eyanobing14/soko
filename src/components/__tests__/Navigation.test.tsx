@@ -25,7 +25,7 @@ const renderNavigation = () => {
   });
   return render(
     <Provider store={store}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={["/men"]}>
         <Navigation />
       </MemoryRouter>
     </Provider>

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./Shop.css";
 import Shop from "./Shop";
 import ShopApplicationWrapper from "./components/pages/ShopApplicationWrapper";
@@ -21,6 +21,7 @@ import OrderConfirmation from "./components/pages/Checkout/OrderConfirmation";
 import SearchPage from "./components/pages/Search/SearchPage";
 import NotFoundPage from "./components/pages/NotFound/NotFoundPage";
 import AdminLayout from "./components/pages/Admin/AdminLayout";
+import AdminOverviewPage from "./components/pages/Admin/AdminOverviewPage";
 import AdminProductsPage from "./components/pages/Admin/AdminProductsPage";
 import AdminCategoriesPage from "./components/pages/Admin/AdminCategoriesPage";
 import AdminOrdersPage from "./components/pages/Admin/AdminOrdersPage";
@@ -82,7 +83,7 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { index: true, element: <Navigate to="/admin/products" replace /> },
+      { index: true, element: <AdminOverviewPage /> },
       { path: "products", element: <AdminProductsPage /> },
       { path: "categories", element: <AdminCategoriesPage /> },
       { path: "orders", element: <AdminOrdersPage /> },

@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand: #c45454;
+  --color-brand-dark: #9a3e3e;
+  --color-brand-soft: #fce7f3;
+  --color-ink: #1e1e1e;
+  --color-ink-soft: #383838;
+  --radius-card: 1.5rem;
+  --radius-control: 0.75rem;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
 html,
 body,
 #root {
@@ -11,7 +22,7 @@ body,
 body {
   padding: 0;
   margin: 0;
-  font-family: "Inter";
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -19,29 +30,41 @@ body {
 @font-face {
   font-family: "Inter";
   font-style: normal;
-  font-weight: 200;
-  src: url(assets/fonts/Inter-ExtraLight.ttf);
-}
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
   font-weight: 300;
-  src: url(assets/fonts/Inter-Regular.ttf);
+  font-display: swap;
+  src: url(assets/fonts/Inter-Light.ttf) format("truetype");
 }
 
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
-  src: url(assets/fonts/Inter-Medium.ttf);
+  font-display: swap;
+  src: url(assets/fonts/Inter-Regular.ttf) format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/Inter-Medium.ttf) format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/Inter-SemiBold.ttf) format("truetype");
 }
 
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 700;
-  src: url(assets/fonts/Inter-Bold.ttf);
+  font-display: swap;
+  src: url(assets/fonts/Inter-Bold.ttf) format("truetype");
 }
 @layer utilities {
   .shadow-custom {
@@ -49,39 +72,103 @@ body {
   }
 }
 
+@layer components {
+  .btn-pill {
+    @apply relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-pill:has(> .btn-pill-icon) {
+    @apply pl-14 pr-6;
+  }
+
+  .btn-pill > .btn-pill-icon {
+    @apply absolute left-2.5 top-1/2 h-9 w-9 -translate-y-1/2;
+  }
+
+  .btn-pill-outline {
+    @apply border-gray-300 bg-white text-gray-700 hover:border-brand hover:text-brand-dark;
+  }
+
+  .btn-pill-primary {
+    @apply border-ink bg-ink text-white hover:border-ink-soft hover:bg-ink-soft active:border-ink active:bg-ink;
+  }
+
+  .btn-pill-icon {
+    @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-white;
+  }
+
+  .btn-pill-primary > .btn-pill-icon {
+    @apply bg-white/15 text-white;
+  }
+}
+
 li a p {
   letter-spacing: 0.05rem;
 }
 
-/* Custom carousel dots styles */
+/* Custom carousel dots styles: 44px touch target, 12px visual dot */
 .react-multi-carousel-dot button {
   border: none !important;
-  background: rgb(209, 213, 219) !important; /* gray-300 */
-  width: 12px !important;
-  height: 12px !important;
+  background: transparent !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
   margin: 0 !important;
-  transition: all 0.3s ease;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
-.react-multi-carousel-dot--active button {
+.react-multi-carousel-dot button::after {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: rgb(209, 213, 219); /* gray-300 */
+  transition: background-color 0.3s ease;
+}
+
+.react-multi-carousel-dot--active button::after {
   background: rgb(32, 33, 35) !important; /* gray-600 */
 }
 
-.react-multi-carousel-dot button:hover {
+.react-multi-carousel-dot button:hover::after {
   background: rgb(27, 29, 31) !important; /* gray-600 */
+}
+
+.react-multi-carousel-arrow {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  width: 44px !important;
+  height: 44px !important;
 }
 
 .custom-dot-list-style {
   display: flex !important;
   justify-content: center;
-  gap: 8px;
+  gap: 0;
   margin-top: -12px !important;
   position: static !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280;
+  opacity: 1;
 }
 
 :focus-visible {
   outline: 2px solid #111827;
   outline-offset: 2px;
+}
+
+.search-input:focus-visible {
+  outline: none;
+}
+
+footer :focus-visible {
+  outline-color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {

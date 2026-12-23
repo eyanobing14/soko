@@ -29,7 +29,7 @@ function Steps({ steps, current }: StepsProps) {
             <span
               className={`text-sm ${
                 isCurrent ? "text-gray-900 font-medium" : "text-gray-600"
-              } ${isCurrent ? "" : "hidden sm:inline"}`}
+              } ${isCurrent ? "" : "sr-only sm:not-sr-only"}`}
             >
               {label}
             </span>

@@ -1,6 +1,5 @@
 import React from "react";
-import FbIcon from "../common/FbIcon";
-import InstaIcon from "../common/InstaIcon";
+import { Link } from "react-router";
 
 interface FooterItem {
   title: string;
@@ -16,44 +15,66 @@ interface FooterProps {
   content?: FooterContent;
 }
 
+const defaultFooterContent: FooterContent = {
+  items: [
+    {
+      title: "Boutique",
+      list: [
+        { label: "Accueil", path: "/" },
+        { label: "Homme", path: "/men" },
+        { label: "Femme", path: "/womens" },
+        { label: "Enfants", path: "/enfants" },
+        { label: "Recherche", path: "/search" },
+      ],
+    },
+    {
+      title: "Mon compte",
+      list: [
+        { label: "Mon profil", path: "/profile" },
+        { label: "Mes commandes", path: "/profile/orders" },
+        { label: "Mon panier", path: "/cart" },
+      ],
+    },
+  ],
+  copyright: `Copyright © ${new Date().getFullYear()} Soko`,
+};
+
 function Footer({ content }: FooterProps) {
+  const footerContent = content ?? defaultFooterContent;
+
   return (
-    <div className="px-4 sm:px-8 lg:px-16 mt-4 flex flex-col bg-gray-100 pt-4">
+    <footer className="mt-4 flex flex-col bg-ink px-4 pt-4 text-gray-300 sm:px-8 lg:px-16">
       <div className="self-center mb-4">
-        <a href="/" aria-label="SOKO, retour à l'accueil">
-          <p className="text-2xl font-bold text-gray-800">SOKO</p>
-        </a>
+        <Link
+          to="/"
+          aria-label="SOKO, retour à l'accueil"
+          className="inline-flex min-h-11 items-center"
+        >
+          <p className="text-2xl font-bold text-white">SOKO</p>
+        </Link>
       </div>
-      <div className="flex flex-col sm:flex-row flex-wrap border-b-[2px] border-b-gray-100 p-4 sm:p-6 gap-6 sm:gap-4 justify-between text-gray-700">
-        {content?.items?.map((item, index) => (
+      <div className="flex flex-col justify-between gap-6 border-b border-white/10 p-4 text-gray-300 sm:flex-row sm:flex-wrap sm:gap-4 sm:p-6">
+        {footerContent.items?.map((item, index) => (
           <div key={index} className="flex flex-col gap-1">
-            <p className="text-lg mb-2 font-medium text-gray-600 border-b-2 border-b-gray-200">
+            <p className="mb-2 border-b border-white/15 pb-2 text-lg font-medium text-white">
               {item.title}
             </p>
             {item.list?.map((listitem, idx) => (
-              <a
+              <Link
                 key={idx}
-                className="flex flex-col box text-gray-500 font-medium hover:text-gray-800 tracking-[0.16px]"
-                href={listitem.path}
+                className="box inline-flex min-h-11 items-center font-medium text-gray-300 transition-colors hover:text-white"
+                to={listitem.path}
               >
                 {listitem.label}
-              </a>
+              </Link>
             ))}
           </div>
         ))}
-        <div className="flex gap-2 justify-between self-start sm:self-auto">
-          <a href="/" aria-label="Facebook Soko" className="hover:cursor-pointer">
-            <FbIcon />
-          </a>
-          <a href="/" aria-label="Instagram Soko" className="hover:cursor-pointer">
-            <InstaIcon />
-          </a>
-        </div>
       </div>
-      <p className="text-[12px] text-gray-500 text-center mb-4 content-center">
-        {content?.copyright}
+      <p className="mb-4 text-center text-xs text-gray-400 content-center">
+        {footerContent.copyright}
       </p>
-    </div>
+    </footer>
   );
 }
 

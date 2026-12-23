@@ -110,7 +110,7 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
           placeholder="Partagez votre expérience avec ce produit..."
           rows={4}
           maxLength={2000}
-          className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black resize-none"
+          className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700  focus:border-black resize-none"
         />
         <p className="text-xs text-gray-500 mt-1">{comment.length}/2000</p>
       </div>
@@ -124,7 +124,7 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="px-6 py-3 bg-black text-white rounded-3xl hover:bg-gray-800 disabled:opacity-50 transition-colors"
+        className="btn-pill btn-pill-primary min-h-11 px-6 py-3 disabled:opacity-50"
       >
         {isSubmitting ? "Envoi en cours..." : "Publier mon avis"}
       </button>

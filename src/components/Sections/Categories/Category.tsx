@@ -17,7 +17,7 @@ const Category = ({ title, data }: CategoryProps) => {
   return (
     <>
       <SectionHeading title={title} />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-8 mt-[-16px] py-4 gap-4 px-4 sm:px-8 lg:px-16">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-8 -mt-4 py-4 gap-4 px-4 sm:px-8 lg:px-16">
         {data?.map((item, index) => (
           <Card
             key={index}

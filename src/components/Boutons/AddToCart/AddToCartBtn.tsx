@@ -13,9 +13,9 @@ function AddToCartBtn({ ctaText, onClick, disabled = false }: AddToCartBtnProps)
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="pl-2 pr-6 py-2 border-2 border-gray-300 text-gray-700 rounded-3xl flex items-center gap-2 hover:border-pink-700 active:border-pink-700 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+      className="btn-pill btn-pill-outline"
     >
-      <span className="h-7 w-7 flex items-center justify-center rounded-full bg-gray-900 text-white">
+      <span className="btn-pill-icon">
         <IconCart className="w-4 h-4" />
       </span>
       {ctaText}

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { reviewAPI } from "@/api/ReviewService";
 import { useAuth } from "@/hooks";
 import RatingStars from "./RatingStars";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { getApiErrorMessage } from "@/utils/apiError";
 import type { Review } from "@/types";
 
@@ -16,8 +17,11 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
   const [ratingInfo, setRatingInfo] = useState({ average: 0, count: 0 });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    let active = true;
     setIsLoading(true);
     setError("");
     Promise.all([
@@ -25,25 +29,38 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
       reviewAPI.getProductRating(productId),
     ])
       .then(([reviewsData, ratingData]) => {
+        if (!active) return;
         setReviews(reviewsData);
         setRatingInfo(ratingData);
       })
-      .catch((err) =>
-        setError(getApiErrorMessage(err, "Impossible de charger les avis."))
-      )
-      .finally(() => setIsLoading(false));
+      .catch((err) => {
+        if (active) {
+          setError(getApiErrorMessage(err, "Impossible de charger les avis."));
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [productId, refreshTrigger]);
 
-  const handleDelete = async (reviewId: string) => {
-    if (!window.confirm("Supprimer cet avis ?")) return;
+  const handleDelete = async () => {
+    if (!pendingDeleteId) return;
+    const reviewId = pendingDeleteId;
     setError("");
+    setIsDeleting(true);
     try {
       await reviewAPI.deleteReview(reviewId);
       setReviews(reviews.filter((r) => r.id !== reviewId));
       const newRating = await reviewAPI.getProductRating(productId);
       setRatingInfo(newRating);
+      setPendingDeleteId(null);
     } catch (err) {
       setError(getApiErrorMessage(err, "Impossible de supprimer cet avis."));
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -68,7 +85,7 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
           <p className="text-4xl font-light text-gray-900">
             {ratingInfo.average?.toFixed(1) || "0.0"}
           </p>
-          <RatingStars rating={Math.round(ratingInfo.average || 0)} size="md" />
+          <RatingStars rating={ratingInfo.average || 0} size="md" />
           <p className="text-sm text-gray-500 mt-1">
             {ratingInfo.count || 0} avis
           </p>
@@ -124,7 +141,7 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
                 {user && review.user && user.id === review.user.id && (
                   <button
                     type="button"
-                    onClick={() => handleDelete(review.id)}
+                    onClick={() => setPendingDeleteId(review.id)}
                     aria-label={`Supprimer mon avis sur ce produit`}
                     className="text-xs text-red-600 hover:text-red-700 underline"
                   >
@@ -137,6 +154,14 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
           ))}
         </div>
       )}
+      <ConfirmDialog
+        open={pendingDeleteId !== null}
+        title="Supprimer cet avis ?"
+        message="Cette action est définitive."
+        busy={isDeleting}
+        onConfirm={handleDelete}
+        onCancel={() => setPendingDeleteId(null)}
+      />
     </div>
   );
 };

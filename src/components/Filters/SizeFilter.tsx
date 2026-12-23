@@ -28,7 +28,7 @@ const SizeFilter = ({
   return (
     <div className={`flex flex-col ${hideTitle ? "" : "mb-4"}`}>
       {!hideTitle && (
-        <p className="text-[16px] text-gray-900 font-light mt-5 mb-5">
+        <p className="text-base text-gray-900 font-light mt-5 mb-5">
           Tailles
         </p>
       )}
@@ -36,7 +36,8 @@ const SizeFilter = ({
         {sizes.map((size) => (
           <div key={size} className="relative">
             <button
-              className={`px-3 py-1 text-sm rounded-lg transition-colors
+              type="button"
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-1 text-sm rounded-lg transition-colors
                 ${
                   selectedSizes.includes(size)
                     ? "bg-black text-white"

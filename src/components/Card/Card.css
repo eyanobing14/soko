@@ -1,5 +1,7 @@
 .lien {
   position: relative;
+  display: inline-block;
+  transition: color 0.2s ease;
 }
 
 .lien::after {
@@ -9,22 +11,20 @@
   left: 0;
   width: 0;
   height: 4px;
-  background-color: rgb(196, 84, 84);
+  background-color: var(--color-brand);
   transition: width 0.3s ease-in-out;
 }
-.card:hover {
-}
+
 /* Link hover effects to card */
 .lien:hover,
-.card:hover .lien {
-  transform: scale(1.2);
-  transition: transform 0.2s ease-in-out;
-  font-weight: 500;
-  color: rgb(56, 56, 56);
+.card--interactive:hover .lien,
+.card--interactive:focus-visible .lien {
+  color: var(--color-ink-soft);
 }
 
 .lien:hover::after,
-.card:hover .lien::after {
+.card--interactive:hover .lien::after,
+.card--interactive:focus-visible .lien::after {
   width: 100%;
 }
 
@@ -33,8 +33,8 @@
   transition: transform 0.5s ease-in-out;
 }
 
-.img:hover img,
-.card:hover .img img {
+.card--interactive:hover .img img,
+.card--interactive:focus-visible .img img {
   transform: scale(1.2);
   cursor: pointer;
 }

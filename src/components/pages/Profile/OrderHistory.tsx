@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { useAuth } from "@/hooks";
 import { orderAPI } from "@/api/OrderService";
 import Footer from "@/components/Footer/Footer";
-import { ORDER_STATUS_LABELS } from "@/utils/constants";
+import { ORDER_STATUS_LABELS, getOrderStatusStyle } from "@/utils/constants";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { IconPackage } from "@/components/ui/Icons";
 import type { Order } from "@/types";
@@ -32,34 +32,23 @@ function OrderHistory() {
       .finally(() => setIsLoading(false));
   }, [isAuthenticated, navigate]);
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "PENDING":
-        return "bg-yellow-100 text-yellow-800";
-      case "CONFIRMED":
-        return "bg-blue-100 text-blue-800";
-      case "SHIPPED":
-        return "bg-purple-100 text-purple-800";
-      case "DELIVERED":
-        return "bg-green-100 text-green-800";
-      case "CANCELLED":
-        return "bg-red-100 text-red-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
-  };
-
   if (isLoading) {
     return (
-      <div className="min-h-[50vh] flex items-center justify-center text-gray-600" role="status" aria-live="polite">
+      <main
+        id="main-content"
+        className="min-h-[50vh] flex items-center justify-center text-gray-600"
+        role="status"
+        aria-live="polite"
+      >
+        <h1 className="sr-only">Mes commandes</h1>
         Chargement des commandes...
-      </div>
+      </main>
     );
   }
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
+      <main id="main-content" className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <h1 className="text-3xl font-light text-gray-900">Mes commandes</h1>
@@ -87,7 +76,7 @@ function OrderHistory() {
               </p>
               <button
                 onClick={() => navigate("/")}
-                className="px-6 py-3 bg-black text-white rounded-3xl hover:bg-gray-800"
+                className="btn-pill btn-pill-primary px-6 py-3"
               >
                 Découvrir nos produits
               </button>
@@ -115,7 +104,7 @@ function OrderHistory() {
                     </div>
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        getStatusColor(order.orderStatus)
+                        getOrderStatusStyle(order.orderStatus)
                       }`}
                     >
                       {ORDER_STATUS_LABELS[order.orderStatus] || order.orderStatus}

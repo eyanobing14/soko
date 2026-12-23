@@ -3,6 +3,7 @@ import { orderAPI, type AddressInput } from "@/api/OrderService";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { validateAddress } from "@/utils/validation";
 import Modal from "@/components/ui/Modal";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Steps from "@/components/ui/Steps";
 import type { Address } from "@/types";
 
@@ -16,7 +17,7 @@ const emptyAddress: AddressInput = {
 };
 
 const inputClass =
-  "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-black focus:ring-1 focus:ring-black";
+  "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900  focus:border-black focus:ring-1 focus:ring-black";
 
 function ProfileAddresses() {
   const [addresses, setAddresses] = useState<Address[]>([]);
@@ -28,6 +29,8 @@ function ProfileAddresses() {
   const [form, setForm] = useState<AddressInput>(emptyAddress);
   const [formError, setFormError] = useState("");
   const [message, setMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const load = async () => {
     try {
@@ -123,18 +126,23 @@ function ProfileAddresses() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm("Supprimer cette adresse ?")) return;
+  const handleDelete = async () => {
+    if (!pendingDeleteId) return;
+    const id = pendingDeleteId;
     setMessage(null);
+    setIsDeleting(true);
     try {
       await orderAPI.deleteAddress(id);
       setAddresses((prev) => prev.filter((a) => a.id !== id));
       setMessage({ text: "Adresse supprimée.", type: "success" });
+      setPendingDeleteId(null);
     } catch (err) {
       setMessage({
         text: getApiErrorMessage(err, "Impossible de supprimer l'adresse."),
         type: "error",
       });
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -211,7 +219,7 @@ function ProfileAddresses() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleDelete(address.id)}
+                  onClick={() => setPendingDeleteId(address.id)}
                   aria-label={`Supprimer l'adresse ${address.street}`}
                   className="text-red-600 hover:text-red-700 underline"
                 >
@@ -388,6 +396,14 @@ function ProfileAddresses() {
           </div>
         )}
       </Modal>
+      <ConfirmDialog
+        open={pendingDeleteId !== null}
+        title="Supprimer cette adresse ?"
+        message="Cette adresse sera supprimée définitivement."
+        busy={isDeleting}
+        onConfirm={handleDelete}
+        onCancel={() => setPendingDeleteId(null)}
+      />
     </section>
   );
 }

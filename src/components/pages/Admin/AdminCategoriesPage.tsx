@@ -6,6 +6,7 @@ import {
 } from "@/api/CategoryService";
 import { getApiErrorMessage } from "@/utils/apiError";
 import Modal from "@/components/ui/Modal";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Steps from "@/components/ui/Steps";
 import { IconClose, IconPlus } from "@/components/ui/Icons";
 import type { Category } from "@/types";
@@ -31,7 +32,7 @@ const emptyForm: CategoryForm = {
 };
 
 const inputClass =
-  "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-black focus:ring-1 focus:ring-black";
+  "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900  focus:border-black focus:ring-1 focus:ring-black";
 
 function AdminCategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -44,6 +45,8 @@ function AdminCategoriesPage() {
   const [form, setForm] = useState<CategoryForm>(emptyForm);
   const [formError, setFormError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<Category | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const load = async () => {
     try {
@@ -188,16 +191,21 @@ function AdminCategoriesPage() {
     }
   };
 
-  const handleDelete = async (category: Category) => {
-    if (!window.confirm(`Supprimer la catégorie « ${category.name} » ?`)) return;
+  const handleDelete = async () => {
+    if (!pendingDelete) return;
+    const category = pendingDelete;
     setError("");
     setMessage("");
+    setIsDeleting(true);
     try {
       await categoryAPI.deleteCategory(category.id);
       setCategories((prev) => prev.filter((c) => c.id !== category.id));
       setMessage("Catégorie supprimée.");
+      setPendingDelete(null);
     } catch (err) {
       setError(getApiErrorMessage(err, "Impossible de supprimer la catégorie."));
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -494,7 +502,7 @@ function AdminCategoriesPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleDelete(category)}
+                  onClick={() => setPendingDelete(category)}
                   className="text-red-600 hover:text-red-700 underline"
                 >
                   Supprimer
@@ -504,6 +512,18 @@ function AdminCategoriesPage() {
           ))}
         </ul>
       )}
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Supprimer cette catégorie ?"
+        message={
+          pendingDelete
+            ? `La catégorie « ${pendingDelete.name} » sera supprimée définitivement.`
+            : ""
+        }
+        busy={isDeleting}
+        onConfirm={handleDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </section>
   );
 }

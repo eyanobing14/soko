@@ -1,13 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/navigation/Navigation";
+import RouteTitle from "@/components/RouteTitle";
 import Footer from "@/components/Footer/Footer";
 
 function NotFoundPage() {
   return (
     <div className="min-h-screen flex flex-col">
+      <RouteTitle />
       <Navigation />
-      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-20">
+      <main id="main-content" className="flex-1 px-4 sm:px-8 lg:px-16 py-20">
         <div className="max-w-lg mx-auto text-center">
           <p className="text-6xl font-light text-gray-900 mb-4">404</p>
           <h1 className="text-2xl font-medium text-gray-900 mb-3">
@@ -18,7 +20,7 @@ function NotFoundPage() {
           </p>
           <Link
             to="/"
-            className="inline-block px-6 py-3 bg-black text-white rounded-3xl hover:bg-gray-800 transition-colors"
+            className="btn-pill btn-pill-primary px-6 py-3"
           >
             Retour à l'accueil
           </Link>

@@ -47,30 +47,40 @@ const ColorsFilter = ({ colors, selectedColors = [], onChange }: ColorsFilterPro
 
   return (
     <div className="flex flex-col mb-4">
-      <p className="text-[16px] text-gray-900 font-light mt-5 mb-5">Couleurs</p>
-      <div className="flex flex-wrap gap-2">
-        {colors?.map((color) => (
-          <div key={color} className="flex flex-col items-center mb-2">
-            <div
-              className={`w-6 h-6 border rounded-full cursor-pointer hover:scale-110 transition-all
-                ${
-                  selectedColors.includes(color)
-                    ? "border-2 border-black"
-                    : "border-gray-200"
-                }`}
-              onClick={() => handleColorClick(color)}
-              style={{ background: colorSelector[color] || "#ccc" }}
+      <p className="text-base text-gray-900 font-light mt-5 mb-5">Couleurs</p>
+      <div
+        className="flex flex-wrap gap-1"
+        role="group"
+        aria-label="Filtrer par couleur"
+      >
+        {colors?.map((color) => {
+          const isSelected = selectedColors.includes(color);
+          return (
+            <button
+              key={color}
+              type="button"
+              aria-pressed={isSelected}
               title={color}
-            />
-            <p
-              className={`text-[10px] mt-1 ${
-                selectedColors.includes(color) ? "text-black" : "text-gray-500"
-              }`}
+              onClick={() => handleColorClick(color)}
+              className="flex min-h-11 min-w-11 flex-col items-center justify-start gap-1 rounded-lg px-1 py-1 text-center transition-colors hover:bg-gray-50"
             >
-              {color}
-            </p>
-          </div>
-        ))}
+              <span
+                aria-hidden="true"
+                className={`h-6 w-6 shrink-0 rounded-full border ${
+                  isSelected ? "border-2 border-black" : "border-gray-300"
+                }`}
+                style={{ background: colorSelector[color] || "#ccc" }}
+              />
+              <span
+                className={`text-xs leading-tight ${
+                  isSelected ? "font-medium text-black" : "text-gray-500"
+                }`}
+              >
+                {color}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

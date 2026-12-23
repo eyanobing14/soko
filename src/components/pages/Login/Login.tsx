@@ -50,7 +50,7 @@ function Login() {
   );
 
   const inputClass =
-    "w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black";
+    "w-full border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-500  focus:border-black focus:ring-1 focus:ring-black";
 
   return (
     <div>
@@ -108,7 +108,7 @@ function Login() {
               value={values.password}
               required
               onChange={handleOnChange}
-              className={`${inputClass} pr-11`}
+              className={`${inputClass} pr-12`}
             />
             <button
               type="button"
@@ -118,7 +118,7 @@ function Login() {
                   ? "Masquer le mot de passe"
                   : "Afficher le mot de passe"
               }
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-gray-500 hover:text-black rounded-lg"
+              className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center text-gray-500 hover:text-black rounded-lg"
             >
               {showPassword ? (
                 <IconEyeOff className="w-5 h-5" />
@@ -142,7 +142,7 @@ function Login() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 bg-black text-white rounded-xl text-sm font-medium hover:bg-gray-800 disabled:opacity-50 transition-colors"
+          className="btn-pill btn-pill-primary min-h-11 w-full py-3 disabled:opacity-50"
         >
           {isSubmitting ? "Connexion..." : "Se connecter"}
         </button>
@@ -158,7 +158,7 @@ function Login() {
         </Link>
       </p>
       <p className="text-center mt-3">
-        <Link to="/" className="text-sm text-gray-500 hover:text-black">
+        <Link to="/" className="inline-flex min-h-11 items-center text-sm text-gray-500 hover:text-black">
           ← Retour à la boutique
         </Link>
       </p>

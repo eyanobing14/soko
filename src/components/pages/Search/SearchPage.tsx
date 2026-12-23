@@ -3,32 +3,59 @@ import { useSearchParams, Link } from "react-router-dom";
 import { searchProducts } from "@/api/ProductService";
 import Footer from "@/components/Footer/Footer";
 import ProductCard from "@/components/pages/ProductlistPage/ProductCard";
+import ErrorState from "@/components/ui/ErrorState";
+import { getApiErrorMessage } from "@/utils/apiError";
 import type { Product } from "@/types";
 
 function SearchPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const query = searchParams.get("q") || "";
   const [results, setResults] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let active = true;
+
     if (query && query.trim().length >= 2) {
       setIsLoading(true);
       setHasSearched(true);
+      setError("");
       searchProducts(query)
-        .then((products) => setResults(products))
-        .catch(() => setResults([]))
-        .finally(() => setIsLoading(false));
+        .then((products) => {
+          if (!active) return;
+          setResults(products);
+        })
+        .catch((err) => {
+          if (!active) return;
+          setResults([]);
+          setError(
+            getApiErrorMessage(
+              err,
+              "Impossible de lancer la recherche. Vérifiez votre connexion puis réessayez."
+            )
+          );
+        })
+        .finally(() => {
+          if (active) setIsLoading(false);
+        });
     } else {
       setResults([]);
       setHasSearched(false);
+      setIsLoading(false);
+      setError("");
     }
-  }, [query]);
+
+    return () => {
+      active = false;
+    };
+  }, [query, reloadKey]);
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
+      <main id="main-content" className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-5xl mx-auto">
           <h1 className="text-3xl font-light text-gray-900 mb-2">
             Recherche
@@ -36,7 +63,7 @@ function SearchPage() {
           <p className="text-gray-600 mb-6">
             Trouvez un produit par son nom ou sa marque.
           </p>
-          {query && (
+          {query && !error && (
             <p className="text-gray-600 mb-8" role="status" aria-live="polite">
               {isLoading
                 ? "Recherche en cours..."
@@ -52,7 +79,15 @@ function SearchPage() {
             </div>
           )}
 
-          {query && !isLoading && results.length === 0 && hasSearched && (
+          {query && !isLoading && error && (
+            <ErrorState
+              title="Impossible de lancer la recherche"
+              message={error}
+              onRetry={() => setReloadKey((key) => key + 1)}
+            />
+          )}
+
+          {query && !isLoading && !error && results.length === 0 && hasSearched && (
             <div className="text-center py-16">
               <p className="text-gray-500 text-lg mb-2">
                 Aucun résultat pour "{query}"
@@ -62,23 +97,17 @@ function SearchPage() {
               </p>
               <Link
                 to="/"
-                className="inline-block px-6 py-3 bg-black text-white rounded-3xl hover:bg-gray-800"
+                className="btn-pill btn-pill-primary px-6 py-3"
               >
                 Retour à la boutique
               </Link>
             </div>
           )}
 
-          {!isLoading && results.length > 0 && (
+          {!isLoading && !error && results.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {results.map((product) => (
-                <Link
-                  key={product.id}
-                  to={`/product/${product.slug}`}
-                  className="block transition-all hover:opacity-95"
-                >
-                  <ProductCard {...product} />
-                </Link>
+                <ProductCard key={product.id} {...product} />
               ))}
             </div>
           )}

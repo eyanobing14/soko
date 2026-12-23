@@ -4,7 +4,7 @@ import Footer from "@/components/Footer/Footer";
 import { orderAPI } from "@/api/OrderService";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { ORDER_STATUS_LABELS } from "@/utils/constants";
-import { IconCheckCircle, IconTruck } from "@/components/ui/Icons";
+import { IconCheckCircle, IconPackage, IconTruck } from "@/components/ui/Icons";
 import type { Order } from "@/types";
 
 interface ConfirmationState {
@@ -15,6 +15,7 @@ function OrderConfirmation() {
   const location = useLocation();
   const state = location.state as ConfirmationState | null;
   const stateOrderId = state?.orderId;
+  const hasOrderId = Boolean(stateOrderId);
 
   const [order, setOrder] = useState<Order | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -23,14 +24,13 @@ function OrderConfirmation() {
   useEffect(() => {
     let active = true;
     const load = async () => {
+      if (!stateOrderId) {
+        setIsLoading(false);
+        return;
+      }
       try {
-        if (stateOrderId) {
-          const data = await orderAPI.getOrderById(stateOrderId);
-          if (active) setOrder(data);
-        } else {
-          const orders = await orderAPI.getOrders();
-          if (active) setOrder(orders[0] ?? null);
-        }
+        const data = await orderAPI.getOrderById(stateOrderId);
+        if (active) setOrder(data);
       } catch (err) {
         if (active) {
           setError(
@@ -49,18 +49,30 @@ function OrderConfirmation() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-16">
+      <main id="main-content" className="flex-1 px-4 sm:px-8 lg:px-16 py-16">
         <div className="max-w-lg mx-auto text-center">
           <div className="flex justify-center mb-6" aria-hidden="true">
-            <span className="w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center">
-              <IconCheckCircle className="w-9 h-9" />
+            <span
+              className={`w-16 h-16 rounded-full flex items-center justify-center ${
+                hasOrderId
+                  ? "bg-green-100 text-green-700"
+                  : "bg-gray-100 text-gray-600"
+              }`}
+            >
+              {hasOrderId ? (
+                <IconCheckCircle className="w-9 h-9" />
+              ) : (
+                <IconPackage className="w-9 h-9" />
+              )}
             </span>
           </div>
           <h1 className="text-3xl font-light text-gray-900 mb-4">
-            Commande confirmée !
+            {hasOrderId ? "Commande confirmée !" : "Commande introuvable"}
           </h1>
           <p className="text-gray-500 mb-2">
-            Merci pour votre achat. Votre commande a été enregistrée avec succès.
+            {hasOrderId
+              ? "Merci pour votre achat. Votre commande a été enregistrée avec succès."
+              : "Cette page s'ouvre après une commande. Aucun numéro de commande n'a été fourni."}
           </p>
 
           {isLoading && (
@@ -112,25 +124,27 @@ function OrderConfirmation() {
             </div>
           )}
 
-          <div className="bg-gray-50 rounded-2xl p-6 my-8">
-            <p className="text-gray-600 mb-2 inline-flex items-center gap-2">
-              <IconTruck className="w-5 h-5 text-gray-700" />
-              Livraison estimée sous 7 jours.
-            </p>
-            <p className="text-gray-600">
-              Suivez l'avancement dans « Mes commandes ».
-            </p>
-          </div>
+          {hasOrderId && (
+            <div className="bg-gray-50 rounded-2xl p-6 my-8">
+              <p className="text-gray-600 mb-2 inline-flex items-center gap-2">
+                <IconTruck className="w-5 h-5 text-gray-700" />
+                Livraison estimée sous 7 jours.
+              </p>
+              <p className="text-gray-600">
+                Suivez l'avancement dans « Mes commandes ».
+              </p>
+            </div>
+          )}
           <div className="flex gap-4 justify-center">
             <Link
               to="/"
-              className="px-6 py-3 bg-black text-white rounded-3xl hover:bg-gray-800"
+              className="btn-pill btn-pill-primary px-6 py-3"
             >
               Retour à l'accueil
             </Link>
             <Link
               to="/profile/orders"
-              className="px-6 py-3 border border-gray-300 rounded-3xl hover:bg-gray-50"
+              className="btn-pill btn-pill-outline px-6 py-3"
             >
               Mes commandes
             </Link>

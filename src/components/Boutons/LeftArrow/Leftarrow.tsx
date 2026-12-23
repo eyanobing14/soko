@@ -6,7 +6,10 @@ interface LeftarrowProps {
 
 function Leftarrow({ className }: LeftarrowProps) {
   return (
-    <div className={`h-7 w-7 flex items-center justify-center rounded-full bg-gray-900 hover:bg-gray-600 hover:cursor-pointer ${className || ""}`}>
+    <div
+      aria-hidden="true"
+      className={`btn-pill-icon ${className || ""}`}
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
@@ -14,6 +17,8 @@ function Leftarrow({ className }: LeftarrowProps) {
         strokeWidth="1.5"
         stroke="#fff"
         className="size-5"
+        aria-hidden="true"
+        focusable="false"
       >
         <path
           strokeLinecap="round"

@@ -65,15 +65,20 @@ function ProfilePage() {
 
   if (!user) {
     return (
-      <div className="min-h-[50vh] flex items-center justify-center text-gray-600" role="status">
+      <main
+        id="main-content"
+        className="min-h-[50vh] flex items-center justify-center text-gray-600"
+        role="status"
+      >
+        <h1 className="sr-only">Mon profil</h1>
         Chargement du profil...
-      </div>
+      </main>
     );
   }
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
+      <main id="main-content" className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-3xl font-light text-gray-900 mb-8">Mon profil</h1>
 
@@ -143,7 +148,7 @@ function ProfilePage() {
                       onChange={(e) =>
                         setFormData({ ...formData, firstName: e.target.value })
                       }
-                      className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
+                      className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700  focus:border-black"
                     />
                   </>
                 ) : (
@@ -171,7 +176,7 @@ function ProfilePage() {
                       onChange={(e) =>
                         setFormData({ ...formData, lastName: e.target.value })
                       }
-                      className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
+                      className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700  focus:border-black"
                     />
                   </>
                 ) : (
@@ -199,7 +204,7 @@ function ProfilePage() {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
+                      className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700  focus:border-black"
                     />
                   </>
                 ) : (
@@ -227,7 +232,7 @@ function ProfilePage() {
                       onChange={(e) =>
                         setFormData({ ...formData, phoneNumber: e.target.value })
                       }
-                      className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
+                      className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700  focus:border-black"
                     />
                   </>
                 ) : (
@@ -246,7 +251,7 @@ function ProfilePage() {
             <button
               type="button"
               onClick={() => navigate("/profile/orders")}
-              className="inline-flex items-center gap-2 px-6 py-3 border-2 border-gray-300 rounded-3xl text-gray-700 hover:border-black transition-colors"
+              className="btn-pill btn-pill-outline px-6 py-3"
             >
               <IconPackage className="w-5 h-5" />
               Mes commandes
@@ -254,7 +259,7 @@ function ProfilePage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-2 px-6 py-3 border-2 border-red-300 rounded-3xl text-red-700 hover:border-red-500 transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 px-6 py-3 border-2 border-red-300 rounded-full text-red-700 hover:border-red-500 transition-colors"
             >
               <IconLogout className="w-5 h-5" />
               Déconnexion

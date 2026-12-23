@@ -26,7 +26,7 @@ const Categories = ({ types, selectedCategories = [], onChange }: CategoriesProp
             onChange={() => handleChange(type.id)}
             className="border rounded-xl w-4 h-4 accent-black text-black"
           />
-          <label htmlFor={type.id} className="px-2 text-[14px] text-gray-600">
+          <label htmlFor={type.id} className="px-2 text-sm text-gray-600">
             {type.name}
           </label>
         </div>

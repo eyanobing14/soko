@@ -1,5 +1,4 @@
 import React from "react";
-import { IconHeart } from "@/components/ui/Icons";
 import { Link } from "react-router-dom";
 import type { Product } from "@/types";
 
@@ -7,31 +6,24 @@ interface ProductCardProps extends Product {
   className?: string;
 }
 
-function ProductCard({ name, slug, price, rating, brand, resources, categoryType }: ProductCardProps) {
+function ProductCard({ name, slug, price, rating, brand, resources }: ProductCardProps) {
   const thumbnailUrl = resources?.[0]?.url || undefined;
 
   return (
-    <div className="card flex flex-col gap-2 items-start w-full">
-      <div className="img rounded-3xl overflow-hidden h-80 w-full relative border-[0.5px] border-gray-300">
-        <Link to={`/product/${slug}`}>
-          <img
-            src={thumbnailUrl}
-            className="w-full h-full object-cover"
-            alt={name}
-          />
-        </Link>
-        <button
-          type="button"
-          aria-label={`Ajouter ${name} aux favoris`}
-          onClick={() => console.log("wishlist")}
-          className="absolute top-2 right-2"
-        >
-          <IconHeart className="w-5 h-5 text-gray-700" />
-        </button>
+    <Link
+      to={`/product/${slug}`}
+      className="card card--interactive flex flex-col gap-2 items-start w-full"
+    >
+      <div className="img rounded-card overflow-hidden h-80 w-full relative border border-gray-300">
+        <img
+          src={thumbnailUrl}
+          className="w-full h-full object-cover"
+          alt={name}
+        />
       </div>
       <div className="flex justify-between gap-1 px-4 w-full">
         <div className="flex flex-col">
-          <span className="text-gray-700 text-[14px] tracking-[-0.1px]">
+          <span className="text-gray-700 text-sm">
             {name}
           </span>
           <div className="flex items-start justify-between mt-1">
@@ -58,7 +50,7 @@ function ProductCard({ name, slug, price, rating, brand, resources, categoryType
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

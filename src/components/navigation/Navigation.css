@@ -9,20 +9,18 @@
   left: 0;
   width: 0;
   height: 2px;
-  background-color: rgb(196, 84, 84);
+  border-radius: 9999px;
+  background-color: var(--color-brand);
   transition: width 0.3s ease-in-out;
 }
 
-.nav-items li:hover {
-  transform: scale(1.2);
-  transition: transform 0.15s ease-in-out;
-}
-
-.nav-items li:hover::after {
+.nav-items li:hover::after,
+.nav-items li:focus-within::after {
   width: 100%;
 }
+
 .active-link {
-  color: rgb(30, 30, 30);
+  color: var(--color-ink);
   font-weight: 600;
   letter-spacing: 0.2px;
 }

@@ -115,6 +115,12 @@ describe("CheckoutPage", () => {
 
     renderCheckout(store);
 
+    const continueButton = await screen.findByRole("button", {
+      name: "Continuer vers le paiement",
+    });
+    await waitFor(() => expect(continueButton).toBeEnabled());
+    fireEvent.click(continueButton);
+
     const confirmButton = await screen.findByRole("button", {
       name: "Confirmer la commande",
     });

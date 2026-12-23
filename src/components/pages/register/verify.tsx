@@ -70,7 +70,7 @@ function Verify() {
             placeholder="000000"
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-            className="w-full border border-gray-300 text-center text-xl tracking-[0.4em] rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black"
+            className="w-full border border-gray-300 text-center text-xl tracking-[0.4em] rounded-xl px-4 py-3 text-gray-900 placeholder-gray-500  focus:border-black focus:ring-1 focus:ring-black"
             required
           />
         </div>
@@ -88,7 +88,7 @@ function Verify() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 bg-black text-white rounded-xl text-sm font-medium hover:bg-gray-800 disabled:opacity-50 transition-colors"
+          className="btn-pill btn-pill-primary min-h-11 w-full py-3 disabled:opacity-50"
         >
           {isSubmitting ? "Vérification..." : "Valider mon compte"}
         </button>
@@ -104,7 +104,7 @@ function Verify() {
         </Link>
       </p>
       <p className="text-center mt-3">
-        <Link to="/" className="text-sm text-gray-500 hover:text-black">
+        <Link to="/" className="inline-flex min-h-11 items-center text-sm text-gray-500 hover:text-black">
           ← Retour à la boutique
         </Link>
       </p>

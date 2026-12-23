@@ -12,7 +12,7 @@ function CtaContainer() {
           className="w-full h-auto bg-center bg-cover mt-4 items-center opacity"
         />
       </div>
-      <p className="text-2xl sm:text-3xl lg:text-4xl font-light mb-0 md:mb-10 text-gray-900 text-center md:text-left tracking-[0.1px]">
+      <p className="text-2xl sm:text-3xl lg:text-4xl font-light mb-0 md:mb-10 text-gray-900 text-center md:text-left">
         Bien plus qu’un magasin, nous sommes la solution à vos besoins !
       </p>
     </div>
