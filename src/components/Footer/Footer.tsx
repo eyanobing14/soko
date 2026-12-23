@@ -43,7 +43,7 @@ function Footer({ content }: FooterProps) {
   const footerContent = content ?? defaultFooterContent;
 
   return (
-    <footer className="mt-4 flex flex-col bg-ink px-4 pt-4 text-gray-300 sm:px-8 lg:px-16">
+    <footer className="noise-bg noise-bg--footer flex flex-col bg-ink px-4 pb-6 pt-32 text-gray-300 sm:px-8 lg:px-16">
       <div className="self-center mb-4">
         <Link
           to="/"

@@ -24,3 +24,11 @@
   font-weight: 600;
   letter-spacing: 0.2px;
 }
+
+.nav-items--light li::after {
+  background-color: var(--color-brand-soft);
+}
+
+.active-link--light {
+  color: #ffffff;
+}

@@ -1,34 +1,4 @@
-.lien {
-  position: relative;
-  display: inline-block;
-  transition: color 0.2s ease;
-}
-
-.lien::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 4px;
-  background-color: var(--color-brand);
-  transition: width 0.3s ease-in-out;
-}
-
-/* Link hover effects to card */
-.lien:hover,
-.card--interactive:hover .lien,
-.card--interactive:focus-visible .lien {
-  color: var(--color-ink-soft);
-}
-
-.lien:hover::after,
-.card--interactive:hover .lien::after,
-.card--interactive:focus-visible .lien::after {
-  width: 100%;
-}
-
-/* Add image hover effects */
+/* Product card hover effect (preserved) */
 .img img {
   transition: transform 0.5s ease-in-out;
 }
@@ -37,4 +7,48 @@
 .card--interactive:focus-visible .img img {
   transform: scale(1.2);
   cursor: pointer;
+}
+
+/* Collection card overlay */
+.collection-card {
+  isolation: isolate;
+}
+
+.collection-card__media img {
+  transition: transform 0.6s ease;
+}
+
+.collection-card__arrow {
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.collection-card--interactive:hover .collection-card__media img,
+.collection-card--interactive:focus-visible .collection-card__media img {
+  transform: scale(1.08);
+}
+
+.collection-card--interactive:hover .collection-card__overlay,
+.collection-card--interactive:focus-visible .collection-card__overlay {
+  opacity: 1;
+}
+
+.collection-card--interactive:hover .collection-card__arrow,
+.collection-card--interactive:focus-visible .collection-card__arrow {
+  transform: translate(3px, -3px) scale(1.06);
+  background-color: var(--color-ink);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-card__media img,
+  .collection-card__arrow {
+    transition: none;
+  }
+
+  .collection-card--interactive:hover .collection-card__media img,
+  .collection-card--interactive:focus-visible .collection-card__media img,
+  .collection-card--interactive:hover .collection-card__arrow,
+  .collection-card--interactive:focus-visible .collection-card__arrow {
+    transform: none;
+  }
 }

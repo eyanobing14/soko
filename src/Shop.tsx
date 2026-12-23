@@ -27,7 +27,7 @@ function Shop() {
 
   return (
     <>
-      <main id="main-content" className="App w-full overflow-x-hidden">
+      <main id="main-content" className="App w-full overflow-x-clip">
         <HeroSection />
         <Nouveau />
         {shopSections?.map((item, index) => (

@@ -13,7 +13,26 @@ interface CategoryProps {
   data: CategoryItem[];
 }
 
+const SECTION_PATHS: Record<string, string> = {
+  "collection homme": "/men",
+  "collection femme": "/womens",
+  "collection enfants": "/enfants",
+  homme: "/men",
+  femme: "/womens",
+  enfants: "/enfants",
+};
+
 const Category = ({ title, data }: CategoryProps) => {
+  const sectionPath =
+    SECTION_PATHS[title.trim().toLowerCase()] ??
+    (title.toLowerCase().includes("homme")
+      ? "/men"
+      : title.toLowerCase().includes("femme")
+        ? "/womens"
+        : title.toLowerCase().includes("enfant")
+          ? "/enfants"
+          : undefined);
+
   return (
     <>
       <SectionHeading title={title} />
@@ -24,6 +43,7 @@ const Category = ({ title, data }: CategoryProps) => {
             imagePath={item.image}
             title={item.title}
             description={item.description}
+            to={sectionPath}
           />
         ))}
       </div>
