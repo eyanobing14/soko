@@ -14,9 +14,8 @@ const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
     return <Navigate to="/auth/login" replace />;
   }
 
-  if (requiredRole && user) {
-    const hasRole = (user as any).roles?.includes(requiredRole) ||
-      (user as any).authorityList?.some((a: any) => a.roleCode === requiredRole);
+  if (requiredRole) {
+    const hasRole = user?.roles?.includes(requiredRole) ?? false;
     if (!hasRole) {
       return <Navigate to="/" replace />;
     }

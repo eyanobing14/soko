@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import { Link } from "react-router";
 import { useAuth } from "@/hooks";
 import { reviewAPI } from "@/api/ReviewService";
+import { getApiErrorMessage } from "@/utils/apiError";
 import RatingStars from "./RatingStars";
 
 interface ReviewFormProps {
@@ -21,11 +23,11 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
     setError("");
 
     if (rating === 0) {
-      setError("Veuillez sélectionner une note");
+      setError("Veuillez sélectionner une note.");
       return;
     }
     if (!comment.trim()) {
-      setError("Veuillez écrire un commentaire");
+      setError("Veuillez écrire un commentaire.");
       return;
     }
 
@@ -40,11 +42,12 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
       setRating(0);
       setComment("");
       onReviewSubmitted();
-    } catch (err: any) {
-      if (err.response?.data?.message?.includes("already reviewed")) {
-        setError("Vous avez déjà reviewé ce produit");
+    } catch (err) {
+      const message = getApiErrorMessage(err, "Erreur lors de l'envoi de l'avis.");
+      if (message.toLowerCase().includes("already reviewed")) {
+        setError("Vous avez déjà donné votre avis sur ce produit.");
       } else {
-        setError("Erreur lors de l'envoi du review");
+        setError(message);
       }
     } finally {
       setIsSubmitting(false);
@@ -55,25 +58,26 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
     return (
       <div className="bg-gray-50 rounded-2xl p-6 text-center">
         <p className="text-gray-500 mb-2">Connectez-vous pour laisser un avis</p>
-        <a
-          href="/auth/login"
+        <Link
+          to="/auth/login"
           className="text-sm text-black underline hover:text-gray-700"
         >
           Se connecter
-        </a>
+        </Link>
       </div>
     );
   }
 
   if (success) {
     return (
-      <div className="bg-green-50 rounded-2xl p-6 text-center">
+      <div className="bg-green-50 rounded-2xl p-6 text-center" role="status">
         <p className="text-green-700 mb-2">✓ Votre avis a été publié !</p>
         <button
+          type="button"
           onClick={() => setSuccess(false)}
           className="text-sm text-green-600 underline hover:text-green-800"
         >
-          Écrire un autre avis
+          Fermer
         </button>
       </div>
     );
@@ -84,7 +88,7 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
       <h3 className="text-lg font-medium text-gray-900 mb-4">Laisser un avis</h3>
 
       <div className="mb-4">
-        <label className="block text-sm text-gray-600 mb-2">Note</label>
+        <span className="block text-sm text-gray-600 mb-2">Note</span>
         <RatingStars
           rating={rating}
           size="lg"
@@ -94,17 +98,26 @@ const ReviewForm = ({ productId, onReviewSubmitted }: ReviewFormProps) => {
       </div>
 
       <div className="mb-4">
-        <label className="block text-sm text-gray-600 mb-2">Commentaire</label>
+        <label htmlFor="review-comment" className="block text-sm text-gray-600 mb-2">
+          Commentaire
+        </label>
         <textarea
+          id="review-comment"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           placeholder="Partagez votre expérience avec ce produit..."
           rows={4}
+          maxLength={2000}
           className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black resize-none"
         />
+        <p className="text-xs text-gray-400 mt-1">{comment.length}/2000</p>
       </div>
 
-      {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
+      {error && (
+        <p role="alert" className="text-red-500 text-sm mb-4">
+          {error}
+        </p>
+      )}
 
       <button
         type="submit"

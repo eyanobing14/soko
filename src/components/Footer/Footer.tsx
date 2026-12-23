@@ -18,13 +18,13 @@ interface FooterProps {
 
 function Footer({ content }: FooterProps) {
   return (
-    <div className="px-16 mt-4 flex flex-col bg-gray-100 pt-4">
+    <div className="px-4 sm:px-8 lg:px-16 mt-4 flex flex-col bg-gray-100 pt-4">
       <div className="self-center mb-4">
         <a href="/">
           <h1 className="text-2xl font-bold text-gray-800">SOKO</h1>
         </a>
       </div>
-      <div className="flex border-b-[2px] border-b-gray-100 p-6 gap-4 justify-between text-gray-700">
+      <div className="flex flex-col sm:flex-row flex-wrap border-b-[2px] border-b-gray-100 p-4 sm:p-6 gap-6 sm:gap-4 justify-between text-gray-700">
         {content?.items?.map((item, index) => (
           <div key={index} className="flex flex-col gap-1">
             <p className="text-lg mb-2 font-medium text-gray-600 border-b-2 border-b-gray-200">
@@ -41,7 +41,7 @@ function Footer({ content }: FooterProps) {
             ))}
           </div>
         ))}
-        <div className="flex gap-2 justify-between">
+        <div className="flex gap-2 justify-between self-start sm:self-auto">
           <a href="/" className="hover:cursor-pointer">
             <FbIcon />
           </a>

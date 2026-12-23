@@ -32,12 +32,16 @@ export interface Resource {
 export interface Category {
   id: string;
   name: string;
+  code?: string;
+  description?: string;
   categoryTypes: CategoryType[];
 }
 
 export interface CategoryType {
   id: string;
   name: string;
+  code?: string;
+  description?: string;
 }
 
 export interface CartItem {
@@ -53,8 +57,11 @@ export interface User {
   email: string;
   firstName: string;
   lastName: string;
-  phone: string;
+  phoneNumber?: string;
+  phone?: string;
+  role?: string;
   roles: string[];
+  verified?: boolean;
 }
 
 export interface Order {

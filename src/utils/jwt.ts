@@ -3,7 +3,7 @@ import { jwtDecode } from "jwt-decode";
 interface DecodedToken {
   exp: number;
   sub: string;
-  roles: string[];
+  email?: string;
 }
 
 export const isTokenValid = (): boolean => {
@@ -19,10 +19,6 @@ export const isTokenValid = (): boolean => {
   }
 };
 
-export const saveToken = (token: string): void => {
-  localStorage.setItem("authToken", token);
-};
-
 export const logOut = (): void => {
   localStorage.removeItem("authToken");
   localStorage.removeItem("cart");
@@ -30,19 +26,4 @@ export const logOut = (): void => {
 
 export const getToken = (): string | null => {
   return localStorage.getItem("authToken");
-};
-
-export const getUserFromToken = (): { email: string; roles: string[] } | null => {
-  const token = localStorage.getItem("authToken");
-  if (!token) return null;
-
-  try {
-    const decoded = jwtDecode<DecodedToken>(token);
-    return {
-      email: decoded.sub,
-      roles: decoded.roles || [],
-    };
-  } catch {
-    return null;
-  }
 };

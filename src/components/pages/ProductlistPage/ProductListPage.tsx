@@ -8,8 +8,8 @@ import PriceFilter from "@/components/Filters/PriceFilter";
 import ColorsFilter, { colorSelector } from "@/components/Filters/ColorsFilter";
 import SizeFilter from "@/components/Filters/SizeFilter";
 import ProductCard from "./ProductCard";
-import { getAllProducts } from "@/api/fetchProducts";
-import { fetchCategories } from "@/api/fetchCategories";
+import { getAllProducts } from "@/api/ProductService";
+import { categoryAPI } from "@/api/CategoryService";
 import { loadCategories } from "@/store/features/categorySlice";
 import { setLoading } from "@/store/features/commonSlice";
 import type { Product, CategoryType } from "@/types";
@@ -37,7 +37,8 @@ function ProductListPage({ categoryType }: ProductListPageProps) {
   useEffect(() => {
     if (!categoryData || categoryData.length === 0) {
       dispatch(setLoading(true));
-      fetchCategories()
+      categoryAPI
+        .getCategories()
         .then((res) => dispatch(loadCategories(res)))
         .catch(() => {})
         .finally(() => dispatch(setLoading(false)));
@@ -48,7 +49,7 @@ function ProductListPage({ categoryType }: ProductListPageProps) {
     if (!categoryData || !categoryType) return undefined;
     return categoryData.find(
       (cat) =>
-        (cat as any).code?.toLowerCase().trim() === categoryType.toLowerCase().trim()
+        cat.code?.toLowerCase().trim() === categoryType.toLowerCase().trim()
     );
   }, [categoryData, categoryType]);
 
@@ -56,7 +57,7 @@ function ProductListPage({ categoryType }: ProductListPageProps) {
     return categoriesJson?.find((category) => category.path === path);
   }, [path]);
 
-  const categoryTypes: CategoryType[] = (currentCategory as any)?.categoryTypes || [];
+  const categoryTypes: CategoryType[] = currentCategory?.categoryTypes || [];
   const colors = categoryContent?.meta_data?.colors || [];
   const sizes = categoryContent?.meta_data?.sizes || [];
 
@@ -67,11 +68,11 @@ function ProductListPage({ categoryType }: ProductListPageProps) {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
-    if (!(currentCategory as any)?.id) {
+    if (!currentCategory?.id) {
       setProducts([]);
       return;
     }
-    getAllProducts((currentCategory as any).id)
+    getAllProducts(currentCategory.id)
       .then((res) => setProducts(res || []))
       .catch(() => setProducts([]));
   }, [currentCategory]);
@@ -135,8 +136,8 @@ function ProductListPage({ categoryType }: ProductListPageProps) {
 
   return (
     <div>
-      <div className="flex pt-2 px-10 gap-8">
-        <div className="w-1/4 p-4 flex flex-col gap-4 border-[1.6px] border-gray-100 rounded-2xl">
+      <div className="flex flex-col md:flex-row pt-2 px-4 sm:px-8 lg:px-10 gap-6 lg:gap-8">
+        <div className="w-full md:w-1/4 p-4 flex flex-col gap-4 border-[1.6px] border-gray-100 rounded-2xl">
           <div className="flex justify-between">
             <p className="text-gray-600">Filtre</p>
             <FilterIcon />
@@ -164,13 +165,13 @@ function ProductListPage({ categoryType }: ProductListPageProps) {
             />
           </div>
         </div>
-        <div className="w-3/4 flex flex-col gap-4">
+        <div className="w-full md:w-3/4 flex flex-col gap-4">
           <p className="text-gray-700 text-xl font-light">
-            {(currentCategory as any)?.description}
+            {currentCategory?.description}
           </p>
-          <div className="grid lg:grid-cols-3 md:grid-cols-2 mt-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-4 gap-6">
             {debouncedProducts.length === 0 ? (
-              <div className="col-span-3 text-center text-gray-500 py-10">
+              <div className="col-span-1 sm:col-span-2 lg:col-span-3 text-center text-gray-500 py-10">
                 Aucun produit ne correspond aux critères sélectionnés.
               </div>
             ) : (

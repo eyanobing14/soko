@@ -6,7 +6,6 @@ import Shop from "./Shop";
 import ShopApplicationWrapper from "./components/pages/ShopApplicationWrapper";
 import ProductListPage from "./components/pages/ProductlistPage/ProductListPage";
 import ProductDetails from "./components/pages/ProductDetailPage/ProductDetails";
-import { loadProductById } from "./routes/products";
 import store from "./store/store";
 import AuthenticationWrapper from "./components/pages/AuthenticationWrapper";
 import Login from "./components/pages/Login/Login";
@@ -19,6 +18,7 @@ import CartPage from "./components/pages/Cart/CartPage";
 import CheckoutPage from "./components/pages/Checkout/CheckoutPage";
 import OrderConfirmation from "./components/pages/Checkout/OrderConfirmation";
 import SearchPage from "./components/pages/Search/SearchPage";
+import NotFoundPage from "./components/pages/NotFound/NotFoundPage";
 
 const root = document.getElementById("root") as HTMLElement;
 
@@ -30,11 +30,7 @@ const router = createBrowserRouter([
       { path: "/men", element: <ProductListPage categoryType="HOMMES" /> },
       { path: "/womens", element: <ProductListPage categoryType="FEMMES" /> },
       { path: "/enfants", element: <ProductListPage categoryType="ENFANTS" /> },
-      {
-        path: "/product/:productId",
-        element: <ProductDetails />,
-        loader: loadProductById,
-      },
+      { path: "/product/:productId", element: <ProductDetails /> },
       {
         path: "/profile",
         element: (
@@ -53,8 +49,22 @@ const router = createBrowserRouter([
       },
       { path: "/cart", element: <CartPage /> },
       { path: "/search", element: <SearchPage /> },
-      { path: "/checkout", element: <ProtectedRoute><CheckoutPage /></ProtectedRoute> },
-      { path: "/order-confirmation", element: <ProtectedRoute><OrderConfirmation /></ProtectedRoute> },
+      {
+        path: "/checkout",
+        element: (
+          <ProtectedRoute>
+            <CheckoutPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/order-confirmation",
+        element: (
+          <ProtectedRoute>
+            <OrderConfirmation />
+          </ProtectedRoute>
+        ),
+      },
     ],
   },
   {
@@ -66,6 +76,7 @@ const router = createBrowserRouter([
       { path: "verify", element: <Verify /> },
     ],
   },
+  { path: "*", element: <NotFoundPage /> },
 ]);
 
 ReactDOM.createRoot(root).render(

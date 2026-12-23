@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { useAppDispatch, useAppSelector, useAuth } from "@/hooks";
-import { selectCartItems, selectCartTotal, clearCart } from "@/store/features/cartSlice";
+import { useAppDispatch, useAuth, useCart } from "@/hooks";
+import { clearCart } from "@/store/features/cartSlice";
 import { orderAPI } from "@/api/OrderService";
+import { refreshServerCart } from "@/utils/cartHelpers";
+import { getApiErrorMessage } from "@/utils/apiError";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import { PAYMENT_METHODS } from "@/utils/constants";
@@ -12,35 +14,78 @@ function CheckoutPage() {
   const dispatch = useAppDispatch();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
-  const cartItems = useAppSelector(selectCartItems);
-  const cartTotal = useAppSelector(selectCartTotal);
+  const { items: cartItems, total: cartTotal } = useCart();
 
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [selectedAddressId, setSelectedAddressId] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("card");
   const [isProcessing, setIsProcessing] = useState(false);
   const [showNewAddress, setShowNewAddress] = useState(false);
-  const [newAddress, setNewAddress] = useState({ street: "", city: "", state: "", zipCode: "", phoneNumber: "" });
+  const [error, setError] = useState("");
+  const [addressError, setAddressError] = useState("");
+  const [isSavingAddress, setIsSavingAddress] = useState(false);
+  const [newAddress, setNewAddress] = useState({ street: "", city: "", state: "", zipCode: "", phoneNumber: "", country: "RD Congo" });
 
   useEffect(() => {
     if (!isAuthenticated) { navigate("/auth/login"); return; }
-    if (cartItems.length === 0) { navigate("/cart"); return; }
-    orderAPI.getAddresses().then((addrs) => {
-      setAddresses(addrs);
-      if (addrs.length > 0) setSelectedAddressId(addrs[0].id);
-      else setShowNewAddress(true);
-    });
-  }, [isAuthenticated, cartItems, navigate]);
+    let active = true;
+    const load = async () => {
+      let items = cartItems;
+      try {
+        items = await refreshServerCart(dispatch);
+      } catch {
+        // Panier serveur indisponible : on garde l'etat local
+      }
+      if (!active) return;
+      if (items.length === 0) { navigate("/cart"); return; }
+      try {
+        const addrs = await orderAPI.getAddresses();
+        if (!active) return;
+        setAddresses(addrs);
+        if (addrs.length > 0) setSelectedAddressId(addrs[0].id);
+        else setShowNewAddress(true);
+      } catch (err) {
+        if (active) setError(getApiErrorMessage(err, "Impossible de charger vos adresses."));
+      }
+    };
+    load();
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, navigate, dispatch]);
 
   const handleCreateAddress = async () => {
-    const addr = await orderAPI.createAddress(newAddress);
-    setAddresses([...addresses, addr]);
-    setSelectedAddressId(addr.id);
-    setShowNewAddress(false);
+    setAddressError("");
+    if (
+      !newAddress.street.trim() ||
+      !newAddress.city.trim() ||
+      !newAddress.state.trim() ||
+      !newAddress.zipCode.trim() ||
+      !newAddress.phoneNumber.trim() ||
+      !newAddress.country.trim()
+    ) {
+      setAddressError(
+        "Veuillez remplir tous les champs : rue, ville, État, code postal, téléphone et pays."
+      );
+      return;
+    }
+    setIsSavingAddress(true);
+    try {
+      const addr = await orderAPI.createAddress(newAddress);
+      setAddresses([...addresses, addr]);
+      setSelectedAddressId(addr.id);
+      setShowNewAddress(false);
+    } catch (err) {
+      setAddressError(
+        getApiErrorMessage(err, "Impossible d'enregistrer l'adresse.")
+      );
+    } finally {
+      setIsSavingAddress(false);
+    }
   };
 
   const handleCheckout = async () => {
-    if (!selectedAddressId) { alert("Veuillez sélectionner une adresse"); return; }
+    setError("");
+    if (!selectedAddressId) { setError("Veuillez sélectionner une adresse de livraison."); return; }
     setIsProcessing(true);
     try {
       const order = await orderAPI.checkout({
@@ -57,14 +102,15 @@ function CheckoutPage() {
       });
       dispatch(clearCart());
       navigate("/order-confirmation", { state: { orderId: order.id } });
-    } catch { alert("Erreur lors de la commande."); }
-    finally { setIsProcessing(false); }
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Erreur lors de la commande."));
+    } finally { setIsProcessing(false); }
   };
 
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <div className="flex-1 px-16 py-10">
+      <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-5xl mx-auto">
           <h1 className="text-3xl font-light text-gray-900 mb-8">Paiement</h1>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -87,15 +133,37 @@ function CheckoutPage() {
                   </div>
                 )}
                 {showNewAddress && (
-                  <div className="grid grid-cols-2 gap-4">
-                    <input type="text" placeholder="Rue" value={newAddress.street} onChange={(e) => setNewAddress({ ...newAddress, street: e.target.value })} className="col-span-2 border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
-                    <input type="text" placeholder="Ville" value={newAddress.city} onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })} className="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
-                    <input type="text" placeholder="État" value={newAddress.state} onChange={(e) => setNewAddress({ ...newAddress, state: e.target.value })} className="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
-                    <input type="text" placeholder="Code postal" value={newAddress.zipCode} onChange={(e) => setNewAddress({ ...newAddress, zipCode: e.target.value })} className="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
-                    <input type="tel" placeholder="Téléphone" value={newAddress.phoneNumber} onChange={(e) => setNewAddress({ ...newAddress, phoneNumber: e.target.value })} className="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
-                    <div className="col-span-2 flex gap-2">
-                      <button onClick={handleCreateAddress} className="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800">Enregistrer</button>
-                      {addresses.length > 0 && <button onClick={() => setShowNewAddress(false)} className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Annuler</button>}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="sm:col-span-2">
+                      <label htmlFor="checkout-street" className="block text-sm text-gray-600 mb-1">Rue</label>
+                      <input id="checkout-street" type="text" placeholder="Rue" value={newAddress.street} onChange={(e) => setNewAddress({ ...newAddress, street: e.target.value })} required className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
+                    </div>
+                    <div>
+                      <label htmlFor="checkout-city" className="block text-sm text-gray-600 mb-1">Ville</label>
+                      <input id="checkout-city" type="text" placeholder="Ville" value={newAddress.city} onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })} required className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
+                    </div>
+                    <div>
+                      <label htmlFor="checkout-state" className="block text-sm text-gray-600 mb-1">État / Province</label>
+                      <input id="checkout-state" type="text" placeholder="État" value={newAddress.state} onChange={(e) => setNewAddress({ ...newAddress, state: e.target.value })} required className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
+                    </div>
+                    <div>
+                      <label htmlFor="checkout-zip" className="block text-sm text-gray-600 mb-1">Code postal</label>
+                      <input id="checkout-zip" type="text" placeholder="Code postal" value={newAddress.zipCode} onChange={(e) => setNewAddress({ ...newAddress, zipCode: e.target.value })} required className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
+                    </div>
+                    <div>
+                      <label htmlFor="checkout-country" className="block text-sm text-gray-600 mb-1">Pays</label>
+                      <input id="checkout-country" type="text" placeholder="Pays" value={newAddress.country} onChange={(e) => setNewAddress({ ...newAddress, country: e.target.value })} required className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label htmlFor="checkout-phone" className="block text-sm text-gray-600 mb-1">Téléphone</label>
+                      <input id="checkout-phone" type="tel" placeholder="Téléphone" value={newAddress.phoneNumber} onChange={(e) => setNewAddress({ ...newAddress, phoneNumber: e.target.value })} required className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black" />
+                    </div>
+                    {addressError && (
+                      <p role="alert" className="sm:col-span-2 text-sm text-red-600">{addressError}</p>
+                    )}
+                    <div className="col-span-1 sm:col-span-2 flex gap-2">
+                      <button type="button" onClick={handleCreateAddress} disabled={isSavingAddress} className="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 disabled:opacity-50">{isSavingAddress ? "Enregistrement..." : "Enregistrer"}</button>
+                      {addresses.length > 0 && <button type="button" onClick={() => { setShowNewAddress(false); setAddressError(""); }} className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Annuler</button>}
                     </div>
                   </div>
                 )}
@@ -136,6 +204,11 @@ function CheckoutPage() {
                 <div className="flex justify-between"><span className="text-gray-600">Livraison</span><span className="text-green-600">Gratuite</span></div>
                 <div className="flex justify-between border-t border-gray-200 pt-2"><span className="font-medium text-gray-900">Total</span><span className="font-medium text-gray-900">${cartTotal}</span></div>
               </div>
+              {error && (
+                <p role="alert" className="mt-4 p-3 rounded-lg bg-red-100 text-red-700 text-sm">
+                  {error}
+                </p>
+              )}
               <button onClick={handleCheckout} disabled={isProcessing || !selectedAddressId} className="w-full mt-6 py-4 bg-black text-white rounded-3xl text-lg font-medium hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                 {isProcessing ? "Traitement..." : "Confirmer la commande"}
               </button>

@@ -1,6 +1,26 @@
 import apiClient from "./apiClient";
 import type { AuthResponse, User } from "@/types";
 
+export interface RegisterRequest {
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber?: string;
+}
+
+export interface RegisterResponse {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber?: string;
+  roles: string[];
+  success: boolean;
+  message: string;
+  verificationCode?: string;
+}
+
 export const authAPI = {
   login: async (email: string, password: string): Promise<AuthResponse> => {
     const response = await apiClient.post<AuthResponse>("/api/auth/login", {
@@ -10,13 +30,8 @@ export const authAPI = {
     return response.data;
   },
 
-  register: async (data: {
-    email: string;
-    password: string;
-    firstName: string;
-    lastName: string;
-  }): Promise<{ message: string }> => {
-    const response = await apiClient.post<{ message: string }>(
+  register: async (data: RegisterRequest): Promise<RegisterResponse> => {
+    const response = await apiClient.post<RegisterResponse>(
       "/api/auth/register",
       data
     );

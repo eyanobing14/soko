@@ -4,8 +4,8 @@ import Card from "../Card/Card";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import { responsive } from "@/utils/Section.constants";
-import { getAllProducts } from "@/api/fetchProducts";
-import { fetchCategories } from "@/api/fetchCategories";
+import { getAllProducts } from "@/api/ProductService";
+import { categoryAPI } from "@/api/CategoryService";
 import { useNavigate } from "react-router";
 import type { Product } from "@/types";
 
@@ -14,7 +14,8 @@ function Nouveau() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetchCategories()
+    categoryAPI
+      .getCategories()
       .then((categories) => {
         const ids = Array.isArray(categories)
           ? categories.map((cat) => cat.id)
@@ -35,7 +36,7 @@ function Nouveau() {
         title="Nouveautés"
         ctaText="Ne manquez pas les nouveautés qui pourraient devenir vos prochains coups de cœur !"
       />
-      <div className="px-16 relative z-0 mb-8 mt-[-20px]">
+      <div className="px-4 sm:px-8 lg:px-16 relative z-0 mb-8 mt-[-20px]">
         <Carousel
           responsive={responsive}
           infinite={true}

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { reviewAPI } from "@/api/ReviewService";
 import { useAuth } from "@/hooks";
 import RatingStars from "./RatingStars";
+import { getApiErrorMessage } from "@/utils/apiError";
 import type { Review } from "@/types";
 
 interface ReviewListProps {
@@ -14,9 +15,11 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [ratingInfo, setRatingInfo] = useState({ average: 0, count: 0 });
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setIsLoading(true);
+    setError("");
     Promise.all([
       reviewAPI.getReviewsByProduct(productId),
       reviewAPI.getProductRating(productId),
@@ -25,19 +28,23 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
         setReviews(reviewsData);
         setRatingInfo(ratingData);
       })
-      .catch(() => {})
+      .catch((err) =>
+        setError(getApiErrorMessage(err, "Impossible de charger les avis."))
+      )
       .finally(() => setIsLoading(false));
   }, [productId, refreshTrigger]);
 
   const handleDelete = async (reviewId: string) => {
-    if (!confirm("Supprimer cet avis ?")) return;
+    if (!window.confirm("Supprimer cet avis ?")) return;
+    setError("");
     try {
       await reviewAPI.deleteReview(reviewId);
       setReviews(reviews.filter((r) => r.id !== reviewId));
-      // Refresh rating info
       const newRating = await reviewAPI.getProductRating(productId);
       setRatingInfo(newRating);
-    } catch {}
+    } catch (err) {
+      setError(getApiErrorMessage(err, "Impossible de supprimer cet avis."));
+    }
   };
 
   if (isLoading) {
@@ -46,6 +53,11 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
 
   return (
     <div>
+      {error && (
+        <p role="alert" className="mb-4 p-3 rounded-lg bg-red-100 text-red-700 text-sm">
+          {error}
+        </p>
+      )}
       {/* Rating Summary */}
       <div className="flex items-center gap-4 mb-6">
         <div className="text-center">
@@ -105,7 +117,7 @@ const ReviewList = ({ productId, refreshTrigger }: ReviewListProps) => {
                     })}
                   </p>
                 </div>
-                {user && (user as any).id === (review.user as any)?.id && (
+                {user && review.user && user.id === review.user.id && (
                   <button
                     onClick={() => handleDelete(review.id)}
                     className="text-xs text-red-400 hover:text-red-600"

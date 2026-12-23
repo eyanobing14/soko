@@ -6,6 +6,7 @@ import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import Spinner from "@/components/Spinner/Spinner";
 import { ORDER_STATUS_LABELS } from "@/utils/constants";
+import { getApiErrorMessage } from "@/utils/apiError";
 import type { Order } from "@/types";
 
 function OrderHistory() {
@@ -24,7 +25,11 @@ function OrderHistory() {
     orderAPI
       .getOrders()
       .then((data) => setOrders(data))
-      .catch(() => setError("Erreur lors du chargement des commandes"))
+      .catch((err) =>
+        setError(
+          getApiErrorMessage(err, "Erreur lors du chargement des commandes")
+        )
+      )
       .finally(() => setIsLoading(false));
   }, [isAuthenticated, navigate]);
 
@@ -50,7 +55,7 @@ function OrderHistory() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <div className="flex-1 px-16 py-10">
+      <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <h1 className="text-3xl font-light text-gray-900">Mes Commandes</h1>
@@ -63,14 +68,16 @@ function OrderHistory() {
           </div>
 
           {error && (
-            <div className="p-4 rounded-lg mb-6 bg-red-100 text-red-700">
+            <div role="alert" className="p-4 rounded-lg mb-6 bg-red-100 text-red-700">
               {error}
             </div>
           )}
 
           {orders.length === 0 ? (
             <div className="text-center py-16">
-              <p className="text-gray-500 text-lg mb-4">Aucune commande pour le moment</p>
+              <p className="text-gray-500 text-lg mb-4">
+                Aucune commande pour le moment
+              </p>
               <button
                 onClick={() => navigate("/")}
                 className="px-6 py-3 bg-black text-white rounded-3xl hover:bg-gray-800"
@@ -88,11 +95,16 @@ function OrderHistory() {
                   <div className="flex justify-between items-start mb-4">
                     <div>
                       <p className="text-sm text-gray-500">
-                        Commande #{order.id.slice(0, 8)}
+                        Commande #{order.id.slice(0, 8).toUpperCase()}
                       </p>
                       <p className="text-sm text-gray-500">
                         {new Date(order.orderDate).toLocaleDateString("fr-FR")}
                       </p>
+                      {order.shipmentTrackingNumber && (
+                        <p className="text-xs text-gray-400 mt-1">
+                          Suivi : {order.shipmentTrackingNumber}
+                        </p>
+                      )}
                     </div>
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-medium ${
@@ -118,23 +130,30 @@ function OrderHistory() {
                               {item.product?.name || "Produit"}
                             </p>
                             <p className="text-xs text-gray-500">
-                              {item.variant?.color} • {item.variant?.size} • Qty: {item.quantity}
+                              {item.variant?.color} • {item.variant?.size} • Qty:{" "}
+                              {item.quantity}
                             </p>
                           </div>
                         </div>
                         <p className="text-sm font-medium text-gray-700">
-                          ${item.price * item.quantity}
+                          ${(item.price * item.quantity).toFixed(2)}
                         </p>
                       </div>
                     ))}
                   </div>
 
                   <div className="border-t border-gray-100 pt-4 mt-2 flex justify-between items-center">
-                    <p className="text-sm text-gray-500">
-                      {order.orderItemList?.length} article(s)
-                    </p>
+                    <div className="text-sm text-gray-500">
+                      <p>{order.orderItemList?.length} article(s)</p>
+                      {order.expectedDeliveryDate && (
+                        <p className="text-xs text-gray-400">
+                          Livraison prévue :{" "}
+                          {new Date(order.expectedDeliveryDate).toLocaleDateString("fr-FR")}
+                        </p>
+                      )}
+                    </div>
                     <p className="text-lg font-medium text-gray-900">
-                      Total: ${order.totalAmount}
+                      Total: ${Number(order.totalAmount).toFixed(2)}
                     </p>
                   </div>
                 </div>

@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { API_BASE_URL } from "@/api/ProductService";
+import { API_BASE_URL } from "@/api/config";
 
 const GoogleSignIn = () => {
   const handleClick = useCallback(() => {

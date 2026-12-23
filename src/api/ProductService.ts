@@ -1,7 +1,8 @@
 import apiClient from "./apiClient";
+import { API_BASE_URL } from "@/api/config";
 import type { Product, PaginatedResponse } from "@/types";
 
-export const API_BASE_URL = "http://localhost:8080";
+export { API_BASE_URL };
 
 export const API_URLS = {
   GET_PRODUCTS: "/api/products",

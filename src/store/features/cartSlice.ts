@@ -16,8 +16,14 @@ const loadCartFromStorage = (): CartItem[] => {
 };
 
 const saveCartToStorage = (items: CartItem[]) => {
-  localStorage.setItem("cart", JSON.stringify(items));
+  try {
+    localStorage.setItem("cart", JSON.stringify(items));
+  } catch {
+    // stockage indisponible : le panier reste en memoire
+  }
 };
+
+export const readStoredCart = (): CartItem[] => loadCartFromStorage();
 
 const initialState: CartState = {
   items: loadCartFromStorage(),
@@ -83,9 +89,9 @@ const cartSlice = createSlice({
       state.items = [];
       saveCartToStorage(state.items);
     },
+    // Panier serveur : on ne l'ecrit pas dans localStorage (reserve aux invites)
     loadCartFromServer: (state, action: PayloadAction<CartItem[]>) => {
       state.items = action.payload;
-      saveCartToStorage(state.items);
     },
   },
 });

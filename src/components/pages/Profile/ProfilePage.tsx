@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "@/hooks";
-import { authAPI } from "@/api/AuthService";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import Spinner from "@/components/Spinner/Spinner";
-import type { User } from "@/types";
+import ProfileAddresses from "./ProfileAddresses";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 function ProfilePage() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, logout, updateProfile } = useAuth();
   const navigate = useNavigate();
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -30,7 +30,7 @@ function ProfilePage() {
         firstName: user.firstName || "",
         lastName: user.lastName || "",
         email: user.email || "",
-        phoneNumber: (user as any).phoneNumber || "",
+        phoneNumber: user.phoneNumber || user.phone || "",
       });
     }
   }, [user, isAuthenticated, navigate]);
@@ -39,17 +39,20 @@ function ProfilePage() {
     setIsLoading(true);
     setMessage({ text: "", type: "" });
     try {
-      const updated = await authAPI.updateProfile(formData);
+      const updated = await updateProfile(formData);
       setFormData({
         firstName: updated.firstName || "",
         lastName: updated.lastName || "",
         email: updated.email || "",
-        phoneNumber: (updated as any).phoneNumber || "",
+        phoneNumber: updated.phoneNumber || updated.phone || "",
       });
       setIsEditing(false);
       setMessage({ text: "Profil mis à jour avec succès !", type: "success" });
-    } catch {
-      setMessage({ text: "Erreur lors de la mise à jour.", type: "error" });
+    } catch (err) {
+      setMessage({
+        text: getApiErrorMessage(err, "Erreur lors de la mise à jour."),
+        type: "error",
+      });
     } finally {
       setIsLoading(false);
     }
@@ -65,7 +68,7 @@ function ProfilePage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <div className="flex-1 px-16 py-10">
+      <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-3xl font-light text-gray-900 mb-8">Mon Profil</h1>
 
@@ -112,7 +115,7 @@ function ProfilePage() {
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm text-gray-500 mb-1">Prénom</label>
                 {isEditing ? (
@@ -180,6 +183,8 @@ function ProfilePage() {
               </div>
             </div>
           </div>
+
+          <ProfileAddresses />
 
           <div className="mt-8 flex gap-4">
             <button

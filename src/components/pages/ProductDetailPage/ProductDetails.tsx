@@ -14,6 +14,9 @@ import SectionHeading from "@/components/Sections/SecrionHeading/SectionHeading"
 import ProductCard from "@/components/pages/ProductlistPage/ProductCard";
 import apiClient from "@/api/apiClient";
 import { colorSelector } from "@/components/Filters/ColorsFilter";
+import { useCart } from "@/hooks";
+import ReviewList from "@/components/Reviews/ReviewList";
+import ReviewForm from "@/components/Reviews/ReviewForm";
 import type { Product } from "@/types";
 
 const extraSections = [
@@ -37,6 +40,13 @@ const ProductDetails = () => {
   const [image, setImage] = useState<string>("");
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
+  const [isAdding, setIsAdding] = useState(false);
+  const [cartMessage, setCartMessage] = useState<{
+    text: string;
+    type: "success" | "error";
+  } | null>(null);
+  const [reviewsRefresh, setReviewsRefresh] = useState(0);
+  const { addItem } = useCart();
 
   useEffect(() => {
     if (!productId) return;
@@ -133,21 +143,67 @@ const ProductDetails = () => {
       .slice(0, 3);
   }, [allProducts, product]);
 
+  const chosenVariant = useMemo(() => {
+    if (!product?.productVariants) return null;
+    const inStock = product.productVariants.filter((v) => (v.stock ?? 0) > 0);
+    const size = selectedSizes[0];
+    if (size) {
+      const match = inStock.find((v) =>
+        v.size
+          ?.split(",")
+          .map((s) => s.trim())
+          .includes(size)
+      );
+      if (match) return match;
+      return null;
+    }
+    return inStock[0] ?? null;
+  }, [product, selectedSizes]);
+
   if (!product) {
     return <div className="p-8 text-center">Chargement...</div>;
   }
 
   const handleSizeClick = (size: string) => {
-    setSelectedSizes((prev) =>
-      prev.includes(size) ? prev.filter((s) => s !== size) : [...prev, size]
-    );
+    setCartMessage(null);
+    setSelectedSizes((prev) => (prev[0] === size ? [] : [size]));
+  };
+
+  const handleAddToCart = async () => {
+    setCartMessage(null);
+    if (sizesWithQuantities.length > 0 && !selectedSizes[0]) {
+      setCartMessage({ text: "Sélectionnez une taille.", type: "error" });
+      return;
+    }
+    if (!chosenVariant) {
+      setCartMessage({
+        text: "Ce produit est en rupture de stock.",
+        type: "error",
+      });
+      return;
+    }
+    setIsAdding(true);
+    try {
+      await addItem(product, chosenVariant, 1);
+      setCartMessage({ text: "Produit ajouté au panier.", type: "success" });
+    } catch (err) {
+      setCartMessage({
+        text:
+          err instanceof Error
+            ? err.message
+            : "Impossible d'ajouter ce produit au panier.",
+        type: "error",
+      });
+    } finally {
+      setIsAdding(false);
+    }
   };
 
   return (
     <>
-      <div className="px-10 flex flex-col md:flex-row py-5">
-        <div className="w-[100%] lg:w-[50%] md:w-[40%]">
-          <div className="flex flex-col md:flex-row h-100">
+      <div className="px-4 sm:px-8 lg:px-10 flex flex-col md:flex-row gap-6 py-5">
+        <div className="w-full lg:w-1/2 md:w-[45%]">
+          <div className="flex flex-col md:flex-row h-auto md:h-100">
             <div className="w-[100%] md:w-[30%] justify-center">
               <div className="flex flex-row md:flex-col justify-center h-full">
                 {product.resources?.map((item, index) => (
@@ -165,7 +221,7 @@ const ProductDetails = () => {
                 ))}
               </div>
             </div>
-            <div className="w-[70%] h-full">
+            <div className="w-full md:w-[70%] h-72 md:h-full">
               <img
                 src={image}
                 alt={product.name}
@@ -174,7 +230,7 @@ const ProductDetails = () => {
             </div>
           </div>
         </div>
-        <div className="w-[60%] px-10">
+        <div className="w-full lg:w-1/2 md:w-[55%] px-2 md:px-6 lg:px-10">
           <div className="mb-2">
             <Breadcrumb links={breadcrumbLinks} />
           </div>
@@ -231,7 +287,23 @@ const ProductDetails = () => {
           </div>
 
           <div className="mt-4">
-            <AddToCartBtn ctaText="Ajouter au panier" />
+            <AddToCartBtn
+              ctaText={isAdding ? "Ajout..." : "Ajouter au panier"}
+              onClick={handleAddToCart}
+              disabled={isAdding || totalStock === 0}
+            />
+            {cartMessage && (
+              <p
+                role={cartMessage.type === "error" ? "alert" : "status"}
+                className={`mt-2 text-sm ${
+                  cartMessage.type === "error"
+                    ? "text-red-600"
+                    : "text-green-700"
+                }`}
+              >
+                {cartMessage.text}
+              </p>
+            )}
           </div>
 
           <div className="mt-3">
@@ -241,7 +313,7 @@ const ProductDetails = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 mt-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-5">
             {extraSections.map((section, index) => {
               const IconComponent = section.Icon;
               return (
@@ -255,14 +327,26 @@ const ProductDetails = () => {
         </div>
       </div>
       <SectionHeading title="Description du produit" />
-      <div className="px-16">
+      <div className="px-4 sm:px-8 lg:px-16">
         <p className="text-gray-600 text-sm md:w-[70%] mt-[-16px]">
           {product.description}
         </p>
       </div>
+      <SectionHeading title="Avis des clients" />
+      <div className="px-4 sm:px-8 lg:px-16 pb-10 grid grid-cols-1 lg:grid-cols-3 gap-8 mt-[-10px]">
+        <div className="lg:col-span-2">
+          <ReviewList productId={product.id} refreshTrigger={reviewsRefresh} />
+        </div>
+        <div>
+          <ReviewForm
+            productId={product.id}
+            onReviewSubmitted={() => setReviewsRefresh((n) => n + 1)}
+          />
+        </div>
+      </div>
       <SectionHeading title="Produits Similaires" />
-      <div className="px-16 pb-8">
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-6 mt-[-10px]">
+      <div className="px-4 sm:px-8 lg:px-16 pb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-[-10px]">
           {similarProducts.map((item) => (
             <Link
               key={item.id}

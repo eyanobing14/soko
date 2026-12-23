@@ -1,13 +1,15 @@
 import React, { useState, useCallback } from "react";
 import CtaBtn from "@/components/Boutons/ctabtn/CtaBtn";
 import { useLocation, useNavigate } from "react-router";
-import { verifyAPI } from "@/api/Authentication";
+import { useAuth } from "@/hooks";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 function Verify() {
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const location = useLocation();
   const navigate = useNavigate();
+  const { verify } = useAuth();
   const email = location.state?.email || "";
 
   const handleSubmit = useCallback(
@@ -15,13 +17,13 @@ function Verify() {
       e.preventDefault();
       setError("");
       try {
-        await verifyAPI({ email, code });
-        navigate("/auth/login");
-      } catch {
-        setError("Code invalide ou expiré.");
+        await verify(email, code);
+        navigate("/");
+      } catch (err) {
+        setError(getApiErrorMessage(err, "Code invalide ou expiré."));
       }
     },
-    [code, email, navigate]
+    [code, email, navigate, verify]
   );
 
   return (
@@ -37,7 +39,11 @@ function Verify() {
         onSubmit={handleSubmit}
         className="flex flex-col gap-4 mt-4 max-w-md mx-auto"
       >
+        <label htmlFor="verify-code" className="sr-only">
+          Code à 6 chiffres
+        </label>
         <input
+          id="verify-code"
           type="text"
           inputMode="numeric"
           pattern="\d{6}"
@@ -50,7 +56,11 @@ function Verify() {
         />
         <CtaBtn ctaText="Valider" />
       </form>
-      {error && <p className="text-red-500 mt-2 text-center">{error}</p>}
+      {error && (
+        <p role="alert" className="text-red-500 mt-2 text-center">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

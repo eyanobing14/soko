@@ -9,7 +9,7 @@ import Nouveau from "@/components/Sections/Nouveau";
 import Spinner from "@/components/Spinner/Spinner";
 import content from "@/data/content.json";
 import { useLocation } from "react-router";
-import { fetchCategories } from "@/api/fetchCategories";
+import { categoryAPI } from "@/api/CategoryService";
 import { loadCategories } from "@/store/features/categorySlice";
 import { setLoading } from "@/store/features/commonSlice";
 
@@ -30,7 +30,8 @@ function Shop() {
       localStorage.setItem("authToken", token);
     }
     dispatch(setLoading(true));
-    fetchCategories()
+    categoryAPI
+      .getCategories()
       .then((res) => {
         dispatch(loadCategories(res));
       })
@@ -47,7 +48,7 @@ function Shop() {
   const shopSections = (content as any)?.pages?.shop?.sections as ShopSection[];
 
   return (
-    <div className="App">
+    <div className="App w-full overflow-x-hidden">
       <HeroSection />
       <Nouveau />
       {shopSections?.map((item, index) => (

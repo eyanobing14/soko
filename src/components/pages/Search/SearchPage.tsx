@@ -31,7 +31,7 @@ function SearchPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <div className="flex-1 px-16 py-10">
+      <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-5xl mx-auto">
           <h1 className="text-3xl font-light text-gray-900 mb-2">
             Recherche
@@ -64,7 +64,7 @@ function SearchPage() {
           )}
 
           {!isLoading && results.length > 0 && (
-            <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {results.map((product) => (
                 <Link
                   key={product.id}

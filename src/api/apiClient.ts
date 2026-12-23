@@ -1,7 +1,6 @@
 import axios from "axios";
 import { getToken, logOut } from "@/utils/jwt";
-
-export const API_BASE_URL = "http://localhost:8080";
+import { API_BASE_URL } from "@/api/config";
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -27,7 +26,9 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const url: string = error.config?.url || "";
+    const isAuthCall = url.startsWith("/api/auth/");
+    if (error.response?.status === 401 && !isAuthCall) {
       logOut();
       window.location.href = "/auth/login";
     }

@@ -28,7 +28,11 @@ const RatingStars = ({
   };
 
   return (
-    <div className="flex items-center gap-0.5">
+    <div
+      className="flex items-center gap-0.5"
+      role={interactive ? "group" : "img"}
+      aria-label={interactive ? "Choisir une note" : `Note ${rating} sur ${maxRating}`}
+    >
       {Array.from({ length: maxRating }, (_, index) => {
         const starValue = index + 1;
         const isFilled = starValue <= rating;
@@ -39,6 +43,8 @@ const RatingStars = ({
             type="button"
             onClick={() => handleClick(starValue)}
             disabled={!interactive}
+            aria-label={interactive ? `${starValue} étoile${starValue > 1 ? "s" : ""}` : undefined}
+            aria-pressed={interactive ? rating === starValue : undefined}
             className={`${interactive ? "cursor-pointer hover:scale-110 transition-transform" : "cursor-default"}`}
           >
             <svg
@@ -47,6 +53,7 @@ const RatingStars = ({
               fill={isFilled ? "currentColor" : "none"}
               stroke="currentColor"
               strokeWidth={isFilled ? 0 : 1.5}
+              aria-hidden="true"
               className={`${sizeClasses[size]} ${
                 isFilled ? "text-yellow-400" : "text-gray-300"
               }`}

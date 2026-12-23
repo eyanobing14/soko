@@ -14,6 +14,15 @@ export interface CheckoutRequest {
   }[];
 }
 
+export interface AddressInput {
+  street: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  phoneNumber?: string;
+  country?: string;
+}
+
 export const orderAPI = {
   checkout: async (data: CheckoutRequest): Promise<Order> => {
     const response = await apiClient.post<Order>("/api/orders", data);
@@ -35,20 +44,14 @@ export const orderAPI = {
     return response.data;
   },
 
-  createAddress: async (data: {
-    street: string;
-    city: string;
-    state: string;
-    zipCode: string;
-    phoneNumber?: string;
-  }): Promise<Address> => {
+  createAddress: async (data: AddressInput): Promise<Address> => {
     const response = await apiClient.post<Address>("/api/addresses", data);
     return response.data;
   },
 
   updateAddress: async (
     id: string,
-    data: Partial<Address>
+    data: Partial<AddressInput>
   ): Promise<Address> => {
     const response = await apiClient.put<Address>(`/api/addresses/${id}`, data);
     return response.data;
