@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import apiClient from "@/api/apiClient";
-import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import ProductCard from "@/components/pages/ProductlistPage/ProductCard";
 import type { Product } from "@/types";
@@ -30,7 +29,6 @@ function SearchPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
       <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-5xl mx-auto">
           <h1 className="text-3xl font-light text-gray-900 mb-2">

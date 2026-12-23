@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "@/hooks";
-import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import Spinner from "@/components/Spinner/Spinner";
 import ProfileAddresses from "./ProfileAddresses";
@@ -67,7 +66,6 @@ function ProfilePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
       <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-3xl font-light text-gray-900 mb-8">Mon Profil</h1>

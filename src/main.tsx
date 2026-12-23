@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import Shop from "./Shop";
 import ShopApplicationWrapper from "./components/pages/ShopApplicationWrapper";
 import ProductListPage from "./components/pages/ProductlistPage/ProductListPage";
@@ -19,6 +19,12 @@ import CheckoutPage from "./components/pages/Checkout/CheckoutPage";
 import OrderConfirmation from "./components/pages/Checkout/OrderConfirmation";
 import SearchPage from "./components/pages/Search/SearchPage";
 import NotFoundPage from "./components/pages/NotFound/NotFoundPage";
+import AdminLayout from "./components/pages/Admin/AdminLayout";
+import AdminProductsPage from "./components/pages/Admin/AdminProductsPage";
+import AdminCategoriesPage from "./components/pages/Admin/AdminCategoriesPage";
+import AdminOrdersPage from "./components/pages/Admin/AdminOrdersPage";
+import AdminUsersPage from "./components/pages/Admin/AdminUsersPage";
+import SessionLoader from "./components/SessionLoader";
 
 const root = document.getElementById("root") as HTMLElement;
 
@@ -68,6 +74,21 @@ const router = createBrowserRouter([
     ],
   },
   {
+    path: "/admin",
+    element: (
+      <ProtectedRoute requiredRole="ADMIN">
+        <AdminLayout />
+      </ProtectedRoute>
+    ),
+    children: [
+      { index: true, element: <Navigate to="/admin/products" replace /> },
+      { path: "products", element: <AdminProductsPage /> },
+      { path: "categories", element: <AdminCategoriesPage /> },
+      { path: "orders", element: <AdminOrdersPage /> },
+      { path: "users", element: <AdminUsersPage /> },
+    ],
+  },
+  {
     path: "/auth/",
     element: <AuthenticationWrapper />,
     children: [
@@ -82,7 +103,9 @@ const router = createBrowserRouter([
 ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <Provider store={store}>
-      <RouterProvider router={router} />
+      <SessionLoader>
+        <RouterProvider router={router} />
+      </SessionLoader>
     </Provider>
   </React.StrictMode>
 );

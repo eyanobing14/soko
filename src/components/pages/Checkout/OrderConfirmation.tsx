@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
-import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import { orderAPI } from "@/api/OrderService";
 import { getApiErrorMessage } from "@/utils/apiError";
@@ -49,7 +48,6 @@ function OrderConfirmation() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
       <div className="flex-1 px-4 sm:px-8 lg:px-16 py-16">
         <div className="max-w-lg mx-auto text-center">
           <div className="text-6xl mb-6" aria-hidden="true">

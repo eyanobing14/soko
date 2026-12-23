@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth, useCart } from "@/hooks";
-import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 
 function CartPage() {
@@ -31,7 +30,6 @@ function CartPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
       <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-4xl mx-auto">
           <div className="flex justify-between items-center mb-8">
@@ -74,7 +72,7 @@ function CartPage() {
                   >
                     <div className="w-24 h-24 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0">
                       <img
-                        src={item.product.resources?.[0]?.url || ""}
+                        src={item.product.resources?.[0]?.url || undefined}
                         alt={item.product.name}
                         className="w-full h-full object-cover"
                       />

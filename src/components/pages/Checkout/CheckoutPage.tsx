@@ -5,7 +5,6 @@ import { clearCart } from "@/store/features/cartSlice";
 import { orderAPI } from "@/api/OrderService";
 import { refreshServerCart } from "@/utils/cartHelpers";
 import { getApiErrorMessage } from "@/utils/apiError";
-import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import { PAYMENT_METHODS } from "@/utils/constants";
 import type { Address } from "@/types";
@@ -109,7 +108,6 @@ function CheckoutPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
       <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-5xl mx-auto">
           <h1 className="text-3xl font-light text-gray-900 mb-8">Paiement</h1>
@@ -188,7 +186,7 @@ function CheckoutPage() {
                   <div key={item.variant.id} className="flex justify-between items-center">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden">
-                        <img src={item.product.resources?.[0]?.url || ""} alt={item.product.name} className="w-full h-full object-cover" />
+                        <img src={item.product.resources?.[0]?.url || undefined} alt={item.product.name} className="w-full h-full object-cover" />
                       </div>
                       <div>
                         <p className="text-sm font-medium text-gray-900">{item.product.name}</p>

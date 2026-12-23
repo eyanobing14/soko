@@ -12,6 +12,24 @@ export const API_URLS = {
   SEARCH_PRODUCTS: "/api/products/search",
 };
 
+export interface ProductVariantInput {
+  color: string;
+  size: string;
+  stockQuantity: number;
+  price: number;
+}
+
+export interface ProductInput {
+  name: string;
+  description: string;
+  price: number;
+  brand: string;
+  isNewArrival: boolean;
+  categoryId: string;
+  categoryTypeId?: string;
+  variants?: ProductVariantInput[];
+}
+
 export const getAllProducts = async (
   categoryId?: string,
   typeId?: string
@@ -42,4 +60,24 @@ export const searchProducts = async (
     { params: { q: query, page, size } }
   );
   return response.data;
+};
+
+export const createProduct = async (data: ProductInput): Promise<Product> => {
+  const response = await apiClient.post<Product>(API_URLS.GET_PRODUCTS, data);
+  return response.data;
+};
+
+export const updateProduct = async (
+  id: string,
+  data: Partial<ProductInput>
+): Promise<Product> => {
+  const response = await apiClient.put<Product>(
+    `${API_URLS.GET_PRODUCTS}/${id}`,
+    data
+  );
+  return response.data;
+};
+
+export const deleteProduct = async (id: string): Promise<void> => {
+  await apiClient.delete(`${API_URLS.GET_PRODUCTS}/${id}`);
 };

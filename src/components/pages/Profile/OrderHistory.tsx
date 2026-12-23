@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "@/hooks";
 import { orderAPI } from "@/api/OrderService";
-import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/Footer/Footer";
 import Spinner from "@/components/Spinner/Spinner";
 import { ORDER_STATUS_LABELS } from "@/utils/constants";
@@ -54,7 +53,6 @@ function OrderHistory() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
       <div className="flex-1 px-4 sm:px-8 lg:px-16 py-10">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between mb-8">

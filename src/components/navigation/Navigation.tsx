@@ -20,7 +20,8 @@ function Navigation({ variant = "default" }: NavigationProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const cartCount = useAppSelector(selectCartCount);
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
+  const isAdmin = user?.roles?.includes("ADMIN") ?? false;
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -105,6 +106,13 @@ function Navigation({ variant = "default" }: NavigationProps) {
                   </NavLink>
                 </li>
               ))}
+              {isAdmin && (
+                <li className="text-gray-600 hover:text-black active:text-black">
+                  <NavLink to="/admin" className={({ isActive }) => (isActive ? "active-link" : "")}>
+                    Administration
+                  </NavLink>
+                </li>
+              )}
             </ul>
             <div className="flex items-center gap-4 xl:gap-8">
               {searchForm()}
@@ -156,6 +164,17 @@ function Navigation({ variant = "default" }: NavigationProps) {
                 </NavLink>
               </li>
             ))}
+            {isAdmin && (
+              <li className="text-gray-600 hover:text-black active:text-black">
+                <NavLink
+                  to="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) => (isActive ? "active-link" : "")}
+                >
+                  Administration
+                </NavLink>
+              </li>
+            )}
           </ul>
           {searchForm(true)}
         </div>
