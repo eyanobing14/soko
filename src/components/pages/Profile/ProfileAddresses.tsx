@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { orderAPI, type AddressInput } from "@/api/OrderService";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { validateAddress } from "@/utils/validation";
+import Modal from "@/components/ui/Modal";
+import Steps from "@/components/ui/Steps";
 import type { Address } from "@/types";
 
 const emptyAddress: AddressInput = {
@@ -13,13 +15,18 @@ const emptyAddress: AddressInput = {
   country: "RD Congo",
 };
 
+const inputClass =
+  "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-black focus:ring-1 focus:ring-black";
+
 function ProfileAddresses() {
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [step, setStep] = useState(0);
   const [form, setForm] = useState<AddressInput>(emptyAddress);
+  const [formError, setFormError] = useState("");
   const [message, setMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
 
   const load = async () => {
@@ -40,15 +47,26 @@ function ProfileAddresses() {
     load();
   }, []);
 
+  const closeForm = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setStep(0);
+    setForm(emptyAddress);
+    setFormError("");
+  };
+
   const startAdd = () => {
     setEditingId(null);
+    setStep(0);
     setForm(emptyAddress);
-    setShowForm(true);
+    setFormError("");
     setMessage(null);
+    setShowForm(true);
   };
 
   const startEdit = (address: Address) => {
     setEditingId(address.id);
+    setStep(0);
     setForm({
       street: address.street,
       city: address.city,
@@ -57,18 +75,30 @@ function ProfileAddresses() {
       phoneNumber: address.phoneNumber || "",
       country: address.country || "RD Congo",
     });
-    setShowForm(true);
+    setFormError("");
     setMessage(null);
+    setShowForm(true);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const goNext = () => {
+    setFormError("");
     const validationError = validateAddress(form);
     if (validationError) {
-      setMessage({ text: validationError, type: "error" });
+      setFormError(validationError);
+      return;
+    }
+    setStep(1);
+  };
+
+  const handleSubmit = async () => {
+    const validationError = validateAddress(form);
+    if (validationError) {
+      setFormError(validationError);
+      setStep(0);
       return;
     }
     setIsSaving(true);
+    setFormError("");
     setMessage(null);
     try {
       if (editingId) {
@@ -82,14 +112,12 @@ function ProfileAddresses() {
         setAddresses((prev) => [...prev, created]);
         setMessage({ text: "Adresse ajoutée.", type: "success" });
       }
-      setShowForm(false);
-      setEditingId(null);
-      setForm(emptyAddress);
+      closeForm();
     } catch (err) {
-      setMessage({
-        text: getApiErrorMessage(err, "Impossible d'enregistrer l'adresse."),
-        type: "error",
-      });
+      setFormError(
+        getApiErrorMessage(err, "Impossible d'enregistrer l'adresse.")
+      );
+      setStep(0);
     } finally {
       setIsSaving(false);
     }
@@ -143,7 +171,7 @@ function ProfileAddresses() {
         <p className="text-gray-600 text-sm" role="status" aria-live="polite">
           Chargement des adresses...
         </p>
-      ) : addresses.length === 0 && !showForm ? (
+      ) : addresses.length === 0 ? (
         <div className="text-center py-8 border border-dashed border-gray-300 rounded-xl">
           <p className="text-gray-600 text-sm mb-1">
             Aucune adresse enregistrée.
@@ -177,7 +205,7 @@ function ProfileAddresses() {
                   type="button"
                   onClick={() => startEdit(address)}
                   aria-label={`Modifier l'adresse ${address.street}`}
-                  className="text-gray-600 hover:text-black underline"
+                  className="text-gray-700 hover:text-black underline"
                 >
                   Modifier
                 </button>
@@ -195,108 +223,171 @@ function ProfileAddresses() {
         </ul>
       )}
 
-      {showForm && (
-        <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="sm:col-span-2">
-            <label htmlFor="addr-street" className="block text-sm text-gray-600 mb-1">
-              Rue
-            </label>
-            <input
-              id="addr-street"
-              type="text"
-              value={form.street}
-              onChange={(e) => setForm({ ...form, street: e.target.value })}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-            />
-          </div>
-          <div>
-            <label htmlFor="addr-city" className="block text-sm text-gray-600 mb-1">
-              Ville
-            </label>
-            <input
-              id="addr-city"
-              type="text"
-              value={form.city}
-              onChange={(e) => setForm({ ...form, city: e.target.value })}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-            />
-          </div>
-          <div>
-            <label htmlFor="addr-state" className="block text-sm text-gray-600 mb-1">
-              État / Province
-            </label>
-            <input
-              id="addr-state"
-              type="text"
-              value={form.state}
-              onChange={(e) => setForm({ ...form, state: e.target.value })}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-            />
-          </div>
-          <div>
-            <label htmlFor="addr-zip" className="block text-sm text-gray-600 mb-1">
-              Code postal
-            </label>
-            <input
-              id="addr-zip"
-              type="text"
-              value={form.zipCode}
-              onChange={(e) => setForm({ ...form, zipCode: e.target.value })}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-            />
-          </div>
-          <div>
-            <label htmlFor="addr-country" className="block text-sm text-gray-600 mb-1">
-              Pays
-            </label>
-            <input
-              id="addr-country"
-              type="text"
-              value={form.country}
-              onChange={(e) => setForm({ ...form, country: e.target.value })}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-            />
-          </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="addr-phone" className="block text-sm text-gray-600 mb-1">
-              Téléphone
-            </label>
-            <input
-              id="addr-phone"
-              type="tel"
-              value={form.phoneNumber}
-              onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-            />
-          </div>
-          <div className="sm:col-span-2 flex gap-2">
-            <button
-              type="submit"
-              disabled={isSaving}
-              className="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 disabled:opacity-50"
-            >
-              {isSaving ? "Enregistrement..." : "Enregistrer"}
-            </button>
+      <Modal
+        open={showForm}
+        onClose={closeForm}
+        title={editingId ? "Modifier l'adresse" : "Nouvelle adresse"}
+        description="Vérifiez vos informations avant d'enregistrer."
+        size="md"
+        footer={
+          <>
             <button
               type="button"
-              onClick={() => {
-                setShowForm(false);
-                setEditingId(null);
-                setForm(emptyAddress);
-              }}
-              className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+              onClick={closeForm}
+              className="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50"
             >
               Annuler
             </button>
+            {step === 1 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFormError("");
+                  setStep(0);
+                }}
+                disabled={isSaving}
+                className="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-50"
+              >
+                Précédent
+              </button>
+            )}
+            {step === 0 ? (
+              <button
+                type="button"
+                onClick={goNext}
+                className="px-4 py-2 bg-black text-white rounded-lg text-sm hover:bg-gray-800"
+              >
+                Suivant
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={isSaving}
+                className="px-4 py-2 bg-black text-white rounded-lg text-sm hover:bg-gray-800 disabled:opacity-50"
+              >
+                {isSaving ? "Enregistrement..." : "Enregistrer l'adresse"}
+              </button>
+            )}
+          </>
+        }
+      >
+        <Steps steps={["Adresse", "Confirmation"]} current={step} />
+
+        {formError && (
+          <p
+            role="alert"
+            aria-live="assertive"
+            className="p-3 rounded-lg bg-red-100 text-red-700 text-sm mb-4"
+          >
+            {formError}
+          </p>
+        )}
+
+        {step === 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="sm:col-span-2">
+              <label htmlFor="addr-street" className="block text-sm text-gray-700 mb-1">
+                Rue
+              </label>
+              <input
+                id="addr-street"
+                type="text"
+                value={form.street}
+                onChange={(e) => setForm({ ...form, street: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="addr-city" className="block text-sm text-gray-700 mb-1">
+                Ville
+              </label>
+              <input
+                id="addr-city"
+                type="text"
+                value={form.city}
+                onChange={(e) => setForm({ ...form, city: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="addr-state" className="block text-sm text-gray-700 mb-1">
+                État / Province
+              </label>
+              <input
+                id="addr-state"
+                type="text"
+                value={form.state}
+                onChange={(e) => setForm({ ...form, state: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="addr-zip" className="block text-sm text-gray-700 mb-1">
+                Code postal
+              </label>
+              <input
+                id="addr-zip"
+                type="text"
+                value={form.zipCode}
+                onChange={(e) => setForm({ ...form, zipCode: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label htmlFor="addr-country" className="block text-sm text-gray-700 mb-1">
+                Pays
+              </label>
+              <input
+                id="addr-country"
+                type="text"
+                value={form.country}
+                onChange={(e) => setForm({ ...form, country: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="addr-phone" className="block text-sm text-gray-700 mb-1">
+                Téléphone
+              </label>
+              <input
+                id="addr-phone"
+                type="tel"
+                value={form.phoneNumber}
+                onChange={(e) =>
+                  setForm({ ...form, phoneNumber: e.target.value })
+                }
+                className={inputClass}
+              />
+            </div>
           </div>
-        </form>
-      )}
+        )}
+
+        {step === 1 && (
+          <div className="border border-gray-200 rounded-xl divide-y divide-gray-100 text-sm">
+            <div className="flex justify-between gap-4 px-4 py-3">
+              <span className="text-gray-600">Rue</span>
+              <span className="text-gray-900 text-right">{form.street}</span>
+            </div>
+            <div className="flex justify-between gap-4 px-4 py-3">
+              <span className="text-gray-600">Ville</span>
+              <span className="text-gray-900 text-right">
+                {form.city}, {form.state} {form.zipCode}
+              </span>
+            </div>
+            <div className="flex justify-between gap-4 px-4 py-3">
+              <span className="text-gray-600">Pays</span>
+              <span className="text-gray-900 text-right">{form.country}</span>
+            </div>
+            <div className="flex justify-between gap-4 px-4 py-3">
+              <span className="text-gray-600">Téléphone</span>
+              <span className="text-gray-900 text-right">
+                {form.phoneNumber || "-"}
+              </span>
+            </div>
+          </div>
+        )}
+      </Modal>
     </section>
   );
 }

@@ -24,7 +24,7 @@ export const ORDER_STATUS_LABELS: Record<string, string> = {
 };
 
 export const PAYMENT_METHODS = [
-  { id: "card", label: "Carte bancaire", icon: "💳" },
-  { id: "paypal", label: "PayPal", icon: "🅿️" },
-  { id: "cod", label: "Paiement à la livraison", icon: "💵" },
+  { id: "card", label: "Carte bancaire" },
+  { id: "paypal", label: "PayPal" },
+  { id: "cod", label: "Paiement à la livraison" },
 ] as const;

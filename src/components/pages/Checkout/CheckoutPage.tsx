@@ -6,6 +6,7 @@ import { orderAPI } from "@/api/OrderService";
 import { refreshServerCart } from "@/utils/cartHelpers";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { validateAddress } from "@/utils/validation";
+import { IconPackage, paymentIcons } from "@/components/ui/Icons";
 import Footer from "@/components/Footer/Footer";
 import { PAYMENT_METHODS } from "@/utils/constants";
 import type { Address } from "@/types";
@@ -165,13 +166,16 @@ function CheckoutPage() {
               <div className="border border-gray-200 rounded-2xl p-6">
                 <h2 className="text-lg font-medium text-gray-900 mb-4">Méthode de paiement</h2>
                 <div className="space-y-3">
-                  {PAYMENT_METHODS.map((method) => (
-                    <label key={method.id} className={`flex items-center gap-3 p-4 border rounded-xl cursor-pointer transition-colors ${paymentMethod === method.id ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-400"}`}>
-                                              <input type="radio" name="payment" aria-label={`Payer par ${method.label}`} checked={paymentMethod === method.id} onChange={() => setPaymentMethod(method.id)} className="accent-black" />
-                      <span className="text-lg">{method.icon}</span>
-                      <span className="text-gray-700">{method.label}</span>
-                    </label>
-                  ))}
+                                    {PAYMENT_METHODS.map((method) => {
+                    const PaymentIcon = paymentIcons[method.id] || IconPackage;
+                    return (
+                      <label key={method.id} className={`flex items-center gap-3 p-4 border rounded-xl cursor-pointer transition-colors ${paymentMethod === method.id ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-400"}`}>
+                        <input type="radio" name="payment" aria-label={`Payer par ${method.label}`} checked={paymentMethod === method.id} onChange={() => setPaymentMethod(method.id)} className="accent-black" />
+                        <PaymentIcon className="w-5 h-5 text-gray-700" />
+                        <span className="text-gray-700">{method.label}</span>
+                      </label>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -185,7 +189,7 @@ function CheckoutPage() {
                         {item.product.resources?.[0]?.url ? (
                           <img src={item.product.resources[0].url} alt={item.product.name} className="w-full h-full object-cover" />
                         ) : (
-                          <span aria-hidden="true">🛍️</span>
+                          <IconPackage className="w-5 h-5 text-gray-500" />
                         )}
                       </div>
                       <div>

@@ -1,5 +1,5 @@
 import React from "react";
-import SvgFavourite from "@/components/common/SvgFavourite";
+import { IconHeart } from "@/components/ui/Icons";
 import { Link } from "react-router-dom";
 import type { Product } from "@/types";
 
@@ -26,9 +26,7 @@ function ProductCard({ name, slug, price, rating, brand, resources, categoryType
           onClick={() => console.log("wishlist")}
           className="absolute top-2 right-2"
         >
-          <span aria-hidden="true">
-            <SvgFavourite />
-          </span>
+          <IconHeart className="w-5 h-5 text-gray-700" />
         </button>
       </div>
       <div className="flex justify-between gap-1 px-4 w-full">

@@ -1,10 +1,10 @@
 import React, { useCallback, useState } from "react";
-import CtaBtn from "@/components/Boutons/ctabtn/CtaBtn";
 import GoogleSignin from "@/components/Boutons/GoogleSignIn";
 import { useAppDispatch, useAuth } from "@/hooks";
 import { setLoading } from "@/store/features/commonSlice";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { useNavigate, Link } from "react-router";
+import { IconEye, IconEyeOff } from "@/components/ui/Icons";
 
 function Register() {
   const [values, setValues] = useState({
@@ -14,7 +14,7 @@ function Register() {
     email: "",
     phoneNumber: "",
   });
-
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const dispatch = useAppDispatch();
@@ -55,117 +55,197 @@ function Register() {
     []
   );
 
+  const inputClass =
+    "w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black";
+
   return (
-    <div className="px-18 py-12">
-      <h1 className="font-bold text-gray-700 text-center text-3xl tracking-[0.1px] mb-4">
-        Créer un compte
-      </h1>
+    <div>
+      <div className="mb-7">
+        <h1 className="text-3xl font-light text-gray-900 mb-2">
+          Créer un compte
+        </h1>
+        <p className="text-sm text-gray-600">
+          Renseignez vos informations pour commander plus vite.
+        </p>
+      </div>
+
       <GoogleSignin />
-      <p className="text-center text-gray-500 mt-4"> Ou</p>
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-4 mt-4 max-w-md mx-auto"
-      >
-        <div>
-          <label htmlFor="register-firstName" className="sr-only">
-            Prénom
-          </label>
-          <input
-            id="register-firstName"
-            type="text"
-            name="firstName"
-            placeholder="Prénom"
-            autoComplete="given-name"
-            value={values.firstName}
-            required
-            onChange={handleOnChange}
-            className="w-full border border-gray-300 text-sm rounded-3xl px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-          />
+
+      <div className="flex items-center gap-3 my-6">
+        <span className="h-px flex-1 bg-gray-200" />
+        <span className="text-xs uppercase tracking-wide text-gray-500">ou</span>
+        <span className="h-px flex-1 bg-gray-200" />
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label
+              htmlFor="register-firstName"
+              className="block text-sm font-medium text-gray-700 mb-1.5"
+            >
+              Prénom
+            </label>
+            <input
+              id="register-firstName"
+              type="text"
+              name="firstName"
+              placeholder="Jean"
+              autoComplete="given-name"
+              value={values.firstName}
+              required
+              onChange={handleOnChange}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="register-lastName"
+              className="block text-sm font-medium text-gray-700 mb-1.5"
+            >
+              Nom
+            </label>
+            <input
+              id="register-lastName"
+              type="text"
+              name="lastName"
+              placeholder="Kabila"
+              autoComplete="family-name"
+              value={values.lastName}
+              required
+              onChange={handleOnChange}
+              className={inputClass}
+            />
+          </div>
         </div>
+
         <div>
-          <label htmlFor="register-lastName" className="sr-only">
-            Nom
-          </label>
-          <input
-            id="register-lastName"
-            type="text"
-            name="lastName"
-            placeholder="Nom"
-            autoComplete="family-name"
-            value={values.lastName}
-            required
-            onChange={handleOnChange}
-            className="w-full border border-gray-300 text-sm rounded-3xl px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-          />
-        </div>
-        <div>
-          <label htmlFor="register-email" className="sr-only">
+          <label
+            htmlFor="register-email"
+            className="block text-sm font-medium text-gray-700 mb-1.5"
+          >
             Email
           </label>
           <input
             id="register-email"
             type="email"
             name="email"
-            placeholder="Email"
+            placeholder="vous@exemple.com"
             autoComplete="email"
             value={values.email}
             required
             onChange={handleOnChange}
-            className="w-full border border-gray-300 text-sm rounded-3xl px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
+            className={inputClass}
           />
         </div>
+
         <div>
-          <label htmlFor="register-phone" className="sr-only">
-            Numéro de téléphone
+          <label
+            htmlFor="register-phone"
+            className="block text-sm font-medium text-gray-700 mb-1.5"
+          >
+            Téléphone
           </label>
           <input
             id="register-phone"
             type="tel"
             name="phoneNumber"
-            placeholder="Numéro de téléphone"
+            placeholder="+243 900 000 000"
             autoComplete="tel"
             value={values.phoneNumber}
             required
             onChange={handleOnChange}
-            className="w-full border border-gray-300 text-sm rounded-3xl px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
+            className={inputClass}
           />
         </div>
+
         <div>
-          <label htmlFor="register-password" className="sr-only">
+          <label
+            htmlFor="register-password"
+            className="block text-sm font-medium text-gray-700 mb-1.5"
+          >
             Mot de passe
           </label>
-          <input
-            id="register-password"
-            type="password"
-            name="password"
-            placeholder="Mot de passe"
-            autoComplete="new-password"
-            value={values.password}
-            required
-            onChange={handleOnChange}
-            className="w-full border border-gray-300 text-sm rounded-3xl px-4 py-2 text-gray-700 focus:outline-none focus:border-black"
-          />
+          <div className="relative">
+            <input
+              id="register-password"
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Choisissez un mot de passe"
+              autoComplete="new-password"
+              value={values.password}
+              required
+              onChange={handleOnChange}
+              className={`${inputClass} pr-11`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={
+                showPassword
+                  ? "Masquer le mot de passe"
+                  : "Afficher le mot de passe"
+              }
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-gray-500 hover:text-black rounded-lg"
+            >
+              {showPassword ? (
+                <IconEyeOff className="w-5 h-5" />
+              ) : (
+                <IconEye className="w-5 h-5" />
+              )}
+            </button>
+          </div>
         </div>
-        <CtaBtn ctaText="Créer mon compte" />
-      </form>
-      {error && (
-        <p role="alert" className="text-red-600 mt-2 text-center">
-          {error}
-        </p>
-      )}
-      {success && (
-        <div className="text-green-700 text-center mt-4" role="status" aria-live="polite">
-          Compte créé ! Un code de vérification a été envoyé à votre email.
-          <br />
-          <Link
-            to="/auth/verify"
-            state={{ email: values.email }}
-            className="text-blue-600 underline"
+
+        {error && (
+          <p
+            role="alert"
+            aria-live="assertive"
+            className="p-3 rounded-lg bg-red-100 text-red-700 text-sm"
           >
-            Vérifier mon compte
-          </Link>
-        </div>
-      )}
+            {error}
+          </p>
+        )}
+
+        {success && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="p-3 rounded-lg bg-green-100 text-green-700 text-sm space-y-1"
+          >
+            <p>Compte créé. Un code de vérification a été envoyé à votre email.</p>
+            <Link
+              to="/auth/verify"
+              state={{ email: values.email }}
+              className="underline font-medium"
+            >
+              Vérifier mon compte
+            </Link>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          className="w-full py-3 bg-black text-white rounded-xl text-sm font-medium hover:bg-gray-800 transition-colors"
+        >
+          Créer mon compte
+        </button>
+      </form>
+
+      <p className="text-center text-sm text-gray-600 mt-6">
+        Déjà un compte ?{" "}
+        <Link
+          to="/auth/login"
+          className="text-black font-medium underline hover:text-gray-700"
+        >
+          Se connecter
+        </Link>
+      </p>
+      <p className="text-center mt-3">
+        <Link to="/" className="text-sm text-gray-500 hover:text-black">
+          ← Retour à la boutique
+        </Link>
+      </p>
     </div>
   );
 }

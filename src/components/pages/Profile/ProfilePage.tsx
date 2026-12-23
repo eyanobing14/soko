@@ -5,6 +5,7 @@ import Footer from "@/components/Footer/Footer";
 import Spinner from "@/components/Spinner/Spinner";
 import ProfileAddresses from "./ProfileAddresses";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { IconLogout, IconPackage } from "@/components/ui/Icons";
 
 function ProfilePage() {
   const { user, isAuthenticated, logout, updateProfile } = useAuth();
@@ -245,15 +246,17 @@ function ProfilePage() {
             <button
               type="button"
               onClick={() => navigate("/profile/orders")}
-              className="px-6 py-3 border-2 border-gray-300 rounded-3xl text-gray-700 hover:border-black transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 border-2 border-gray-300 rounded-3xl text-gray-700 hover:border-black transition-colors"
             >
-              📦 Mes commandes
+              <IconPackage className="w-5 h-5" />
+              Mes commandes
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="px-6 py-3 border-2 border-red-300 rounded-3xl text-red-700 hover:border-red-500 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 border-2 border-red-300 rounded-3xl text-red-700 hover:border-red-500 transition-colors"
             >
+              <IconLogout className="w-5 h-5" />
               Déconnexion
             </button>
           </div>

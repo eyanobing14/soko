@@ -4,6 +4,7 @@ import Footer from "@/components/Footer/Footer";
 import { orderAPI } from "@/api/OrderService";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { ORDER_STATUS_LABELS } from "@/utils/constants";
+import { IconCheckCircle, IconTruck } from "@/components/ui/Icons";
 import type { Order } from "@/types";
 
 interface ConfirmationState {
@@ -50,8 +51,10 @@ function OrderConfirmation() {
     <div className="min-h-screen flex flex-col">
       <main className="flex-1 px-4 sm:px-8 lg:px-16 py-16">
         <div className="max-w-lg mx-auto text-center">
-          <div className="text-6xl mb-6" aria-hidden="true">
-            ✅
+          <div className="flex justify-center mb-6" aria-hidden="true">
+            <span className="w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center">
+              <IconCheckCircle className="w-9 h-9" />
+            </span>
           </div>
           <h1 className="text-3xl font-light text-gray-900 mb-4">
             Commande confirmée !
@@ -110,8 +113,9 @@ function OrderConfirmation() {
           )}
 
           <div className="bg-gray-50 rounded-2xl p-6 my-8">
-            <p className="text-gray-600 mb-2">
-              <span aria-hidden="true">📦 </span>Livraison estimée sous 7 jours.
+            <p className="text-gray-600 mb-2 inline-flex items-center gap-2">
+              <IconTruck className="w-5 h-5 text-gray-700" />
+              Livraison estimée sous 7 jours.
             </p>
             <p className="text-gray-600">
               Suivez l'avancement dans « Mes commandes ».

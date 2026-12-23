@@ -5,6 +5,7 @@ import { orderAPI } from "@/api/OrderService";
 import Footer from "@/components/Footer/Footer";
 import { ORDER_STATUS_LABELS } from "@/utils/constants";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { IconPackage } from "@/components/ui/Icons";
 import type { Order } from "@/types";
 
 function OrderHistory() {
@@ -128,8 +129,8 @@ function OrderHistory() {
                         className="flex justify-between items-center py-2"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                            🛍️
+                          <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500">
+                            <IconPackage className="w-6 h-6" />
                           </div>
                           <div>
                             <p className="text-sm font-medium text-gray-800">

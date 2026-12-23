@@ -5,10 +5,13 @@ import Breadcrumb from "@/components/Breadcrumb/Breadcrumb";
 import Rating from "@/components/Rating/Rating";
 import ProductColors from "./ProductColors";
 import AddToCartBtn from "@/components/Boutons/AddToCart/AddToCartBtn";
-import SvgCreditCard from "@/components/common/SvgCreditCard";
-import SvgCloth from "@/components/common/SvgCloth";
-import SvgShipping from "@/components/common/SvgShipping";
-import SvgReturn from "@/components/common/SvgReturn";
+import {
+  IconPackage,
+  IconReturn,
+  IconRuler,
+  IconShield,
+  IconTruck,
+} from "@/components/ui/Icons";
 import Footer from "@/components/Footer/Footer";
 import SectionHeading from "@/components/Sections/SecrionHeading/SectionHeading";
 import ProductCard from "@/components/pages/ProductlistPage/ProductCard";
@@ -20,10 +23,10 @@ import ReviewForm from "@/components/Reviews/ReviewForm";
 import type { Product } from "@/types";
 
 const extraSections = [
-  { Icon: SvgCreditCard, label: "Paiement sécurisé" },
-  { Icon: SvgCloth, label: "Guide des tailles" },
-  { Icon: SvgShipping, label: "Livraison gratuite" },
-  { Icon: SvgReturn, label: "Retours gratuits" },
+  { Icon: IconShield, label: "Paiement sécurisé" },
+  { Icon: IconRuler, label: "Guide des tailles" },
+  { Icon: IconTruck, label: "Livraison gratuite" },
+  { Icon: IconReturn, label: "Retours gratuits" },
 ];
 
 interface ContentCategory {
@@ -236,7 +239,7 @@ const ProductDetails = () => {
                   role="img"
                   aria-label={product.name}
                 >
-                  🛍️
+                  <IconPackage className="w-10 h-10" />
                 </div>
               )}
             </div>
@@ -336,7 +339,7 @@ const ProductDetails = () => {
               const IconComponent = section.Icon;
               return (
                 <div key={index} className="flex items-center gap-2 mt-2">
-                  <div className="size-4"><IconComponent /></div>
+                  <IconComponent className="w-4 h-4 text-gray-700" />
                   <p className="text-sm text-gray-600">{section.label}</p>
                 </div>
               );

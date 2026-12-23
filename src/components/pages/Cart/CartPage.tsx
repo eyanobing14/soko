@@ -2,6 +2,13 @@ import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth, useCart } from "@/hooks";
 import Footer from "@/components/Footer/Footer";
+import {
+  IconCart,
+  IconMinus,
+  IconPackage,
+  IconPlus,
+  IconTrash,
+} from "@/components/ui/Icons";
 
 function CartPage() {
   const { isAuthenticated } = useAuth();
@@ -58,8 +65,8 @@ function CartPage() {
 
           {items.length === 0 ? (
             <div className="text-center py-16 border border-gray-200 rounded-2xl px-6">
-              <div className="text-5xl mb-4" aria-hidden="true">
-                🛒
+              <div className="flex justify-center mb-4 text-gray-400" aria-hidden="true">
+                <IconCart className="w-12 h-12" />
               </div>
               <h2 className="text-xl font-medium text-gray-900 mb-2">
                 Votre panier est vide
@@ -94,11 +101,8 @@ function CartPage() {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div
-                          className="w-full h-full flex items-center justify-center text-2xl text-gray-500"
-                          aria-hidden="true"
-                        >
-                          🛍️
+                        <div className="w-full h-full flex items-center justify-center text-gray-500">
+                          <IconPackage className="w-8 h-8" />
                         </div>
                       )}
                     </div>
@@ -127,7 +131,7 @@ function CartPage() {
                         aria-label={`Diminuer la quantité de ${item.product.name}`}
                         className="w-8 h-8 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
                       >
-                        -
+                        <IconMinus className="w-4 h-4" />
                       </button>
                       <span className="w-8 text-center" aria-live="polite">
                         {item.quantity}
@@ -140,7 +144,7 @@ function CartPage() {
                         aria-label={`Augmenter la quantité de ${item.product.name}`}
                         className="w-8 h-8 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-100"
                       >
-                        +
+                        <IconPlus className="w-4 h-4" />
                       </button>
                     </div>
                     <div className="text-right ml-auto sm:ml-0">
@@ -151,8 +155,9 @@ function CartPage() {
                         type="button"
                         onClick={() => removeItem(item.product.id, item.variant.id)}
                         aria-label={`Supprimer ${item.product.name} du panier`}
-                        className="text-sm text-red-600 hover:text-red-700 mt-1 underline"
+                        className="inline-flex items-center gap-1 text-sm text-red-600 hover:text-red-700 mt-1 underline"
                       >
+                        <IconTrash className="w-4 h-4" />
                         Supprimer
                       </button>
                     </div>

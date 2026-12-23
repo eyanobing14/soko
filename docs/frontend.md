@@ -35,6 +35,14 @@ L'URL est lue dans `src/api/config.ts`. Le serveur Vite proxifie aussi `/api` en
 - Connecté : le panier serveur (`/api/cart`) est la seule source. `loadCartFromServer` n'écrit pas dans `localStorage`.
 - Commande : le serveur vide le panier et décrémente le stock. Le front vide l'état local après la commande.
 
+## UI
+
+- `src/components/ui/Icons.tsx` : jeu d'icônes SVG au trait, utilisé partout (navigation, panier, paiement, profil, admin).
+- `src/components/ui/Modal.tsx` : fenêtre modale accessible (Échap, focus piégé, fond cliquable).
+- `src/components/ui/Steps.tsx` : indicateur d'étapes pour les modals.
+- Modals avec étapes : création et modification de produit, de catégorie et d'adresse ; changement de statut d'une commande.
+- Écrans de connexion, d'inscription et de vérification : mise en page en deux panneaux, labels visibles, bouton afficher/masquer le mot de passe.
+
 ## Accessibilité
 
 - Champs avec labels associés (`htmlFor` / `id`) ou `aria-label`.
