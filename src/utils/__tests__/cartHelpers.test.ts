@@ -58,7 +58,7 @@ describe("cartHelpers", () => {
     expect(store.getState().cartState.items).toEqual(serverCart.items);
   });
 
-  it("continue la fusion si un article local est refusé par le serveur", async () => {
+  it("continue la fusion si un article local est refusé et conserve cet article", async () => {
     const first = makeCartItem({ variant: { ...makeCartItem().variant, id: "v-1" } });
     const second = makeCartItem({ variant: { ...makeCartItem().variant, id: "v-2" } });
     localStorage.setItem("cart", JSON.stringify([first, second]));
@@ -75,7 +75,7 @@ describe("cartHelpers", () => {
     await mergeLocalCartIntoServer(store.dispatch as unknown as AppDispatch);
 
     expect(mockedCartAPI.addToCart).toHaveBeenCalledTimes(2);
-    expect(localStorage.getItem("cart")).toBeNull();
+    expect(JSON.parse(localStorage.getItem("cart") || "[]")).toEqual([first]);
     expect(store.getState().cartState.items).toEqual([second]);
   });
 

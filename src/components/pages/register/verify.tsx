@@ -11,6 +11,7 @@ function Verify() {
   const navigate = useNavigate();
   const { verify } = useAuth();
   const email = location.state?.email || "";
+  const verificationCode = location.state?.verificationCode || "";
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
@@ -38,13 +39,18 @@ function Verify() {
         <p className="text-sm text-gray-600">
           {email ? (
             <>
-              Un code à 6 chiffres a été envoyé à{" "}
+              Saisissez le code de vérification à 6 chiffres pour{" "}
               <span className="font-medium text-gray-900">{email}</span>.
             </>
           ) : (
-            "Saisissez le code à 6 chiffres envoyé par email."
+            "Saisissez le code de vérification à 6 chiffres."
           )}
         </p>
+        {verificationCode && (
+          <p className="text-sm text-gray-700 mt-3 p-3 rounded-lg bg-gray-100">
+            Code de vérification à utiliser : <strong>{verificationCode}</strong>
+          </p>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">

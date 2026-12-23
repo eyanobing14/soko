@@ -1,6 +1,6 @@
 import apiClient from "./apiClient";
 import { API_BASE_URL } from "@/api/config";
-import type { Product, PaginatedResponse } from "@/types";
+import type { Product } from "@/types";
 
 export { API_BASE_URL };
 
@@ -50,15 +50,10 @@ export const getProductById = async (id: string): Promise<Product> => {
   return response.data;
 };
 
-export const searchProducts = async (
-  query: string,
-  page: number = 0,
-  size: number = 20
-): Promise<PaginatedResponse<Product>> => {
-  const response = await apiClient.get<PaginatedResponse<Product>>(
-    API_URLS.SEARCH_PRODUCTS,
-    { params: { q: query, page, size } }
-  );
+export const searchProducts = async (query: string): Promise<Product[]> => {
+  const response = await apiClient.get<Product[]>(API_URLS.SEARCH_PRODUCTS, {
+    params: { q: query },
+  });
   return response.data;
 };
 

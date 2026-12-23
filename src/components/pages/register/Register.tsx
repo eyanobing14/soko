@@ -17,6 +17,7 @@ function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [verificationCode, setVerificationCode] = useState("");
   const dispatch = useAppDispatch();
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -30,8 +31,14 @@ function Register() {
         const res = await register(values);
         if (res?.id || res?.success) {
           setSuccess(true);
+          setVerificationCode(res.verificationCode ?? "");
           setTimeout(() => {
-            navigate("/auth/verify", { state: { email: values.email } });
+            navigate("/auth/verify", {
+              state: {
+                email: values.email,
+                verificationCode: res.verificationCode,
+              },
+            });
           }, 2000);
         } else {
           setError("Erreur lors de l'inscription.");
@@ -213,10 +220,19 @@ function Register() {
             aria-live="polite"
             className="p-3 rounded-lg bg-green-100 text-green-700 text-sm space-y-1"
           >
-            <p>Compte créé. Un code de vérification a été envoyé à votre email.</p>
+            <p>
+              Compte créé.
+              {verificationCode ? (
+                <>
+                  {" "}Votre code de vérification est : <strong>{verificationCode}</strong>.
+                </>
+              ) : (
+                " Consultez le code de vérification fourni par le serveur."
+              )}
+            </p>
             <Link
               to="/auth/verify"
-              state={{ email: values.email }}
+              state={{ email: values.email, verificationCode }}
               className="underline font-medium"
             >
               Vérifier mon compte

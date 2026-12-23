@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import apiClient from "@/api/apiClient";
+import { searchProducts } from "@/api/ProductService";
 import Footer from "@/components/Footer/Footer";
 import ProductCard from "@/components/pages/ProductlistPage/ProductCard";
 import type { Product } from "@/types";
@@ -16,9 +16,8 @@ function SearchPage() {
     if (query && query.trim().length >= 2) {
       setIsLoading(true);
       setHasSearched(true);
-      apiClient
-        .get(`/api/products/search`, { params: { q: query } })
-        .then((res) => setResults(res.data))
+      searchProducts(query)
+        .then((products) => setResults(products))
         .catch(() => setResults([]))
         .finally(() => setIsLoading(false));
     } else {

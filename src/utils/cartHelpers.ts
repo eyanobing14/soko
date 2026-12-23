@@ -29,6 +29,7 @@ export const mergeLocalCartIntoServer = async (
   dispatch: AppDispatch
 ): Promise<CartItem[]> => {
   const localItems = readStoredCart();
+  const failedItems: CartItem[] = [];
   for (const item of localItems) {
     try {
       await cartAPI.addToCart({
@@ -37,9 +38,18 @@ export const mergeLocalCartIntoServer = async (
         quantity: item.quantity,
       });
     } catch {
-      // Article supprime ou stock insuffisant : on continue avec les autres
+      // Article supprime ou stock insuffisant : on le garde pour ne pas le perdre
+      failedItems.push(item);
     }
   }
-  localStorage.removeItem("cart");
+  try {
+    if (failedItems.length > 0) {
+      localStorage.setItem("cart", JSON.stringify(failedItems));
+    } else {
+      localStorage.removeItem("cart");
+    }
+  } catch {
+    // stockage indisponible : le panier serveur reste charge
+  }
   return refreshServerCart(dispatch);
 };
