@@ -103,11 +103,8 @@ function Navigation({ variant = "default" }: NavigationProps) {
     };
   }, [mobileOpen]);
 
-  const iconLinkClass = `h-11 w-11 items-center justify-center rounded-full inline-flex transition-colors ${
-    isOverHero
-      ? "text-white hover:bg-white/10"
-      : "text-gray-600 hover:text-black hover:bg-gray-100"
-  }`;
+  const iconLinkClass =
+    "h-11 w-11 items-center justify-center rounded-full inline-flex transition-colors text-gray-600 hover:text-black hover:bg-gray-100";
 
   const icons = (
     <ul className="flex items-center gap-1 sm:gap-2" aria-label="Actions du compte">
@@ -129,9 +126,7 @@ function Navigation({ variant = "default" }: NavigationProps) {
           <IconCart className="w-5 h-5" />
           {cartCount > 0 && (
             <span
-              className={`absolute top-0 right-0 text-xs leading-none rounded-full min-w-4 h-4 px-1 flex items-center justify-center ${
-                isOverHero ? "bg-white text-ink" : "bg-black text-white"
-              }`}
+              className="absolute top-0 right-0 text-xs leading-none rounded-full min-w-4 h-4 px-1 flex items-center justify-center bg-black text-white"
               aria-label={`${cartCount} article${cartCount > 1 ? "s" : ""} dans le panier`}
             >
               {cartCount}
@@ -146,9 +141,7 @@ function Navigation({ variant = "default" }: NavigationProps) {
     <header
       ref={headerRef}
       className={`sticky top-0 z-50 w-full backdrop-blur-xl transition-colors duration-300 ${
-        isOverHero
-          ? "site-header--over-hero bg-white/5"
-          : "bg-white lg:bg-white/70"
+        isOverHero ? "bg-white/30" : "bg-white lg:bg-white/70"
       }`}
     >
       <a
@@ -164,40 +157,21 @@ function Navigation({ variant = "default" }: NavigationProps) {
           aria-label="SOKO, retour à l'accueil"
           className="inline-flex min-h-11 items-center"
         >
-          <span
-            className={`text-2xl font-bold tracking-tight transition-colors duration-300 ${
-              isOverHero ? "text-white" : "text-gray-900"
-            }`}
-          >
+          <span className="text-2xl font-bold tracking-tight text-gray-900">
             SOKO
           </span>
         </Link>
 
         {variant === "default" && (
           <div className="hidden lg:flex flex-1 items-center justify-between gap-6 xl:gap-10 pl-8">
-            <ul
-              className={`flex items-center gap-6 xl:gap-8 nav-items ${
-                isOverHero ? "nav-items--light" : ""
-              }`}
-            >
+            <ul className="flex items-center gap-6 xl:gap-8 nav-items">
               {links.map((link) => (
-                <li
-                  key={link.to}
-                  className={
-                    isOverHero
-                      ? "text-white/80 hover:text-white"
-                      : "text-gray-600 hover:text-black"
-                  }
-                >
+                <li key={link.to} className="text-gray-600 hover:text-black">
                   <NavLink
                     to={link.to}
                     end={link.to === "/"}
                     className={({ isActive }) =>
-                      `inline-flex min-h-11 items-center ${
-                        isActive
-                          ? `active-link${isOverHero ? " active-link--light" : ""}`
-                          : ""
-                      }`
+                      `inline-flex min-h-11 items-center ${isActive ? "active-link" : ""}`
                     }
                   >
                     {link.label}
@@ -205,21 +179,11 @@ function Navigation({ variant = "default" }: NavigationProps) {
                 </li>
               ))}
               {isAdmin && (
-                <li
-                  className={
-                    isOverHero
-                      ? "text-white/80 hover:text-white"
-                      : "text-gray-600 hover:text-black"
-                  }
-                >
+                <li className="text-gray-600 hover:text-black">
                   <NavLink
                     to="/admin"
                     className={({ isActive }) =>
-                      `inline-flex min-h-11 items-center ${
-                        isActive
-                          ? `active-link${isOverHero ? " active-link--light" : ""}`
-                          : ""
-                      }`
+                      `inline-flex min-h-11 items-center ${isActive ? "active-link" : ""}`
                     }
                   >
                     Administration
@@ -268,11 +232,7 @@ function Navigation({ variant = "default" }: NavigationProps) {
               aria-expanded={mobileOpen}
               aria-controls="menu-mobile"
               onClick={() => setMobileOpen((open) => !open)}
-              className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full transition-colors ${
-                isOverHero
-                  ? "text-white hover:bg-white/10"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`}
+              className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full transition-colors text-gray-700 hover:bg-gray-100"
             >
               <span
                 className={`h-0.5 w-5 bg-current transition-transform ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
